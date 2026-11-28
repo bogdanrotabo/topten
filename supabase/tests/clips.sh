@@ -44,7 +44,13 @@ if [ "$n" = "18" ]; then echo "ok — seventeen more accounts at once are sevent
 
 # Votes still arriving while the edition closes: every one is either counted
 # in the saved result or refused, never counted and missing.
-$PSQL -q -c "update public.editions set opens_at = '2026-11-23 20:00+01', closes_at = '2026-11-29 20:00+01' where slug = 'funniest-npc-encounter'" > /dev/null
+# The close is moved to the last Sunday 20:00 Zurich that has already passed,
+# worked out from the clock rather than written down: a fixed date is in the
+# past only until somebody runs this before it.
+$PSQL -q -c "update public.editions set
+    closes_at = public.clip_sunday_close(now() - interval '7 days'),
+    opens_at  = public.clip_sunday_close(now() - interval '7 days') - interval '6 days'
+  where slug = 'funniest-npc-encounter'" > /dev/null
 for i in $(seq 1 5); do $PSQL -q -tA -c "select public.clip_finalize_due()" > /dev/null & done
 for i in $(seq 21 40); do as "$(claims 2)" "select public.clip_vote('$code', true)" > /dev/null 2>&1 & done; wait
 a=$($PSQL -tA -c "select count(*) from public.clip_audit where action = 'edition.finalized' and target = 'funniest-npc-encounter'")
