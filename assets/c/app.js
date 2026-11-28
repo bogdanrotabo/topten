@@ -529,6 +529,11 @@ function archiveCard(a) {
 async function home() {
   /* A payment made on the old front page still comes back to "/". */
   if (/[?&](session_id|admin)=/.test(location.search)) { location.replace('/classic/' + location.search + location.hash); return; }
+  if (/[?&]supported=1/.test(location.search)) {
+    /* Back from the support page. Say thank you once and tidy the address. */
+    history.replaceState(null, '', location.pathname);
+    toast('Thank you for supporting TOPTEN.ONE.');
+  }
   const inner = $('#hero-inner');
   if (inner && !reduceMotion && matchMedia('(min-width: 761px)').matches) {
     /* The words rise at most 16px ahead of the picture, then hold. */
@@ -890,7 +895,7 @@ async function clip() {
           ${shareLinks(url, text).map(([n, h]) => `<a class="btn btn--ghost btn--small" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')}
           <button type="button" class="btn btn--ghost btn--small" id="copy">Copy link</button></div>
         <div><button type="button" class="btn btn--ghost btn--small" id="story">Make a Story card (1080 × 1920)</button></div></div>
-      <p class="note"><button type="button" class="linkish" id="report">Report this clip</button></p>
+      <p class="note"><button type="button" class="linkish" id="report">Report this clip</button>${cfg.SUPPORT_LINK ? ` · <a href="${esc(cfg.SUPPORT_LINK)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}</p>
     </aside></div>`;
 
   $('#copy').addEventListener('click', () => copy(url));

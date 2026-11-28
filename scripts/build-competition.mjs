@@ -57,7 +57,7 @@ const NEXT_UP = ['Funniest NPC Encounter', 'Best Night Drive', 'Closest Finish']
 function config() {
   const src = readFileSync(R('config.js'), 'utf8');
   const pick = (k) => (src.match(new RegExp(k + ':\\s*"([^"]*)"')) || [])[1] || '';
-  return { url: pick('SUPABASE_URL'), key: pick('SUPABASE_ANON_KEY'), ga: pick('GA_MEASUREMENT_ID') };
+  return { url: pick('SUPABASE_URL'), key: pick('SUPABASE_ANON_KEY'), ga: pick('GA_MEASUREMENT_ID'), support: pick('SUPPORT_LINK') };
 }
 
 const zurich = (iso) => new Intl.DateTimeFormat('en-GB', {
@@ -120,9 +120,9 @@ const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" a
   </div>
 </nav>`;
 
-const footer = () => `<footer class="foot"><div class="wrap">
+const footer = (cfg) => `<footer class="foot"><div class="wrap">
   <span>TOPTEN.ONE · weekly clip challenges by the TOPTEN.ONE community · © 2026</span>
-  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/classic/">Paid arena</a><a href="/find/">Earlier rankings</a><a href="#" id="foot-account">Sign in</a></nav>
+  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="/classic/">Paid arena</a><a href="/find/">Earlier rankings</a><a href="#" id="foot-account">Sign in</a></nav>
   <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
 </div></footer>`;
 
@@ -131,7 +131,7 @@ const shell = ({ view, current, body, ...h }) => `${head(h)}
 <a class="skip" href="#main">Skip to content</a>
 ${view === 'home' ? '' : nav(current, true)}
 ${body}
-${footer()}
+${footer(h.cfg)}
 </body>
 </html>
 `;
@@ -168,6 +168,12 @@ ${nav('home', false)}
   <div style="margin-top:36px"><p class="eyebrow">Coming up</p><p class="note">The next TOPTEN.ONE community challenges.</p>
   <ul class="next-up">${NEXT_UP.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>
 </div></section>
+${ctx.cfg.support ? `<section class="section" id="support"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Keep it running</p><h2>Support TOPTEN.ONE</h2></div>
+  <p>Entering and voting are free and stay free. If you like the challenge, you can chip in towards running it. A contribution buys nothing in the competition: no votes, no place, no entry.</p></div>
+  <a class="btn btn--ghost" href="${esc(ctx.cfg.support)}" rel="noopener">Support with any amount from $2</a>
+  <p class="note" style="margin-top:10px">Paid securely through Stripe. Voluntary and non-refundable.</p>
+</div></section>` : ''}
 <section class="section" id="past" hidden><div class="wrap">
   <div class="section-head"><div><p class="eyebrow">Archive</p><h2>Last winner</h2></div><p><a href="/archive/">Every finished edition</a></p></div>
   <ul class="archive" id="past-list"></ul>
