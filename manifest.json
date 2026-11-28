@@ -1,12 +1,12 @@
 {
-  "name": "TopTen.one — who should be #1?",
-  "short_name": "TopTen.one",
-  "description": "72 rankings, and the only thing that moves you up is money. Pick a side. Move the ranking.",
+  "name": "TOPTEN.ONE — weekly GTA VI clip challenge",
+  "short_name": "TOPTEN.ONE",
+  "description": "One gameplay challenge a week, ten places on the board, an archive of winners. Independent fan community. Unaffiliated with Rockstar Games.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#faf9f7",
-  "theme_color": "#faf9f7",
+  "background_color": "#100D1E",
+  "theme_color": "#100D1E",
   "orientation": "portrait-primary",
   "icons": [
     {

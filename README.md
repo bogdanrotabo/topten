@@ -1,5 +1,10 @@
 # TopTen.one — King of the Hill
 
+> **28 Nov 2026 — branch `feat/gta-vi-clip-competition`:** the front page becomes
+> a weekly GTA VI clip competition. What it is, what happens to every old
+> address, how to switch it on and how to go back: [COMPETITION.md](COMPETITION.md).
+> The rest of this file describes the earlier products.
+
 **One page. One king. Pay more than them and it's yours.**
 
 Everybody who pays gets a card — the king a large one at the top, everybody
