@@ -12,6 +12,11 @@ grant usage on schema public to anon, authenticated, service_role;
 create schema if not exists auth;
 grant usage on schema auth to anon, authenticated, service_role;
 create table if not exists auth.users (id uuid primary key default gen_random_uuid(), email text);
+-- Which provider each account signed up through. Migration 0031 reads it.
+create table if not exists auth.identities (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  provider text not null,
+  primary key (user_id, provider));
 create or replace function auth.jwt() returns jsonb language sql stable as $$
   select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create or replace function auth.uid() returns uuid language sql stable as $$
@@ -27,7 +32,8 @@ create or replace function public.session_made_by_oauth(p_session uuid) returns 
 language sql stable as $$ select p_session::text like '0a%' $$;
 
 -- Become somebody for the statements that follow. null signs out.
-create or replace function public.t_as(p_user uuid, p_email text default null, p_oauth boolean default false)
+drop function if exists public.t_as(uuid, text, boolean);
+create or replace function public.t_as(p_user uuid, p_email text default null, p_oauth boolean default true)
 returns void language sql as $$
   select set_config('request.jwt.claims',
     case when p_user is null then '' else json_build_object(

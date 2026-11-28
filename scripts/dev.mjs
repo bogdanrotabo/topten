@@ -59,7 +59,7 @@ const PLAYERS = [
 async function as(n, email, oauth, sql, params = []) {
   const claims = n == null ? '' : JSON.stringify({
     sub: U(n), email: email || `player${n}@example.test`, role: 'authenticated',
-    session_id: oauth ? '0a000000-0000-4000-8000-000000000000' : '1b000000-0000-4000-8000-000000000000',
+    session_id: '0a000000-0000-4000-8000-000000000000',
   });
   await db.query(`select set_config('request.jwt.claims', $1, false)`, [claims]);
   return db.query(sql, params);
@@ -70,10 +70,12 @@ async function build(name) {
   db = new PGlite();
   await db.exec(sqlFile('supabase/tests/clips/00_env.sql'));
   await db.exec(sqlFile('supabase/migrations/0030_clip_competition.sql'));
+  await db.exec(sqlFile('supabase/migrations/0031_hardening.sql'));
   await db.exec(`insert into auth.users (id, email)
     select ('00000000-0000-4000-8000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'player' || n || '@example.test'
     from generate_series(1, 60) n;
     insert into auth.users (id, email) values ('${U(ADMIN.n)}', '${ADMIN.email}');
+    insert into auth.identities (user_id, provider) select id, 'google' from auth.users;
     update public.editions set is_test = true;`);
   scenario = name;
   if (name === 'empty') return;

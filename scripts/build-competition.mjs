@@ -70,13 +70,13 @@ function head({ title, description, path, image, noindex, cfg, v }) {
   const img = image || `${SITE}/assets/cover/landing-og.jpg`;
   const csp = [
     "default-src 'self'",
-    "script-src 'self' https://esm.sh https://www.googletagmanager.com",
+    "script-src 'self' https://www.googletagmanager.com",
     "style-src 'self' https://fonts.googleapis.com", "style-src-attr 'unsafe-inline'",
     'font-src https://fonts.gstatic.com',
     /* Analytics sends its hits as images too, and through a host per country. */
     "img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.ch",
     'frame-src https://www.youtube-nocookie.com',
-    `connect-src 'self' ${cfg.url} https://www.youtube.com https://esm.sh https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net`,
+    `connect-src 'self' ${cfg.url} https://www.youtube.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net`,
     "base-uri 'self'", "form-action 'self'", "object-src 'none'", "manifest-src 'self'",
   ].join('; ');
   return `<!doctype html>
@@ -341,10 +341,11 @@ export async function buildCompetition({ offline = false, log = console.log } = 
         boards.push(await rpc('clip_board', { p_slug: a.edition.slug }));
       }
     } catch (e) {
-      /* Before migration 0030 these functions do not exist. The pages are
-         still written, from the seeded edition, and say nothing false. */
-      log(`  competition: database not read (${e.message}); writing shells from the seeded edition`);
-      board = null;
+      /* Stop rather than write. A build that cannot read the database would
+         put the seeded edition's text over real pages and commit it, and the
+         hourly rebuild would do that on every blip. */
+      throw new Error(`the database could not be read (${e.message}); nothing was written. `
+        + 'Use --offline to write the shells without it.');
     }
   }
   const e = board ? board.edition : FIRST;

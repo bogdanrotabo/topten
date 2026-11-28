@@ -18,6 +18,9 @@ $PSQL -v ON_ERROR_STOP=1 -q -f supabase/tests/clips/00_env.sql > /dev/null
 { echo 'begin;'; cat "$M"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
 # Twice: a migration that cannot be applied again cannot be retried.
 { echo 'begin;'; cat "$M"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
+H=supabase/migrations/0031_hardening.sql
+{ echo 'begin;'; cat "$H"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
+{ echo 'begin;'; cat "$H"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
 
 fail=0
 echo "— the rules —"
@@ -26,7 +29,7 @@ echo "$out" | sed 's/psql:[^ ]* NOTICE: *//' | grep '^ok\|FAILED\|ERROR' || true
 echo "$out" | grep -q 'FAILED\|ERROR' && fail=1
 
 echo "— the races —"
-claims() { printf '{"sub":"00000000-0000-4000-8000-0000000000%02d","email":"player%d@example.test","role":"authenticated","session_id":"1b000000-0000-4000-8000-000000000000"}' "$1" "$1"; }
+claims() { printf '{"sub":"00000000-0000-4000-8000-0000000000%02d","email":"player%d@example.test","role":"authenticated","session_id":"0a000000-0000-4000-8000-000000000000"}' "$1" "$1"; }
 owner='{"sub":"00000000-0000-4000-8000-000000000099","email":"owner@example.test","role":"authenticated","session_id":"0a000000-0000-4000-8000-000000000000"}'
 as() { $PSQL -v ON_ERROR_STOP=1 -q -tA -c "select set_config('request.jwt.claims', '$1', false); $2" | tail -1; }
 

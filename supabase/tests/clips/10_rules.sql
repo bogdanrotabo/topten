@@ -9,6 +9,12 @@ insert into auth.users (id, email)
   select public.t_u(n), 'player' || n || '@example.test' from generate_series(1, 20) n
   on conflict do nothing;
 insert into auth.users (id, email) values (public.t_u(99), 'owner@example.test') on conflict do nothing;
+-- Everybody above signed up with Google. Number 21 did not: an address and a
+-- password, typed straight at the auth API.
+insert into auth.identities (user_id, provider)
+  select id, 'google' from auth.users on conflict do nothing;
+insert into auth.users (id, email) values (public.t_u(21), 'throwaway21@example.test') on conflict do nothing;
+insert into auth.identities (user_id, provider) values (public.t_u(21), 'email') on conflict do nothing;
 
 -- ------------------------------------------------------------ the clock --
 do $$
@@ -298,4 +304,41 @@ begin
   perform public.t_ok(not exists (select 1 from information_schema.columns
       where table_schema = 'public' and table_name = 'clip_votes' and column_name ilike '%payment%'),
     'a clip vote has nothing to do with a payment');
+end $$;
+
+-- ------------------------------------------- only a Google account plays --
+-- (migration 0031; edition 2, "funniest-npc-encounter", is open and empty)
+do $$
+declare c text; i int;
+begin
+  perform public.t_as(public.t_u(21));
+  perform public.t_ok(public.t_err($q$select public.clip_submit('funniest-npc-encounter','Throwaway','ps5','Not from Google',false,'BBBBBBBBB21',true)$q$)
+    = 'google_required', 'an account made with an address and a password cannot enter');
+
+  perform public.t_as(public.t_u(10));
+  c := public.clip_submit('funniest-npc-encounter', 'Tenth', 'ps5', 'A real entry', false, 'BBBBBBBBB10', true) ->> 'code';
+  perform public.t_as(public.t_u(99), 'owner@example.test', true);
+  perform public.clip_admin_moderate(c, 'approved');
+
+  perform public.t_as(public.t_u(21));
+  perform public.t_ok(public.t_err(format($q$select public.clip_vote(%L,true)$q$, c)) = 'google_required',
+    'nor vote');
+  perform public.t_ok(public.t_err(format($q$select public.clip_report(%L,'Spam from a throwaway.')$q$, c)) = 'google_required',
+    'nor report');
+  perform public.t_as(public.t_u(11), null, false);
+  perform public.t_ok(public.t_err(format($q$select public.clip_vote(%L,true)$q$, c)) = 'google_required',
+    'a Google account on a session that was not made by Google is refused too');
+  perform public.t_as(public.t_u(11));
+  perform public.t_ok((public.clip_vote(c, true) ->> 'votes')::int = 1, 'and signed in with Google, the same account votes');
+  perform public.t_ok((select count(*) from public.clip_votes v join public.entries x on x.id = v.entry_id where x.code = c) = 1,
+    'none of the refused attempts left a row behind');
+
+  -- withdrawing and entering again, over and over
+  perform public.t_as(public.t_u(12));
+  for i in 1..5 loop
+    perform public.clip_withdraw(public.clip_submit('funniest-npc-encounter', 'Twelfth', 'xbox', 'Attempt ' || i, false, 'CCCCCCCCC0' || i, true) ->> 'code');
+  end loop;
+  perform public.t_ok(public.t_err($q$select public.clip_submit('funniest-npc-encounter','Twelfth','xbox','Attempt 6',false,'CCCCCCCCC06',true)$q$)
+    = 'too_many_entries', 'a sixth entry by one player in one edition is refused');
+  perform public.t_as(null);
 end $$;

@@ -66,6 +66,25 @@ an exclusive one, so a vote is either in the saved result or refused.
 Admin: the same gate as the existing dashboard — the address on the token is
 in `admin_emails` **and** the session was made by Google.
 
+## Hardening — `supabase/migrations/0031_hardening.sql`
+
+After the first audit of the live site (28 Nov 2026):
+
+- **Only a Google account enters, votes or reports.** The auth service also
+  accepts email and GitHub sign-ups at its API; a trigger on `entries`,
+  `clip_votes` and `clip_reports` refuses any writer whose session was not made
+  by Google. It holds whatever the auth settings are.
+- **Five entries per player per edition**, counting withdrawn and rejected ones.
+- **The visit log** bounds every column it accepts.
+- **The closed paid rankings** can no longer be called from outside: `EXECUTE`
+  on their public functions is revoked from `anon` and `authenticated`.
+- **The Supabase client is served from this site** (`assets/vendor/`, pinned),
+  not fetched from a code host at sign-in, and the content policy no longer
+  allows any script host but this one and Google's tag.
+- **The page hides itself inside another site's frame.**
+- **The build stops** if it cannot read the database, instead of writing the
+  seeded edition over real pages.
+
 ## Sign-in
 
 Supabase Auth, Google only (the provider the admin dashboard already uses).
@@ -102,7 +121,7 @@ scenario (`populated`, `empty`, `winner`, `next`). Every seeded row is marked
 None of it can reach production.
 
 ```
-node scripts/test-clips.mjs      # 68 rules on an in-process Postgres
+node scripts/test-clips.mjs      # 75 rules on an in-process Postgres
 ```
 
 ## Activation

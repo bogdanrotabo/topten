@@ -27,6 +27,8 @@ await db.exec(sql('supabase/tests/clips/00_env.sql'));
 await db.exec(sql('supabase/migrations/0030_clip_competition.sql'));
 // Twice, because a migration that cannot be applied twice cannot be retried.
 await db.exec(sql('supabase/migrations/0030_clip_competition.sql'));
+await db.exec(sql('supabase/migrations/0031_hardening.sql'));
+await db.exec(sql('supabase/migrations/0031_hardening.sql'));
 lines.length = 0;
 await db.exec(sql('supabase/tests/clips/10_rules.sql'), opt);
 
