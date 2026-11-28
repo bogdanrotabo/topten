@@ -318,10 +318,20 @@ async function copy(text) {
 
 /* The share bar on every page: the links are already in the HTML; these are
    the two things a link cannot do. */
+/* TikTok takes no link from outside. The honest version of a share button is
+   to put the link on the clipboard, say so, and open TikTok. */
+async function tiktok(url) {
+  let copied = true;
+  try { await navigator.clipboard.writeText(url); } catch (_) { copied = false; }
+  toast(copied ? 'Link copied. Paste it in your TikTok caption or bio.' : 'Copy this link into your TikTok caption or bio: ' + url);
+  window.open('https://www.tiktok.com/', '_blank', 'noopener');
+}
+
 function wireSharebars() {
   for (const bar of $$('.sharebar')) {
     const url = bar.dataset.shareUrl; const text = bar.dataset.shareText;
     $('[data-share-copy]', bar).addEventListener('click', () => copy(url));
+    $('[data-share-tiktok]', bar)?.addEventListener('click', () => tiktok(url));
     const more = $('[data-share-sheet]', bar);
     if (navigator.share) {
       more.hidden = false;
@@ -909,12 +919,14 @@ async function clip() {
       <div class="panel" style="display:grid;gap:12px"><h2 style="font-size:1.6rem">${mine ? 'Share my clip' : 'Share this clip'}</h2>
         <div class="share">${navigator.share ? `<button type="button" class="btn btn--primary btn--small" id="native">${mine ? 'Share my clip' : 'Share'}</button>` : ''}
           ${shareLinks(url, text).map(([n, h]) => `<a class="btn btn--ghost btn--small" href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}
+          <button type="button" class="btn btn--ghost btn--small" id="tiktok">TikTok</button>
           <button type="button" class="btn btn--ghost btn--small" id="copy">Copy link</button></div>
         <div><button type="button" class="btn btn--ghost btn--small" id="story">Make a Story card (1080 × 1920)</button></div></div>
       <p class="note"><button type="button" class="linkish" id="report">Report this clip</button>${cfg.SUPPORT_LINK ? ` · <a href="${esc(cfg.SUPPORT_LINK)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}</p>
     </aside></div>`;
 
   $('#copy').addEventListener('click', () => copy(url));
+  $('#tiktok').addEventListener('click', () => tiktok(url));
   $('#native')?.addEventListener('click', () => navigator.share({ title: text, text, url }).catch(() => {}));
   $('#story').addEventListener('click', () => storySheet({ edition: e, entry: x, final: !!meta.final, calculated_at: meta.calculated_at, total: meta.total }));
   $('#report').addEventListener('click', () => {
