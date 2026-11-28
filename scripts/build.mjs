@@ -722,9 +722,9 @@ const seo = (b) => {
 
 /* The front page is the weekly clip competition, and so are /vote/, /enter/,
    /archive/, /clip/…, /edition/… and 404.html. scripts/build-competition.mjs
-   writes all of them; the single-page arena that stood here until then is
-   kept, unchanged, at /classic/. The ranking pages below are still written
-   from the live figures. */
+   writes all of them. The single-page arena that stood here until then was
+   removed at the owner's request; it is in the history at 4d705da9. The
+   ranking pages below are still written from the live figures. */
 const competitionUrls = await buildCompetition({ log: console.log });
 
 for (const b of boards) {

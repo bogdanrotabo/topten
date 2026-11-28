@@ -52,6 +52,18 @@ p { margin: 0; }
 .nav--solid { position: sticky; top: 0; background: rgba(16, 13, 30, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand { font: 800 1.5rem/1 var(--display); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
 .brand b { color: var(--coral); font-weight: 800; }
+.origin {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  border: 1px solid rgba(255, 243, 221, .28); border-radius: 999px; padding: 5px 12px;
+  font-size: .76rem; font-weight: 600; letter-spacing: .02em; color: var(--ivory);
+  background: rgba(16, 13, 30, .45);
+}
+.nav .origin { margin: 0 auto 0 clamp(10px, 1.6vw, 22px); }
+.ch-flag { position: relative; flex: none; width: 14px; height: 14px; border-radius: 2px; background: #DA291C; }
+.ch-flag::before, .ch-flag::after { content: ""; position: absolute; background: #fff; }
+.ch-flag::before { left: 3px; right: 3px; top: 5.5px; height: 3px; }
+.ch-flag::after { top: 3px; bottom: 3px; left: 5.5px; width: 3px; }
+.foot-origin { flex-basis: 100%; margin: 0 0 4px; }
 .nav-links { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); font-weight: 600; font-size: .95rem; }
 .nav-links a { text-decoration: none; padding: 10px 2px; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--coral); }
@@ -113,6 +125,10 @@ p { margin: 0; }
   .brand { font-size: 1.25rem; }
   .nav-links { font-size: .84rem; gap: 12px; }
   .nav-me { display: none; }
+  /* On a phone the line gets a row of its own under the name and the links. */
+  .nav { height: auto; min-height: var(--nav-h); flex-wrap: wrap; row-gap: 0; padding-block: 6px 8px; }
+  .nav .origin { order: 3; margin: 0; font-size: .7rem; padding: 3px 10px; }
+  .nav .nav-links { margin-left: auto; }
   /* Phone: wheels and reflection in the top half, then the words on a field
      of flat ink where nothing in the picture competes with them. */
   .hero { display: block; min-height: 0; }

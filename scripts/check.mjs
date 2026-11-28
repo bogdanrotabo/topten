@@ -113,7 +113,7 @@ for (const b of reg.boards) {
 const known = new Set(['icons', 'og', 'card-preview', 'scripts', 'supabase', 'node_modules', '.git', '.github',
   'back', 'thanks', 'claim', 'find', 'badge',
   /* the clip competition, and the single-page arena it replaced */
-  'assets', 'vote', 'enter', 'archive', 'clip', 'edition', 'admin', 'classic', 'preview-shots']);
+  'assets', 'vote', 'enter', 'archive', 'clip', 'edition', 'admin', 'preview-shots']);
 for (const d of readdirSync(root, { withFileTypes: true })) {
   if (!d.isDirectory() || known.has(d.name) || d.name.startsWith('.')) continue;
   if (!slugs.has(d.name)) bad.push(`${d.name}/ is a page the registry does not know about`);
