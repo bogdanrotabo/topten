@@ -127,7 +127,8 @@ const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" a
 </nav>`;
 
 /* The share bar, as on rotabo.app: the networks by name, a copy button, and
-   the phone's own sheet where there is one. Plain links, written at build
+   the phone's own sheet where there is one. TikTok has no address that
+   accepts a link, so its button copies the link and opens TikTok to paste it. Plain links, written at build
    time, so they work before any script has loaded and without one. */
 function sharebar(e) {
   const url = `${SITE}/`;
@@ -147,6 +148,7 @@ function sharebar(e) {
   <span class="sb-k">Share TOPTEN.ONE</span>
   <button class="sb-btn" type="button" data-share-copy>Copy link</button>
   ${nets.map(([n, h]) => `<a class="sb-btn" href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('\n  ')}
+  <button class="sb-btn" type="button" data-share-tiktok>TikTok</button>
   <button class="sb-btn" type="button" data-share-sheet hidden>More</button>
 </div></div>`;
 }
