@@ -25,8 +25,7 @@ Hosting is unchanged: static files on GitHub Pages, Supabase behind them.
 | Address | Before | Now |
 |---|---|---|
 | `/` | the single-page "arena" (pay to back a name) | the current edition; between editions, the winner's poster |
-| `/classic/` | — | the arena page, byte for byte, `noindex`. Reached from the admin page. |
-| `/?session_id=…`, `/?admin=1` | Stripe's return address and the arena's dashboard | forwarded to `/classic/` with the query and hash intact, so a payment made on the old page still lands on a page that reads it |
+| `/classic/` | — | **removed on 28 Nov 2026** at the owner's request, with its three Stripe Payment Links deactivated. The arena page is in the history at `4d705da9:index.html` |
 | `/vote/` `/enter/` `/archive/` `/admin/` | — | new |
 | `/clip/<code>/` | — | one clip; permanent. Written as a file at the next rebuild after approval; until then `404.html` draws it |
 | `/edition/<slug>/` | — | one edition and its result; permanent |
@@ -36,8 +35,7 @@ Hosting is unchanged: static files on GitHub Pages, Supabase behind them.
 | `/terms.html` `/privacy.html` | paid rankings only | a competition section added on top; the paid-ranking terms stay below it |
 | `404.html` | "Nothing here" | the same, and it draws `/clip/…` and `/edition/…` addresses that have no file yet |
 
-Redirects were added only where an equivalent exists, which is the two query
-strings above. Nothing was deleted.
+No redirect was added: no old address has an equivalent here.
 
 Data: `listings`, `payments`, `site_visits` and every function of the paid
 rankings are exactly as they were. Clip votes are a new table. No payment and

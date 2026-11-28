@@ -527,8 +527,6 @@ function archiveCard(a) {
 }
 
 async function home() {
-  /* A payment made on the old front page still comes back to "/". */
-  if (/[?&](session_id|admin)=/.test(location.search)) { location.replace('/classic/' + location.search + location.hash); return; }
   if (/[?&]supported=1/.test(location.search)) {
     /* Back from the support page. Say thank you once and tidy the address. */
     history.replaceState(null, '', location.pathname);
@@ -1037,7 +1035,7 @@ async function admin() {
   function draw() {
     names.queue = `Queue (${data.entries.filter((x) => x.status === 'pending').length})`;
     names.reports = `Reports (${data.reports.filter((r) => !r.resolved_at).length})`;
-    root.innerHTML = `<div class="page-head"><h1>Admin</h1><p>Signed in as ${esc(data.admin)}. <a href="/classic/?admin=1">Payments dashboard of the old rankings</a></p></div>
+    root.innerHTML = `<div class="page-head"><h1>Admin</h1><p>Signed in as ${esc(data.admin)}.</p></div>
       <div class="tabs" role="tablist">${Object.keys(panels).map((k) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}">${names[k]}</button>`).join('')}</div>
       <div role="tabpanel">${panels[tab]()}</div>`;
     for (const el of $$('[data-avail]')) {
