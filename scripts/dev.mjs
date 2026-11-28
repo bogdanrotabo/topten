@@ -139,7 +139,8 @@ const DEV_CONFIG = `/* Served by scripts/dev.mjs in place of config.js. */
 window.TOPTEN_CONFIG = {
   SUPABASE_URL: "", SUPABASE_ANON_KEY: "dev-anon", GA_MEASUREMENT_ID: "",
   CONTACT_EMAIL: "hello@topten.one", SITE: location.origin,
-  DEV: true, THUMB_BASE: "/__dev/thumb/"
+  DEV: true, THUMB_BASE: "/__dev/thumb/",
+  SUPPORT_LINK: "https://donate.stripe.com/eVqfZa3gG2oB3mm6Sg0co0w"
 };`;
 
 let chain = Promise.resolve();

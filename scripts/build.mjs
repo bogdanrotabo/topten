@@ -898,6 +898,9 @@ write('terms.html', legalPage('Terms', `
 an independent fan community and is not affiliated with, endorsed by or sponsored by Rockstar
 Games or Take-Two Interactive. Entering and voting are free; nothing is sold and no prize of
 monetary value is promised.</p>
+<p><b>Supporting the site.</b> A "Support TOPTEN.ONE" link takes a voluntary contribution through
+Stripe. It is not a purchase in the competition: it buys no vote, no place and no entry, it has
+no effect on any result, and it is not refundable.</p>
 <p><b>Entering.</b> You sign in with a Google account and send a link to your own clip on
 YouTube: 30 seconds or less, your own gameplay, on the theme of the edition. One clip per
 person per edition. By entering you declare that the clip is yours to publish, and you allow

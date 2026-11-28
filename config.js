@@ -16,6 +16,11 @@ window.TOPTEN_CONFIG = {
   // listings to name any more.
   STRIPE_PAYMENT_LINK: "https://buy.stripe.com/28EdR2eZoaV76yy2C00co0d",
 
+  // A voluntary contribution towards running the weekly clip challenge. It is
+  // a Stripe Payment Link of its own (product "Support TOPTEN.ONE", any amount
+  // from $2) and it buys nothing in the competition. Empty hides the button.
+  SUPPORT_LINK: "https://donate.stripe.com/eVqfZa3gG2oB3mm6Sg0co0w",
+
   // Google Analytics 4, property "TopTen.one", stream 15497843288.
   // Empty disables analytics entirely — no script is loaded.
   GA_MEASUREMENT_ID: "G-NYF4ZEZPZ9",
