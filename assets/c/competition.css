@@ -111,7 +111,7 @@ p { margin: 0; }
 @media (max-width: 760px) {
   :root { --nav-h: 52px; }
   .brand { font-size: 1.25rem; }
-  .nav-links { font-size: .86rem; gap: 14px; }
+  .nav-links { font-size: .84rem; gap: 12px; }
   .nav-me { display: none; }
   /* Phone: wheels and reflection in the top half, then the words on a field
      of flat ink where nothing in the picture competes with them. */

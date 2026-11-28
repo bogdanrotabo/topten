@@ -115,13 +115,14 @@ const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" a
   <div class="nav-links">
     <a href="/"${current === 'home' ? ' aria-current="page"' : ''}>Competition</a>
     <a href="/archive/"${current === 'archive' ? ' aria-current="page"' : ''}>Archive</a>
+    <a href="/classic/">Arena</a>
     <button type="button" class="nav-me" id="nav-me" hidden>Sign in</button>
   </div>
 </nav>`;
 
 const footer = () => `<footer class="foot"><div class="wrap">
   <span>TOPTEN.ONE · weekly clip challenges by the TOPTEN.ONE community · © 2026</span>
-  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/find/">Earlier rankings</a><a href="#" id="foot-account">Sign in</a></nav>
+  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/classic/">Paid arena</a><a href="/find/">Earlier rankings</a><a href="#" id="foot-account">Sign in</a></nav>
   <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
 </div></footer>`;
 
