@@ -9,6 +9,14 @@
  * The external player is never loaded with the page. A clip is a picture until
  * somebody presses it, and there is no sound before that.
  */
+/* This site is never shown inside somebody else's page. A vote button under an
+   invisible frame is a vote somebody was tricked into. The response header
+   that says the same thing is set at the edge; this is for when it is not. */
+if (window.top !== window.self) {
+  document.documentElement.hidden = true;
+  try { window.top.location = window.location.href; } catch (_) { /* the frame forbids it; stay hidden */ }
+}
+
 const cfg = window.TOPTEN_CONFIG || {};
 const SITE = cfg.SITE || 'https://topten.one';
 const DEV = cfg.DEV === true;
@@ -42,6 +50,9 @@ const ERRORS = {
   edition_overlap: 'Another published edition is running in that window.',
   edition_not_final: 'The edition has to be closed first.',
   bad_reason: 'Tell us what is wrong, in 3 to 500 characters.',
+  google_required: 'Sign in with Google to do that. Other kinds of account cannot enter or vote.',
+  too_many_entries: 'That is the limit of entries for one player in this edition.',
+  auth_unavailable: 'Sign-in could not be loaded. Check your connection and try again.',
 };
 const say = (e) => ERRORS[e && e.message] || (e && e.message && !/^[a-z_]+$/.test(e.message) ? e.message : 'Something went wrong. Try again in a moment.');
 
@@ -90,8 +101,18 @@ const auth = {
   },
   async load() {
     if (this.client) return this.client;
-    const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.57.0');
-    this.client = createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+    /* Served from this site, at a pinned version, rather than fetched from a
+       code host at sign-in: whoever controls that host would be handed every
+       voter's session, and the moderator's. */
+    if (!window.supabase) {
+      await new Promise((ok, no) => {
+        const el = document.createElement('script');
+        el.src = '/assets/vendor/supabase-2.57.0.js';
+        el.onload = ok; el.onerror = () => no(new Error('auth_unavailable'));
+        document.head.append(el);
+      });
+    }
+    this.client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
     const { data } = await this.client.auth.getSession();
@@ -106,7 +127,8 @@ const auth = {
   },
   async signIn() {
     if (DEV) { toast('Preview: pick a test player in the yellow bar.'); return; }
-    const c = await this.load();
+    let c;
+    try { c = await this.load(); } catch (e) { toast(say(e)); return; }
     /* Where to come back to, kept here as well as in the redirect: if the
        address is not on the project's allow-list the provider returns to the
        front page, and start() sends the visitor on from there. */
