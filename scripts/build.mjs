@@ -719,13 +719,11 @@ const seo = (b) => {
        + `${money(s.price)} away. ${b.q}` };
 };
 
-write('index.html', page({
-  title: 'Who should be #1? | TopTen.one',
-  description: `Public rankings decided by money, not by an algorithm. ${numbers.listed} listings, `
-    + `${money(numbers.backed_cents)} backed. Pick a side and move one.`,
-  path: '/', body: homeBody(), shell: 'shell--home',
-}));
-console.log('  index.html');
+/* The front page is no longer generated. Since 28 Nov 2026 index.html is the
+   hand-written single-page site that used to be served from ChatGPT Sites; it
+   reads the rankings itself, in the browser, so the build leaves it alone. The
+   ranking pages below are still written from the live figures. */
+console.log('  index.html (hand-written, left alone)');
 
 for (const b of boards) {
   const { t, d } = seo(b);

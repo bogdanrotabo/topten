@@ -1,210 +1,601 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-bOvG/ftefHS/jssVQH8NdYZexLuU7DFVpuNnV5sPgCQ=&#39; https://www.googletagmanager.com; style-src &#39;self&#39; https://fonts.googleapis.com; style-src-attr &#39;unsafe-inline&#39;; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data: https://peerpush.com; connect-src &#39;self&#39; https://iezclmijwrtjibgflfqj.supabase.co https://*.google-analytics.com https://*.analytics.google.com; base-uri &#39;self&#39;; form-action &#39;self&#39;; object-src &#39;none&#39;; manifest-src &#39;self&#39;">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Who should be #1? | TopTen.one</title>
-<meta name="description" content="Public rankings decided by money, not by an algorithm. 0 listings, $1,477.54 backed. Pick a side and move one.">
-<link rel="canonical" href="https://topten.one/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/styles.css?v=7c6fa2a04b">
-<link rel="icon" href="/icons/icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#faf9f7">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TopTen.one">
-<meta property="og:title" content="Who should be #1? | TopTen.one">
-<meta property="og:description" content="Public rankings decided by money, not by an algorithm. 0 listings, $1,477.54 backed. Pick a side and move one.">
-<meta property="og:url" content="https://topten.one/">
-<meta property="og:image" content="https://topten.one/og-image.png?v=1433888fda">
-<!-- The size, said rather than left to be discovered. A crawler that knows the
-     dimensions before it has the file can lay the card out on the first pass;
-     one that does not sometimes falls back to the small square card, which is
-     the difference between a headline somebody reads and a thumbnail nobody
-     does. Every card this site writes is 1200x630. -->
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Who should be #1? | TopTen.one">
-<meta property="og:locale" content="en">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who should be #1? | TopTen.one">
-<meta name="twitter:description" content="Public rankings decided by money, not by an algorithm. 0 listings, $1,477.54 backed. Pick a side and move one.">
-<meta name="twitter:image" content="https://topten.one/og-image.png?v=1433888fda">
-<meta name="twitter:image:alt" content="Who should be #1? | TopTen.one">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://topten.one/#website","name":"TopTen.one","url":"https://topten.one/"},{"@type":"Organization","@id":"https://topten.one/#brand","name":"TopTen.one","url":"https://topten.one/","logo":"https://topten.one/icons/icon-512.png"}]}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TopTen is the live arena for the internet's most-talked-about names." />
+  <link rel="canonical" href="https://topten.one/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TopTen.one" />
+  <meta property="og:title" content="TopTen.one — The internet decides" />
+  <meta property="og:description" content="Pick a side. Back a name. Watch the live ranking move. TopTen turns the internet's biggest conversations into shareable battles." />
+  <meta property="og:url" content="https://topten.one/" />
+  <meta property="og:image" content="https://topten.one/og-card-v36.svg" />
+  <meta property="og:image:url" content="https://topten.one/og-card-v36.svg" />
+  <meta property="og:image:secure_url" content="https://topten.one/og-card-v36.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TopTen.one — The internet decides" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TopTen.one — The internet decides" />
+  <meta name="twitter:description" content="Pick a side. Back a name. Watch the live ranking move." />
+  <meta name="twitter:image" content="https://topten.one/og-card-v36.svg" />
+  <meta name="twitter:image:alt" content="TopTen.one — The internet decides" />
+  <title>TopTen — The internet decides</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0d0e'/%3E%3Cpath d='M16 16h32v10H37v23H27V26H16z' fill='%23e9ff4f'/%3E%3C/svg%3E" />
+  <style>
+    :root { --ink:#0c0c0d; --paper:#f6f6f1; --acid:#e9ff4f; --violet:#7457ff; --orange:#ff6b37; --muted:#777775; --line:#d7d7d1; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    .wrap { width:min(1180px, calc(100% - 40px)); margin:0 auto; }
+    .eyebrow { display:flex; gap:9px; align-items:center; text-transform:uppercase; font-size:.74rem; letter-spacing:.12em; font-weight:750; }
+    .dot { width:8px; height:8px; border-radius:99px; background:var(--acid); box-shadow:0 0 0 4px rgba(233,255,79,.17); }
+    .nav { height:74px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.16); color:white; position:fixed; top:0; left:0; right:0; z-index:30; width:100%; max-width:none; padding-left:max(20px, calc((100vw - 1180px)/2)); padding-right:max(20px, calc((100vw - 1180px)/2)); background:rgba(12,12,13,.92); backdrop-filter:blur(14px); }
+    .hero { padding-top:74px; }
+    .origin-note { width:min(1180px, calc(100% - 40px)); margin:0 auto; padding:13px 0 0; color:#c9c9c3; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; font-weight:800; }
+    .origin-badge { display:inline-flex; align-items:center; gap:7px; border:1px solid rgba(255,255,255,.24); border-radius:999px; padding:6px 11px; letter-spacing:.03em; }
+    .ch-flag { display:inline-block; width:13px; height:13px; border-radius:2px; background:#ff0000; position:relative; }
+    .ch-flag::before,.ch-flag::after { content:""; position:absolute; background:#fff; left:3px; right:3px; height:3px; top:5px; }
+    .ch-flag::after { top:3px; bottom:3px; left:5px; right:auto; width:3px; height:auto; }
+    .brand { font-weight:900; letter-spacing:-.07em; font-size:1.66rem; }
+    .brand span { color:var(--acid); }
+    .navlinks { display:flex; align-items:center; gap:25px; font-weight:650; font-size:.92rem; }
+    .nav-live { display:inline-flex; align-items:center; gap:6px; color:#fff; font-size:.64rem; letter-spacing:.08em; font-weight:900; margin-left:14px; margin-right:24px; flex:0 0 auto; white-space:nowrap; }
+    .nav-live i { width:7px; height:7px; border-radius:50%; background:var(--acid); box-shadow:0 0 0 0 rgba(233,255,79,.65); animation:live-pulse-acid 1.15s infinite; }
+    .nav-live b { color:var(--acid); font-variant-numeric:tabular-nums; }
+    @keyframes live-pulse-acid { 0%,100%{box-shadow:0 0 0 0 rgba(233,255,79,.65)} 50%{box-shadow:0 0 0 6px rgba(233,255,79,0)} }
+    .navlinks a:hover { color:var(--acid); }
+    .join { border:0; border-radius:999px; background:var(--acid); color:var(--ink); padding:11px 17px; font-weight:800; cursor:pointer; }
+    .hero { background:var(--ink); color:white; overflow:hidden; position:relative; }
+    .hero::after { content:""; position:absolute; width:620px; height:620px; border:1px solid rgba(233,255,79,.21); border-radius:50%; right:-170px; top:-230px; }
+    .hero-main { padding:73px 0 66px; position:relative; z-index:1; display:grid; grid-template-columns:1.15fr .85fr; gap:54px; align-items:end; }
+    h1 { font-size:clamp(3.8rem, 9vw, 8.2rem); margin:12px 0 22px; max-width:900px; letter-spacing:-.085em; line-height:.83; font-weight:920; }
+    h1 em { font-style:normal; color:var(--acid); }
+    .hero p { max-width:470px; color:#cbcbc5; font-size:1.1rem; line-height:1.55; margin:0 0 27px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .hero-actions a { display:inline-flex; justify-content:center; align-items:center; min-height:48px; border-radius:999px; padding:0 21px; font-weight:800; }
+    .primary { background:var(--acid); color:var(--ink); }
+    .secondary { border:1px solid #4a4a47; }
+    .pulse { background:#171719; padding:22px; border:1px solid #343432; border-radius:20px; transform:rotate(2deg); box-shadow:10px 11px 0 var(--violet); }
+    .pulse-head { display:flex; justify-content:space-between; color:#d3d3cd; font-size:.76rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px; }
+    .live { color:var(--acid); }
+    .battle { padding:14px 0; border-top:1px solid #363633; display:grid; grid-template-columns:32px 1fr auto; gap:10px; align-items:center; color:inherit; text-decoration:none; cursor:pointer; transition:color .16s ease, transform .16s ease; }
+    .battle:hover { color:var(--acid); transform:translateX(3px); }
+    .battle:last-child { border-bottom:1px solid #363633; }
+    .rank { font-size:1.25rem; font-weight:900; color:var(--acid); }
+    .battle strong, .battle small { display:block; } .battle small { color:#a3a39c; margin-top:2px; }
+    .battle b { color:white; font-size:.82rem; }
+    .ticker { border-top:1px solid #343432; padding:14px 0; color:#d6d6ce; overflow:hidden; white-space:nowrap; font-weight:700; font-size:.78rem; }
+    .ticker-track{display:flex;width:max-content;animation:ticker-slide 68s linear infinite}.ticker-run{display:flex;align-items:center;gap:28px;padding-right:28px}.ticker-item{display:inline-flex;align-items:center;gap:7px}.ticker-item b{color:var(--acid);font-size:.68rem;letter-spacing:.06em}.ticker-item.ticker-creators b{color:#8cf2c4}.ticker-item.ticker-sport b{color:#78b7ff}.ticker-item.ticker-entertainment b{color:#ff9bd1}.ticker-item.ticker-gaming b{color:#c39bff}.ticker-item.ticker-ai b{color:#ffd166}.ticker-stats{display:inline-flex;align-items:center;gap:9px;color:#fff;border:1px solid #424240;border-radius:999px;padding:7px 11px}.ticker-stats b{color:var(--acid)}.ticker-live-dot{width:8px;height:8px;border-radius:50%;background:#ff5d64;box-shadow:0 0 0 0 rgba(255,93,100,.65);animation:live-pulse 1.45s infinite}.ticker .ticker-track:hover{animation-play-state:paused}@keyframes ticker-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes live-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,93,100,.65)}50%{box-shadow:0 0 0 6px rgba(255,93,100,0)}}
+    .ticker-top{border-top:0;border-bottom:1px solid #343432}.ticker-top .ticker-track{animation-direction:reverse}
+    main { padding:82px 0 92px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; margin-bottom:25px; }
+    h2 { margin:7px 0 0; font-size:clamp(2.1rem, 4vw, 3.6rem); letter-spacing:-.065em; line-height:.94; }
+    .subtle { color:var(--muted); max-width:330px; line-height:1.45; font-size:.95rem; }
+    .categories { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .category { min-height:211px; padding:19px; border-radius:16px; display:flex; flex-direction:column; justify-content:space-between; transition:transform .18s ease, box-shadow .18s ease; position:relative; overflow:hidden; }
+    .category:hover { transform:translateY(-5px); box-shadow:0 10px 0 rgba(12,12,13,.13); }
+    .category b { text-transform:uppercase; font-size:.74rem; letter-spacing:.11em; } .category strong { font-size:1.7rem; letter-spacing:-.06em; line-height:.93; }.topic-mark{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.72);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(12,12,13,.12);font-weight:950;font-size:1.25rem;line-height:1}.topic-mark svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}.category-head{display:flex;align-items:center;justify-content:space-between;gap:9px}.category span:last-child{position:relative;z-index:1}
+    .creators{background:var(--acid)} .sport{background:#b2b5ff} .show{background:#ffc8ea} .gaming{background:#ff956b} .ai{background:#d7d7d1}
+    .arena { display:grid; grid-template-columns:1.05fr .95fr; gap:48px; margin-top:106px; align-items:center; }
+    .arena-card { background:#141415; color:white; border-radius:23px; padding:30px; min-height:520px; }
+    .recent-payment{margin-bottom:16px;padding:11px 13px;border:1px solid rgba(233,255,79,.45);border-radius:12px;background:rgba(233,255,79,.08);color:var(--acid);font-size:.8rem;font-weight:850}.recent-payment[hidden]{display:none}
+    .arena-title { display:flex; justify-content:space-between; gap:15px; align-items:center; margin-bottom:24px; } .arena-title h3 { font-size:1.55rem; letter-spacing:-.05em; margin:0; } .arena-title span { font-size:.73rem; background:var(--acid); color:#111; border-radius:99px; padding:6px 9px; font-weight:900; }
+    .contestant { display:grid; grid-template-columns:42px 1fr auto; align-items:center; gap:12px; padding:15px 0; border-top:1px solid #383837; }
+    .contestant-pay{color:white;text-decoration:none}.contestant-pay:hover strong,.contestant-pay:hover .meter{color:var(--acid)}.contestant-pay:focus-visible,.contestant-pick:focus-visible{outline:2px solid var(--acid);outline-offset:3px;border-radius:8px}
+    .contestant-pick{width:100%;background:transparent;color:white;text-align:left;border-left:0;border-right:0;border-bottom:0;cursor:pointer;font:inherit}.contestant-pick[hidden]{display:none !important}.contestant-pick:hover strong,.contestant-pick:hover .meter{color:var(--acid)}.pick-panel{border-top:1px solid #383837;padding-top:16px;margin-top:2px}.pick-panel[hidden]{display:none}.pick-panel b{display:block;font-size:.86rem;margin-bottom:10px}.pick-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick-options button,.pick-custom button{border:1px solid #565652;border-radius:10px;background:#202021;color:white;padding:10px 9px;font:800 .78rem/1.15 Inter,Arial,sans-serif;cursor:pointer;text-align:left}.pick-options button:hover,.pick-options button.selected,.pick-custom button:hover{background:var(--acid);border-color:var(--acid);color:#111}.pick-custom{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}.pick-custom input{min-width:0;border:1px solid #565652;border-radius:10px;background:#202021;color:white;padding:10px;font:700 .78rem/1 Inter,Arial,sans-serif;outline:none}.pick-custom input:focus{border-color:var(--acid);box-shadow:0 0 0 2px rgba(233,255,79,.15)}.pick-suggestions{display:grid;gap:4px;margin-top:5px;max-height:160px;overflow:auto}.pick-suggestions[hidden]{display:none}.pick-suggestions button{border:0;border-bottom:1px solid #383837;background:#202021;color:#eee;padding:8px 10px;font:700 .78rem/1.1 Inter,Arial,sans-serif;text-align:left;cursor:pointer}.pick-suggestions button:hover{background:#303031;color:var(--acid)}.pick-feedback{color:#b7b7ae;font-size:.78rem;line-height:1.35;margin:10px 0}.pick-share{font-size:.78rem;font-weight:900;color:var(--acid);text-decoration:underline;text-underline-offset:3px}
+    .avatar { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#111; font-weight:950; } .a1{background:#e9ff4f}.a2{background:#ff956b}.a3{background:#b2b5ff}
+    .contestant strong,.contestant small { display:block; } .contestant small{color:#a2a29c;font-size:.78rem;margin-top:3px}.meter { font-weight:900; color:var(--acid); font-size:.87rem; }
+    .arena-history{margin-top:22px;border-top:1px solid #383837;padding-top:16px}.arena-history-label{color:#a2a29c;font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;font-weight:900}.arena-history-list{display:grid;gap:8px;margin-top:10px}.arena-history-item{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid #383837;border-radius:10px;background:#1d1d1e;font-size:.82rem}.arena-history-item strong{font-weight:850}.arena-history-item span{color:var(--acid);font-weight:900}.arena-history-empty{color:#a2a29c;font-size:.8rem;margin:10px 0 0}
+    .pay-label { margin:23px 0 9px; color:#74746f; font-size:.75rem; text-transform:uppercase; font-weight:850; letter-spacing:.1em; } .pay-grid{display:flex;gap:8px;flex-wrap:wrap}.pay-grid a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #464643;border-radius:10px;min-width:51px;padding:10px 11px;color:white;font-weight:850;font-size:.85rem;transition:background .15s,color .15s}.pay-grid a:hover{background:var(--acid);color:#111;border-color:var(--acid)}.pay-grid a:last-child{min-width:auto}
+    .arena-copy h2 { font-size:clamp(2.3rem,4vw,4rem); } .arena-copy p { color:#585856; line-height:1.6; font-size:1.03rem; max-width:440px; }
+    .how { margin-top:105px; border-top:1px solid var(--line); padding-top:23px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+    .how article { padding-right:28px; } .how span { color:var(--violet); font-size:.82rem; font-weight:900; } .how h3 { font-size:1.3rem; letter-spacing:-.04em; margin:10px 0 7px; } .how p{margin:0;color:var(--muted);line-height:1.5;font-size:.92rem}
+    .cta { margin-top:92px; border-radius:22px; padding:36px; color:var(--ink); background:var(--acid); display:flex; align-items:center; justify-content:space-between; gap:25px; } .cta h2{font-size:clamp(2.1rem,4vw,4.2rem);max-width:620px}.cta a{background:#101010;color:white;border-radius:99px;padding:15px 21px;font-weight:800;white-space:nowrap}
+    .pay-note{color:var(--muted);font-size:.78rem;line-height:1.45;margin:8px 0 0}.share-zone{margin-top:92px;border-top:1px solid var(--line);padding-top:23px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}.share-zone h2{font-size:clamp(2rem,3.7vw,3.5rem)}.share-zone p{color:var(--muted);line-height:1.55;max-width:360px}.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.share-link,.share-action{border:1px solid var(--line);border-radius:14px;min-height:62px;display:flex;align-items:center;gap:10px;padding:10px 12px;background:white;color:var(--ink);font-size:.83rem;font-weight:800;cursor:pointer;text-align:left;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}.share-link:hover,.share-action:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:3px 4px 0 var(--ink)}.share-icon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:white;font-weight:900;font-size:1rem;line-height:1;flex:0 0 auto}.share-icon img,.share-icon svg{width:16px;height:16px;display:block}.brand-li svg{fill:currentColor}.brand-x{background:#101010}.brand-wa{background:#25d366}.brand-tg{background:#229ed9}.brand-fb{background:#1877f2}.brand-reddit{background:#ff4500}.brand-li{background:#0a66c2}.brand-threads{background:#111}.brand-ig{background:linear-gradient(135deg,#feda75,#d62976 52%,#4f5bd5)}.brand-tiktok{background:#111}.brand-copy{background:var(--violet)}.brand-more{background:var(--orange)}.share-note{grid-column:1/-1;color:var(--muted);font-size:.76rem;margin:4px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .payment-status{border:1px solid rgba(233,255,79,.35);background:rgba(233,255,79,.08);color:var(--acid);border-radius:12px;padding:11px 13px;font-size:.8rem;line-height:1.35;margin-bottom:16px}.payment-status[hidden]{display:none}
+    .sponsors{margin-top:92px;border-top:1px solid var(--line);padding-top:24px}.sponsors-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.sponsors-head h2{font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.05em;margin:0}.sponsors-head p{color:var(--muted);font-size:.82rem;margin:0}.sponsor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sponsor-card{min-height:112px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.sponsor-card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:4px 5px 0 var(--ink)}.sponsor-card strong{font-size:1rem;letter-spacing:-.03em}.sponsor-card span{font-size:.75rem;color:#6d6d68;line-height:1.3}.sponsor-card em{font-style:normal;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--violet)}.sponsor-brand{display:flex;align-items:center;gap:9px}.sponsor-logo{width:30px;height:30px;object-fit:contain;border-radius:8px;background:#f1f1ee;padding:4px}.sponsor-fallback{display:inline-flex!important;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--acid)!important;font-size:.75rem!important;font-weight:900;line-height:1!important}.sponsor-card:hover .sponsor-logo,.sponsor-card:hover .sponsor-fallback{background:var(--acid);color:var(--ink)!important}
+    footer { background:#0c0c0d; color:#9d9d98; padding:27px 0; font-size:.83rem; } .foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot strong{color:white}.foot span{color:var(--acid)} .foot-origin{color:#c9c9c3;font-size:.72rem;letter-spacing:.04em;font-weight:800}.foot-origin .origin-badge{padding:5px 10px}
+    @media(max-width:820px){.nav-live{font-size:.55rem;gap:4px;margin-left:8px;margin-right:10px}.navlinks{max-width:calc(100vw - 265px);overflow-x:auto;scrollbar-width:none;gap:14px;font-size:.72rem;white-space:nowrap}.navlinks::-webkit-scrollbar{display:none}.navlinks a:not(.join){display:inline-flex}.navlinks .join{display:inline-flex}.hero-main,.arena,.share-zone{grid-template-columns:1fr;gap:35px}.pulse{max-width:480px;transform:none}.categories{grid-template-columns:repeat(2,1fr)}.category:last-child{grid-column:span 2}.how{grid-template-columns:1fr}.how article{padding-bottom:13px;border-bottom:1px solid var(--line)}.cta{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;gap:15px;flex-direction:column}}
+    @media(max-width:820px){.sponsor-grid{grid-template-columns:repeat(2,1fr)}.sponsors-head{align-items:flex-start;flex-direction:column;gap:7px}}
+    .admin-shell{margin-top:92px;border-top:1px solid var(--line);padding-top:24px}.admin-shell[hidden]{display:none}.admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}.admin-head h2{margin:0;font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.05em}.admin-head p{margin:6px 0 0;color:var(--muted);max-width:680px}.admin-login,.admin-dashboard{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px}.admin-login{display:flex;align-items:center;justify-content:space-between;gap:20px}.admin-login h3{margin:0 0 6px}.admin-login p{margin:0;color:var(--muted);font-size:.9rem}.admin-button{border:0;border-radius:999px;background:var(--ink);color:#fff;padding:12px 18px;font-weight:900;cursor:pointer;white-space:nowrap}.admin-button:hover{background:var(--violet)}.admin-status{margin:12px 0 0;color:var(--muted);font-size:.82rem}.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.admin-stat{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fafaf7}.admin-stat small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900}.admin-stat strong{display:block;font-size:1.65rem;letter-spacing:-.04em;margin-top:5px}.admin-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.admin-table{width:100%;border-collapse:collapse;font-size:.82rem}.admin-table th,.admin-table td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}.admin-table th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.admin-muted{color:var(--muted);font-size:.84rem}.admin-signout{float:right;background:transparent;color:var(--ink);border:1px solid var(--line)}@media(max-width:820px){.admin-login,.admin-head{align-items:flex-start;flex-direction:column}.admin-grid{grid-template-columns:repeat(2,1fr)}.admin-columns{grid-template-columns:1fr}}
+    @media(min-width:501px) and (max-width:820px){.ticker{font-size:.72rem}.ticker-run{gap:22px;padding-right:22px}.ticker-stats{padding:6px 9px}.category{min-height:180px;padding:16px}.topic-mark{width:40px;height:40px}}
+    @media(max-width:500px){.wrap{width:min(100% - 28px,1180px)}.nav{height:65px}.brand{font-size:1.4rem}.join{padding:9px 13px}.hero-main{padding:56px 0 49px}h1{font-size:4.05rem}.categories{grid-template-columns:1fr}.category{min-height:155px}.category:last-child{grid-column:auto}.section-head{margin-bottom:17px}main{padding:58px 0 68px}.arena{margin-top:72px}.arena-card{padding:20px}.cta,.share-zone{margin-top:65px;padding:25px}.share-zone{padding-left:0;padding-right:0}.share-grid{grid-template-columns:repeat(2,1fr)}.foot{align-items:flex-start;flex-direction:column}}
+    .sponsor-wordmark { display:inline-flex; align-items:center; width:auto; height:30px; border-radius:8px; background:#111; color:#fff; padding:0 8px; font-size:.7rem; font-weight:900; letter-spacing:-.04em; line-height:1; }
+    .sponsor-card:hover .sponsor-wordmark { background:var(--acid); color:var(--ink); }
+    .sponsor-fallback[hidden] { display:none !important; }
+    /* Sponsor row follows the compact pill layout used by gift.ceo. */
+    .sponsor-grid { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:760px; margin:0 auto; gap:10px; }
+    .sponsor-card { min-height:68px; border-radius:999px; padding:10px 18px; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; }
+    .sponsor-card em { display:none; }
+    .sponsor-brand { min-width:150px; flex:0 0 150px; }
+    .sponsor-card > span { margin-left:auto; text-align:left; font-size:.72rem; color:#777775; }
+    @media(max-width:820px){.sponsor-grid{grid-template-columns:1fr}.sponsor-brand{min-width:140px;flex-basis:140px}}
+  </style>
 </head>
 <body>
-<main class="shell shell--home">
-<div class="wash wash--violet"></div><div class="wash wash--magenta"></div>
-<header class="masthead above">
-  <div class="masthead__left"><a class="wordmark" href="/"><span style="color:var(--gold)"><svg width="18" height="14" viewBox="0 0 38 28" aria-hidden="true"><path fill="currentColor" d="M2 8l7 6 10-12 10 12 7-6-4 18H6z"/></svg></span>TOPTEN.ONE</a></div>
-  <div class="masthead__tools"><a class="ico" href="/find/" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-    <a class="ico" href="/find/" aria-label="All rankings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a>
-  </div>
-</header>
-<div class="tally" id="numbers"><span class="live" id="live" hidden><span class="live__dot"></span>Live</span><span class="tally__i"><b class="num" data-figure="visitors" data-value="2850">2,850</b><span class="tally__k">visitors</span></span><span class="tally__i"><b class="num" data-figure="countries" data-value="33">33</b><span class="tally__k">countries</span></span><span class="tally__i"><b class="num" data-figure="listed" data-value="0">0</b><span class="tally__k">listed</span></span><span class="tally__i"><b class="num" data-figure="backed_cents" data-value="147754">$1,477.54</b><span class="tally__k">backed</span></span><span class="lp" id="lastpaid" hidden></span></div>
-
-
-<div class="home-col">
-<section class="hero above">
-  <p class="swiss"><svg class="swiss__flag" viewBox="0 0 32 32" width="14" height="14" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#DA291C"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg><span>Swiss made &middot; Available worldwide</span></p>
-  <h1 class="hero__q">WHO SHOULD<br>BE <em>#1</em>?</h1>
-  <p class="hero__sub">Pick a side. Move the ranking.</p>
-  <a class="cta" href="/find/" style="margin-top:28px">Explore now</a>
-  <div class="search-wrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input class="search" id="q" type="search" placeholder="Find anyone or anything" aria-label="Find anyone or anything" autocomplete="off">
-  </div>
-  <div id="q-out"></div>
-</section>
-</div>
-
-<div class="home-col home-col--side">
-<section class="sect" id="groups">
-  <h2 class="eyebrow">What are you into</h2>
-  <div class="grid2"></div>
-</section>
-</div>
-
-<section class="sect" id="every">
-  <div class="sect__head"><h2 class="eyebrow">Every ranking</h2>
-    <span class="sect__note num">72 of them</span></div>
-  <div class="every__group">
-    <h3 class="every__label">Creators &amp; social</h3>
-    <div class="pills"><a class="pill" href="/x/">X accounts <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/x-influencers/">Creators on X <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/instagram/">Instagram accounts <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/instagram-influencers/">Creators on Instagram <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/tiktok/">TikTok accounts <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/tiktok-influencers/">Creators on TikTok <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/youtube/">YouTube channels <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/youtube-influencers/">Creators on YouTube <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/facebook/">Facebook pages <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/facebook-influencers/">Creators on Facebook <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/twitch/">Twitch streamers <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/linkedin/">LinkedIn profiles <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/threads/">Threads accounts <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/telegram/">Telegram channels <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/snapchat/">Snapchat accounts <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/podcasts/">Podcasts <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Politics</h3>
-    <div class="pills"><a class="pill" href="/us-politicians/">US politicians <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/us-parties/">US parties <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/eu-politicians/">EU politicians <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/eu-parties/">EU parties <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/movements/">Movements <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Crypto</h3>
-    <div class="pills"><a class="pill" href="/crypto/">Coins <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/memecoins/">Memecoins <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/exchanges/">Exchanges <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Sport</h3>
-    <div class="pills"><a class="pill" href="/football-players/">Football players <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/football-clubs/">Football clubs <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/f1-drivers/">F1 drivers <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/nba-players/">NBA players <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/nba-teams/">NBA teams <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/nhl-players/">NHL players <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/nhl-teams/">NHL teams <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/golf-players/">Golf players <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/ufc-fighters/">UFC fighters <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/mma-fighters/">MMA fighters <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/boxers/">Boxers <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/bellator/">Bellator fighters <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/one-championship/">ONE Championship <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/pfl/">PFL fighters <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Money</h3>
-    <div class="pills"><a class="pill" href="/us-billionaires/">US billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/uk-billionaires/">UK billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/switzerland-billionaires/">Swiss billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/uae-billionaires/">UAE billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/japan-billionaires/">Japanese billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/australia-billionaires/">Australian billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/china-billionaires/">Chinese billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/israel-billionaires/">Israeli billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/india-billionaires/">Indian billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/germany-billionaires/">German billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/france-billionaires/">French billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/canada-billionaires/">Canadian billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/italy-billionaires/">Italian billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/brazil-billionaires/">Brazilian billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/russia-billionaires/">Russian billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/saudi-arabia-billionaires/">Saudi billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/singapore-billionaires/">Singapore billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/south-korea-billionaires/">Korean billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/spain-billionaires/">Spanish billionaires <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/mexico-billionaires/">Mexican billionaires <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Music</h3>
-    <div class="pills"><a class="pill" href="/artists/">Artists <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Culture</h3>
-    <div class="pills"><a class="pill" href="/actors/">Actors <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/movies/">Movies <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/games/">Games <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/playstation/">PlayStation games <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/xbox/">Xbox games <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/nintendo/">Nintendo games <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/gifts/">Gifts <span style="color:var(--gold)">&middot;</span></a></div>
-  </div><div class="every__group">
-    <h3 class="every__label">Places &amp; things</h3>
-    <div class="pills"><a class="pill" href="/cars/">Cars <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/boats/">Boats <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/cities/">Cities <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/restaurants/">Restaurants <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/startups/">Startups <span style="color:var(--gold)">&middot;</span></a><a class="pill" href="/pets/">Pets <span style="color:var(--gold)">&middot;</span></a></div>
-  </div>
-  <p class="fine">A gold dot marks a ranking nobody has paid into yet. There are
-    72 of them, and the first $2 takes the top of any one.</p>
-</section>
-
-<section class="sect" id="happening">
-  <div class="sect__head"><h2 class="eyebrow">Happening now</h2>
-    <span class="sect__note">Most recent payments</span></div>
-  <div class="glass moves"></div>
-</section>
-
-<div class="home-col home-col--battles">
-<section class="sect" id="battles">
-  <div class="sect__head"><h2 class="eyebrow">Closest battles</h2>
-    <a class="sect__link" href="/find/">See all</a></div>
-  
-  <div style="margin-top:14px"></div>
-  <p class="fine">The gap plus one cent, or $2 &mdash; whichever is larger. A tie stays below.</p>
-</section>
-</div>
-
-<div class="home-col home-col--after">
-<section class="sect" id="trending">
-  <div class="sect__head"><h2 class="eyebrow">Trending</h2>
-    <span class="sect__note">Money moved, 7 days</span></div>
-  <div class="stack"></div>
-</section>
-
-<section class="sect" id="open">
-  <div class="sect__head"><h2 class="eyebrow">Open #1</h2>
-    <span class="sect__note num">72 of 72</span></div>
-  <p class="lede">Nobody has paid into these yet. The first
-    <span class="num" style="color:var(--gold);font-weight:700">$2</span> takes the top.</p>
-  <div class="stack"><a class="glass row" style="border-radius:16px" href="/x/"><div class="row__main"><div class="row__name">X accounts</div></div><span class="take num">Take #1</span></a><a class="glass row" style="border-radius:16px" href="/x-influencers/"><div class="row__main"><div class="row__name">Creators on X</div></div><span class="take num">Take #1</span></a><a class="glass row" style="border-radius:16px" href="/instagram/"><div class="row__main"><div class="row__name">Instagram accounts</div></div><span class="take num">Take #1</span></a></div>
-  <a class="ghost" href="/find/" style="margin-top:12px">See the other 69</a>
-</section>
-
-<section class="sect" id="partners">
-  <h2 class="eyebrow">Elsewhere</h2>
-  <div class="pb">
-    <a class="pb__b pb__b--gift" href="https://gift.ceo" target="_blank" rel="noopener">
-      <span class="pb__w"><img class="pb__mark" src="/icons/gift-mark.svg" width="32" height="32" alt="">gift<b>.ceo</b></span>
-      <span class="pb__t">Only CEOs give here.</span>
-    </a>
-    <a class="pb__b pb__b--rotabo" href="https://rotabo.app" target="_blank" rel="noopener">
-      <span class="pb__w"><img class="pb__mark" src="/icons/rotabo-mark.png" width="38" height="22" alt="" aria-hidden="true">Rotabo</span>
-      <span class="pb__t">People need things. People have things.</span>
-    </a>
-    <a class="pb__b pb__b--selfies" href="https://selfies.lol" target="_blank" rel="noopener">
-      <span class="pb__w"><img class="pb__mark" src="/icons/selfies-mark.png" width="36" height="36" alt="">selfies<b>.lol</b></span>
-      <span class="pb__t">Make your campus impossible to ignore.</span>
-    </a>
-    <!-- AutoSport Event (Sibiu), a sponsor on the owner's instruction. Its own
-         logo, served from this site: the CSP allows images from 'self' only. -->
-    <a class="pb__b pb__b--autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
-      <span class="pb__w"><img class="pb__logo" src="/icons/autosportevent-logo.png" width="60" height="40" alt="AutoSport Event"></span>
-      <span class="pb__t">Motorsport events · Sibiu</span>
-    </a>
-  </div>
-  <p class="fine">Three sites by the same people, and AutoSport Event, a sponsor. This place is held for an organisation
-    that stands behind the idea &mdash; it costs nothing, and it never will.</p>
-</section>
-</div>
-
-<section class="sect" id="spread">
-  <h2 class="eyebrow">Bring someone in</h2>
-  <p class="lede">Nothing here moves until the other side hears about it.</p>
-  <div class="sharebar" data-share-url="https://topten.one/" data-share-text="Who should be #1? On TopTen.one the only thing that moves a ranking is money.">
-  <button type="button" class="sb" data-share-copy>Copy link</button>
-  <a class="sb" href="https://x.com/intent/post?text=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money.&amp;url=https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">X</a>
-  <a class="sb" href="https://wa.me/?text=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money.%20https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="sb" href="https://t.me/share/url?url=https%3A%2F%2Ftopten.one%2F&amp;text=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money." target="_blank" rel="noopener">Telegram</a>
-  <a class="sb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">Facebook</a>
-  <a class="sb" href="https://www.reddit.com/submit?url=https%3A%2F%2Ftopten.one%2F&amp;title=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money." target="_blank" rel="noopener">Reddit</a>
-  <a class="sb" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">LinkedIn</a>
-  <a class="sb" href="https://www.threads.net/intent/post?text=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money.%20https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">Threads</a>
-  <a class="sb" href="mailto:?subject=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money.&amp;body=Who%20should%20be%20%231%3F%20On%20TopTen.one%20the%20only%20thing%20that%20moves%20a%20ranking%20is%20money.%20https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">Email</a>
-  <button type="button" class="sb" data-share-sheet hidden>More</button>
-</div>
-</section>
-
-
-<footer class="foot">
-  <div class="foot__line">No algorithm. No editors.<br>Only what people paid.</div>
-  <nav class="foot__nav">
-    <a href="/about.html">About</a><a href="/terms.html">Terms</a>
-    <a href="/privacy.html">Privacy</a><a href="/dashboard.html">My account</a>
-  </nav>
-  <!-- The address itself, not the word "Contact". An address somebody can read
-       is an address somebody can use from their phone, write down, or check
-       against the one an email claiming to be us came from. -->
-  <!-- The comments are not decoration. Cloudflare's Email Address Obfuscation
-       rewrites every address it finds in the HTML into a "[email protected]"
-       placeholder that only its own script can turn back into an address, so
-       the live footer read "Write to [email protected]" -- the one thing this
-       line exists not to say. email_off is the documented way to exempt a
-       fragment, and it needs no change to anybody's Cloudflare settings. -->
-  <p class="foot__mail">Write to <!--email_off--><a href="mailto:hello@topten.one">hello@topten.one</a><!--email_on--></p>
-  <a class="peerpush-badge" href="https://peerpush.com/p/toptenone" target="_blank" rel="noopener">
-    <img src="https://peerpush.com/p/toptenone/badge.png" alt="TopTen.one on PeerPush"
-         width="230" height="65" loading="lazy" decoding="async"></a>
-  <p class="foot__legal">Payments are final and buy a position on a public ranking. Not an investment,
-  not a vote, not an endorsement. Minimum payment $2.</p>
-</footer>
-</main>
-<script src="/config.js?v=8d4746a647"></script>
-<script type="module" src="/app.js?v=a4608a5d99"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NYF4ZEZPZ9"></script>
-<script src="/ga.js"></script>
+  <section class="hero">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top">TOPTEN<span>.ONE</span></a>
+      <span class="nav-live" aria-label="Live visitor count"><i aria-hidden="true"></i> LIVE · <b data-live-online>0 online</b> · <b data-live-total>0 visitors</b></span><div class="navlinks"><a href="#arena">Live arena</a><a href="#topics">Topics</a><a href="#how">How it works</a><a href="#sponsors">Sponsors</a><a class="join" href="#arena" data-open-top-pay>Join the arena</a></div>
+    </nav>
+    <div class="ticker ticker-top" aria-label="Live TopTen rankings reverse"><div class="ticker-track"><div class="ticker-run"><span class="ticker-stats"><i class="ticker-live-dot" aria-hidden="true"></i><b>LIVE</b> <strong>1,284 total visitors</strong> · <strong>42 online now</strong></span><span class="ticker-item"><b>CREATORS #1</b> MrBeast</span><span class="ticker-item"><b>CREATORS #2</b> IShowSpeed</span><span class="ticker-item"><b>SPORT #1</b> Mbappé</span><span class="ticker-item"><b>SPORT #2</b> Haaland</span><span class="ticker-item"><b>ENTERTAINMENT #1</b> Billie Eilish</span><span class="ticker-item"><b>ENTERTAINMENT #2</b> Beyoncé</span><span class="ticker-item"><b>TECH &amp; AI #1</b> Claude</span><span class="ticker-item"><b>TECH &amp; AI #2</b> ChatGPT</span></div><div class="ticker-run" aria-hidden="true"><span class="ticker-stats"><i class="ticker-live-dot" aria-hidden="true"></i><b>LIVE</b> <strong>1,284 total visitors</strong> · <strong>42 online now</strong></span><span class="ticker-item"><b>CREATORS #1</b> MrBeast</span><span class="ticker-item"><b>CREATORS #2</b> IShowSpeed</span><span class="ticker-item"><b>SPORT #1</b> Mbappé</span><span class="ticker-item"><b>SPORT #2</b> Haaland</span><span class="ticker-item"><b>ENTERTAINMENT #1</b> Billie Eilish</span><span class="ticker-item"><b>ENTERTAINMENT #2</b> Beyoncé</span><span class="ticker-item"><b>TECH &amp; AI #1</b> Claude</span><span class="ticker-item"><b>TECH &amp; AI #2</b> ChatGPT</span></div></div></div>
+    <div class="origin-note top-origin"><span class="origin-badge"><span class="ch-flag" aria-label="Swiss flag"></span> Swiss made · Available worldwide</span></div>
+    <div class="wrap hero-main" id="top">
+      <div>
+        <div class="eyebrow"><i class="dot"></i> The live internet arena</div>
+        <h1>WHO DESERVES <em>THE TOP?</em></h1>
+        <p>TopTen turns the conversations people already have into live, shareable battles. Pick a side. Back a name. Watch the board move.</p>
+        <div class="hero-actions"><a class="primary" href="#arena">Enter live arena</a><a class="secondary" href="#topics">Explore topics ↓</a></div>
+      </div>
+      <aside class="pulse" aria-label="Live battles preview">
+        <div class="pulse-head"><span>Live ranking snapshot</span><span class="live">● database connected</span></div>
+        <a class="battle" href="#arena" data-topic="creators" data-target-card="one" data-preview="creators"><span class="rank">01</span><span><strong>Streamers</strong><small>MrBeast vs IShowSpeed</small></span><b>LIVE COMMUNITY</b></a>
+        <a class="battle" href="#arena" data-topic="sport" data-target-card="one" data-preview="sport"><span class="rank">02</span><span><strong>Football</strong><small>Mbappé vs Haaland</small></span><b>LIVE COMMUNITY</b></a>
+        <a class="battle" href="#arena" data-topic="ai" data-target-card="one" data-preview="ai"><span class="rank">03</span><span><strong>AI tools</strong><small>ChatGPT vs Claude</small></span><b>UPDATED LIVE</b></a>
+      </aside>
+    </div>
+    <div class="ticker" aria-label="Live TopTen rankings"><div class="ticker-track"><div class="ticker-run"><span class="ticker-stats"><i class="ticker-live-dot" aria-hidden="true"></i><b>LIVE</b> <strong>1,284 total visitors</strong> · <strong>42 online now</strong></span><span class="ticker-item"><b>CREATORS #1</b> Speed</span><span class="ticker-item"><b>CREATORS #2</b> Kai Cenat</span><span class="ticker-item"><b>CREATORS #3</b> MrBeast</span><span class="ticker-item"><b>SPORT #1</b> Mbappé</span><span class="ticker-item"><b>SPORT #2</b> Haaland</span><span class="ticker-item"><b>SPORT #3</b> Messi</span><span class="ticker-item"><b>ENTERTAINMENT #1</b> Beyoncé</span><span class="ticker-item"><b>ENTERTAINMENT #2</b> Taylor Swift</span><span class="ticker-item"><b>ENTERTAINMENT #3</b> The Weeknd</span><span class="ticker-item"><b>GAMING #1</b> GTA VI</span><span class="ticker-item"><b>GAMING #2</b> Minecraft</span><span class="ticker-item"><b>GAMING #3</b> Fortnite</span><span class="ticker-item"><b>TECH &amp; AI #1</b> ChatGPT</span><span class="ticker-item"><b>TECH &amp; AI #2</b> Claude</span><span class="ticker-item"><b>TECH &amp; AI #3</b> Gemini</span></div><div class="ticker-run" aria-hidden="true"><span class="ticker-stats"><i class="ticker-live-dot"></i><b>LIVE</b> <strong>1,284 total visitors</strong> · <strong>42 online now</strong></span><span class="ticker-item"><b>CREATORS #1</b> Speed</span><span class="ticker-item"><b>CREATORS #2</b> Kai Cenat</span><span class="ticker-item"><b>CREATORS #3</b> MrBeast</span><span class="ticker-item"><b>SPORT #1</b> Mbappé</span><span class="ticker-item"><b>SPORT #2</b> Haaland</span><span class="ticker-item"><b>SPORT #3</b> Messi</span><span class="ticker-item"><b>ENTERTAINMENT #1</b> Beyoncé</span><span class="ticker-item"><b>ENTERTAINMENT #2</b> Taylor Swift</span><span class="ticker-item"><b>ENTERTAINMENT #3</b> The Weeknd</span><span class="ticker-item"><b>GAMING #1</b> GTA VI</span><span class="ticker-item"><b>GAMING #2</b> Minecraft</span><span class="ticker-item"><b>GAMING #3</b> Fortnite</span><span class="ticker-item"><b>TECH &amp; AI #1</b> ChatGPT</span><span class="ticker-item"><b>TECH &amp; AI #2</b> Claude</span><span class="ticker-item"><b>TECH &amp; AI #3</b> Gemini</span></div></div></div>
+  </section>
+  <main class="wrap">
+    <section id="topics">
+      <div class="section-head"><div><div class="eyebrow"><i class="dot" style="background:var(--violet);box-shadow:none"></i> Keep it sharp</div><h2>Only the conversations<br>people come back for.</h2></div><p class="subtle">Five worlds. Infinite rivalries. Every list is built for a fast opinion, a real debate and a clean share.</p></div>
+      <div class="categories">
+        <a class="category creators" href="#arena" data-topic="creators"><div class="category-head"><b>01 · Creators</b><i class="topic-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3"></path><path d="M8 10h3M8 14h3"></path></svg></i></div><strong>Who owns<br>the feed?</strong><span>Streamers · influencers · podcasts →</span></a>
+        <a class="category sport" href="#arena" data-topic="sport"><div class="category-head"><b>02 · Sport</b><i class="topic-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8l2 4-6 12L6 8l2-4Z"></path><path d="m8 4 4 5 4-5M6 8h12"></path></svg></i></div><strong>Legends in<br>motion.</strong><span>Football · F1 · NBA · UFC →</span></a>
+        <a class="category show" href="#arena" data-topic="entertainment"><div class="category-head"><b>03 · Entertainment</b><i class="topic-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg></i></div><strong>Culture’s<br>next icon.</strong><span>Music · film · pop culture →</span></a>
+        <a class="category gaming" href="#arena" data-topic="gaming"><div class="category-head"><b>04 · Gaming</b><i class="topic-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10l3 5c1 2-1 4-3 3l-3-2h-4l-3 2c-2 1-4-1-3-3l3-5Z"></path><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"></path></svg></i></div><strong>Play. Watch.<br>Argue.</strong><span>Games · esports · consoles →</span></a>
+        <a class="category ai" href="#arena" data-topic="ai"><div class="category-head"><b>05 · Tech & AI</b><i class="topic-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"></rect><path d="M9 12h6M12 9v6M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg></i></div><strong>What shapes<br>tomorrow?</strong><span>AI tools · apps · startups →</span></a>
+      </div>
+    </section>
+    <section class="arena" id="arena">
+      <div class="arena-card">
+        <div class="payment-status" id="payment-status" role="status" aria-live="polite" hidden></div>
+        <div class="recent-payment" id="arena-recent-payment" role="status" aria-live="polite" hidden></div>
+        <div class="arena-title"><h3 id="arena-title">Creators Arena</h3><span id="arena-status">3 battles live</span></div>
+        <button class="contestant contestant-pick contestant-pay-trigger" id="arena-pay-one" type="button" data-open-pay="one" aria-controls="pick-panel" aria-expanded="false" aria-label="Support the current number one"><i class="avatar a1" id="arena-avatar-one">S</i><span><strong id="arena-name-one">Speed</strong><small id="arena-meta-one">Creators · $0.00 support</small></span><span class="meter" id="arena-move-one">LIVE · BACK</span></button>
+        <button class="contestant contestant-pick contestant-pay-trigger" id="arena-pay-two" type="button" data-open-pay="two" aria-controls="pick-panel" aria-expanded="false" aria-label="Support the current number two"><i class="avatar a2" id="arena-avatar-two">K</i><span><strong id="arena-name-two">Kai Cenat</strong><small id="arena-meta-two">Creators · $0.00 support</small></span><span class="meter" id="arena-move-two">LIVE · BACK</span></button>
+        <button class="contestant contestant-pick" type="button" data-open-pick aria-controls="pick-panel" aria-expanded="false"><i class="avatar a3">?</i><span><strong>Your pick</strong><small>Choose one contender</small></span><span class="meter">CHOOSE →</span></button>
+        <div class="arena-history" id="arena-history"><div class="arena-history-label">Past supporters · verified payments</div><div class="arena-history-list" id="arena-history-list"><p class="arena-history-empty">No verified support in this arena yet.</p></div></div>
+        <div class="pick-panel" id="pick-panel" hidden aria-live="polite"><b>Pick your side</b><div class="pick-options"><button type="button" data-choice="one">Back Speed</button><button type="button" data-choice="two">Back Kai Cenat</button></div><div class="pick-custom"><label class="sr-only" for="custom-pick">Search the TopTen catalog</label><input id="custom-pick" type="text" maxlength="48" placeholder="Start typing a name..."><button type="button" data-custom-pick>Back this name</button></div><div class="pick-suggestions" id="pick-suggestions" role="listbox" hidden></div><p class="pick-feedback" id="pick-feedback">Choose a name, or start typing to search the TopTen catalog.</p><div class="pay-label">Choose your support</div><div class="pay-grid" aria-label="Support amount options"><a data-pay="2" target="_blank" rel="noopener noreferrer">$2</a><a data-pay="5" target="_blank" rel="noopener noreferrer">$5</a><a data-pay="10" target="_blank" rel="noopener noreferrer">$10</a><a data-pay="25" target="_blank" rel="noopener noreferrer">$25</a><a data-pay="custom" target="_blank" rel="noopener noreferrer">Choose any amount · $2–$10,000 ↗</a></div><p class="pay-note">Stripe opens securely. For a custom amount, enter anything from $2 to $10,000 on the checkout page.</p><a class="pick-share" href="#share">Share your pick →</a></div>
+      </div>
+      <div class="arena-copy"><div class="eyebrow"><i class="dot" style="background:var(--orange);box-shadow:none"></i> One clear action</div><h2 id="arena-copy-title">Make every visit feel like a moment.</h2><p id="arena-copy-text">No maze of forgotten categories. No wall of numbers. The new TopTen leads with the closest live clash, then gives visitors a reason to bring their people back.</p><div class="hero-actions" style="margin-top:8px"><a class="primary" href="#how">See the format</a><a class="secondary" href="#arena">Choose a contender ↓</a></div><p class="pay-note">Pick #1, #2 or any name in the arena to open its secure Stripe checkout.</p></div>
+    </section>
+    <section class="how" id="how" aria-label="How TopTen works"><article><span>01</span><h3>Find the clash</h3><p>The home page starts with the battle that has the most energy right now.</p></article><article><span>02</span><h3>Pick your side</h3><p>Every choice has a clear protagonist, challenger and reason to share the link.</p></article><article><span>03</span><h3>Bring the noise</h3><p>People return because rankings move — and because no one wants their side to lose.</p></article></section>
+    <section class="cta"><h2>The internet already has opinions. Give them an arena.</h2><a href="#arena">Start with a live battle →</a></section>
+    <section class="share-zone" id="share" aria-labelledby="share-title">
+      <div><div class="eyebrow"><i class="dot" style="background:var(--violet);box-shadow:none"></i> Make it travel</div><h2 id="share-title">Bring your side.</h2><p>A close battle is better when the other side sees it. Share the arena in one tap.</p></div>
+      <div class="share-grid" aria-label="Share TopTen">
+        <a class="share-link" data-share="x" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-x"><img src="https://cdn.simpleicons.org/x/ffffff" alt=""></span><span>Post on X</span></a>
+        <a class="share-link" data-share="whatsapp" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-wa"><img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt=""></span><span>WhatsApp</span></a>
+        <a class="share-link" data-share="telegram" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-tg"><img src="https://cdn.simpleicons.org/telegram/ffffff" alt=""></span><span>Telegram</span></a>
+        <a class="share-link" data-share="facebook" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-fb"><img src="https://cdn.simpleicons.org/facebook/ffffff" alt=""></span><span>Facebook</span></a>
+        <a class="share-link" data-share="reddit" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-reddit"><img src="https://cdn.simpleicons.org/reddit/ffffff" alt=""></span><span>Reddit</span></a>
+        <a class="share-link" data-share="linkedin" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-li" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6A2.5 2.5 0 0 1 0 3.5C0 2.12 1.12 1 2.5 1S4.98 2.12 4.98 3.5ZM.31 23.5h4.38V7.98H.31V23.5ZM7.43 7.98V23.5h4.38v-7.68c0-2.02.38-3.98 2.89-3.98 2.48 0 2.51 2.32 2.51 4.11v7.55h4.38v-8.44c0-4.14-.89-7.33-5.73-7.33-2.32 0-3.87 1.27-4.5 2.47h-.06V7.98H7.43Z"></path></svg></span><span>LinkedIn</span></a>
+        <a class="share-link" data-share="threads" target="_blank" rel="noopener noreferrer"><span class="share-icon brand-threads"><img src="https://cdn.simpleicons.org/threads/ffffff" alt=""></span><span>Threads</span></a>
+        <button class="share-action" type="button" data-copy="Instagram"><span class="share-icon brand-ig"><img src="https://cdn.simpleicons.org/instagram/ffffff" alt=""></span><span>Copy for Instagram</span></button>
+        <button class="share-action" type="button" data-copy="TikTok"><span class="share-icon brand-tiktok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt=""></span><span>Copy for TikTok</span></button>
+        <a class="share-link" data-share="email"><span class="share-icon brand-copy">✉</span><span>Email</span></a>
+        <button class="share-action" type="button" data-copy="link"><span class="share-icon brand-copy">↗</span><span>Copy link</span></button>
+        <button class="share-action" type="button" data-native-share><span class="share-icon brand-more">•••</span><span>More apps</span></button>
+      </div>
+      <p class="share-note" id="share-feedback" aria-live="polite">Instagram and TikTok receive the copied link, because they do not offer a reliable web share composer.</p>
+    </section>
+    <section class="sponsors" id="sponsors" aria-label="Sponsors and friends">
+      <div class="sponsors-head"><div><div class="eyebrow"><i class="dot" style="background:var(--orange);box-shadow:none"></i> Sponsors &amp; friends</div><h2>Good ideas move together.</h2></div><p>Discover the people and projects behind the momentum.</p></div>
+      <div class="sponsor-grid">
+        <a class="sponsor-card" href="https://rotabo.app/" target="_blank" rel="noopener noreferrer"><div class="sponsor-brand"><img class="sponsor-logo" src="https://www.google.com/s2/favicons?domain=rotabo.app&amp;sz=128" alt="Rotabo.app logo" loading="lazy"><strong>Rotabo.app</strong></div><em>Community</em><span>Need Me? Find Me!</span></a>
+        <a class="sponsor-card" href="https://gift.ceo/" target="_blank" rel="noopener noreferrer"><div class="sponsor-brand"><img class="sponsor-logo" src="https://www.google.com/s2/favicons?domain=gift.ceo&amp;sz=128" alt="gift.ceo logo" loading="lazy"><strong>gift.ceo</strong></div><em>For leaders</em><span>Only CEOs give here.</span></a>
+        <a class="sponsor-card" href="https://selfies.lol/" target="_blank" rel="noopener noreferrer"><div class="sponsor-brand"><img class="sponsor-logo" src="https://selfies.lol/brand/mark-1024-transparent.png" alt="selfies.lol original logo" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="sponsor-fallback" hidden aria-hidden="true">S</span><strong>selfies.lol</strong></div><em>Campus culture</em><span>Make your campus impossible to ignore.</span></a>
+        <a class="sponsor-card" href="https://autosportevent.com/" target="_blank" rel="noopener noreferrer"><div class="sponsor-brand"><img class="sponsor-logo" src="https://www.google.com/s2/favicons?domain=autosportevent.com&amp;sz=128" alt="Motorsport events logo" loading="lazy"><strong>Motorsport events · Sibiu</strong></div><em>Live events</em><span>Speed, sound and real-world action.</span></a>
+      </div>
+    </section>
+    <section class="admin-shell" id="admin" hidden aria-label="Admin dashboard">
+      <div class="admin-head"><div><div class="eyebrow"><i class="dot" style="background:var(--violet);box-shadow:none"></i> Private control room</div><h2>TopTen admin dashboard.</h2><p>Live traffic, payments, rankings and site activity in one place. Google access is restricted to the approved admin address.</p></div><button class="admin-button admin-signout" id="admin-signout" hidden>Sign out</button></div>
+      <div class="admin-login" id="admin-login"><div><h3>Sign in with Google</h3><p>Only <strong>bogdan.tanase.ch@gmail.com</strong> can open this dashboard.</p></div><button class="admin-button" id="admin-google-login">Continue with Google</button></div>
+      <p class="admin-status" id="admin-status" role="status">Admin access is protected.</p>
+      <div class="admin-dashboard" id="admin-dashboard" hidden>
+        <div class="admin-grid"><div class="admin-stat"><small>Total visitors</small><strong data-admin="visitors_total">—</strong></div><div class="admin-stat"><small>Visitors today</small><strong data-admin="visitors_today">—</strong></div><div class="admin-stat"><small>Online now</small><strong data-admin="online_now">—</strong></div><div class="admin-stat"><small>Revenue (USD)</small><strong data-admin="revenue_usd">—</strong></div><div class="admin-stat"><small>Ads / paid</small><strong data-admin="ads_visits">—</strong></div><div class="admin-stat"><small>Organic search</small><strong data-admin="organic_visits">—</strong></div><div class="admin-stat"><small>Direct visits</small><strong data-admin="direct_visits">—</strong></div><div class="admin-stat"><small>Active listings</small><strong data-admin="listings_total">—</strong></div><div class="admin-stat"><small>Payments</small><strong data-admin="payments_total">—</strong></div><div class="admin-stat"><small>Tracked events</small><strong data-admin="events_total">—</strong></div><div class="admin-stat"><small>Updated</small><strong data-admin="generated_at" style="font-size:1rem">—</strong></div></div>
+        <div class="admin-columns"><div><h3>Top listings by support</h3><table class="admin-table"><thead><tr><th>Name</th><th>Platform</th><th>Support</th><th>Payments</th></tr></thead><tbody id="admin-top-listings"></tbody></table><h3 style="margin-top:22px">Traffic sources</h3><table class="admin-table"><thead><tr><th>Source</th><th>Visits</th></tr></thead><tbody id="admin-sources"></tbody></table><h3 style="margin-top:22px">Top pages</h3><table class="admin-table"><thead><tr><th>Page</th><th>Visits</th></tr></thead><tbody id="admin-pages"></tbody></table></div><div><h3>Traffic · last 7 days</h3><table class="admin-table"><thead><tr><th>Day</th><th>Visits</th></tr></thead><tbody id="admin-traffic"></tbody></table><h3 style="margin-top:22px">Countries</h3><table class="admin-table"><thead><tr><th>Country</th><th>Visits</th></tr></thead><tbody id="admin-countries"></tbody></table><h3 style="margin-top:22px">Recent visitors (anonymous)</h3><table class="admin-table"><thead><tr><th>When</th><th>Source</th><th>Page</th></tr></thead><tbody id="admin-visitors"></tbody></table><h3 style="margin-top:22px">Recent payments</h3><table class="admin-table"><thead><tr><th>When</th><th>Amount</th></tr></thead><tbody id="admin-payments"></tbody></table><h3 style="margin-top:22px">Recent events</h3><table class="admin-table"><thead><tr><th>When</th><th>Event</th><th>Board</th></tr></thead><tbody id="admin-events"></tbody></table></div></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><strong>TOPTEN<span>.ONE</span></strong><div class="foot-origin"><span class="origin-badge"><span class="ch-flag" aria-label="Swiss flag"></span> Swiss made · Available worldwide</span></div><div>Live rankings for the conversations that matter now. · © 2026 · <a href="?admin=1" style="color:inherit">Admin</a></div></div></footer>
+  <script>
+    let shareUrl = 'https://topten.one/?share=36';
+    const shareText = 'Who deserves the top? Pick a side on TopTen.one — the live internet arena.';
+    const supabaseUrl = 'https://iezclmijwrtjibgflfqj.supabase.co';
+    const supabasePublishableKey = 'sb_publishable_87xx_2ubWysyGESKwbAICg_jDd4MGEL';
+    const visitorSessionKey = 'topten-visitor-session';
+    const visitorSession = (() => { let id = localStorage.getItem(visitorSessionKey); if (!id || !/^[0-9a-f-]{36}$/.test(id)) { id = crypto.randomUUID(); localStorage.setItem(visitorSessionKey, id); } return id; })();
+    const setVisitorNumbers = (total, online) => { document.querySelectorAll('.ticker-stats strong:first-of-type').forEach((node) => { node.textContent = Number(total).toLocaleString('en-US') + ' total visitors'; }); document.querySelectorAll('.ticker-stats strong:last-of-type').forEach((node) => { node.textContent = Number(online).toLocaleString('en-US') + ' online now'; }); document.querySelectorAll('[data-live-online]').forEach((node) => { node.textContent = Number(online).toLocaleString('en-US') + ' online'; }); document.querySelectorAll('[data-live-total]').forEach((node) => { node.textContent = Number(total).toLocaleString('en-US') + ' visitors'; }); };
+    const connectVisitorStats = async () => {
+      const headers = { apikey: supabasePublishableKey, Authorization: 'Bearer ' + supabasePublishableKey, 'Content-Type': 'application/json' };
+      try {
+        if (!sessionStorage.getItem('topten-visit-recorded')) { const visitUrl = new URL(window.location.href); const medium = visitUrl.searchParams.get('utm_medium'); await fetch(supabaseUrl + '/rest/v1/site_visits', { method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify({ path: window.location.pathname + window.location.search, referrer: document.referrer.slice(0, 400) || null, language: navigator.language.slice(0, 35), session_id: visitorSession, utm_source: visitUrl.searchParams.get('utm_source'), utm_medium: medium, utm_campaign: visitUrl.searchParams.get('utm_campaign'), user_agent: navigator.userAgent.slice(0, 240), device: /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop' }) }); sessionStorage.setItem('topten-visit-recorded', '1'); }
+        const totalResponse = await fetch(supabaseUrl + '/rest/v1/rpc/site_visitors', { method: 'POST', headers, body: '{}' });
+        const total = await totalResponse.json();
+        const presenceResponse = await fetch(supabaseUrl + '/rest/v1/rpc/site_presence_ping', { method: 'POST', headers, body: JSON.stringify({ p_session_id: visitorSession }) });
+        const online = await presenceResponse.json();
+        if (Number.isFinite(Number(total)) && Number.isFinite(Number(online))) setVisitorNumbers(total, online);
+      } catch {}
+    };
+    connectVisitorStats();
+    setInterval(connectVisitorStats, 5000);
+    const shareTargets = {
+      x: 'https://x.com/intent/post?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl),
+      whatsapp: 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + shareUrl),
+      telegram: 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText),
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl),
+      reddit: 'https://www.reddit.com/submit?url=' + encodeURIComponent(shareUrl) + '&title=' + encodeURIComponent(shareText),
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl),
+      threads: 'https://www.threads.net/intent/post?text=' + encodeURIComponent(shareText + ' ' + shareUrl),
+      email: 'mailto:?subject=' + encodeURIComponent(shareText) + '&body=' + encodeURIComponent(shareText + '\n\n' + shareUrl)
+    };
+    document.querySelectorAll('[data-share]').forEach((link) => { link.href = shareTargets[link.dataset.share]; });
+    const feedback = document.querySelector('#share-feedback');
+    const copyShareLink = async (platform) => {
+      try { await navigator.clipboard.writeText(shareUrl); feedback.textContent = platform ? 'Link copied — open ' + platform + ' and paste it into your post.' : 'Link copied. Bring your side in.'; }
+      catch { feedback.textContent = 'Copy this link: ' + shareUrl; }
+    };
+    document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', () => copyShareLink(button.dataset.copy === 'link' ? '' : button.dataset.copy)));
+    document.querySelector('[data-native-share]').addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: 'TopTen', text: shareText, url: shareUrl }); } catch {} }
+      else { copyShareLink('your preferred app'); }
+    });
+    const pickPanel = document.querySelector('#pick-panel');
+    const pickTrigger = document.querySelector('[data-open-pick]');
+    const pickFeedback = document.querySelector('#pick-feedback');
+    const pickChoices = [...document.querySelectorAll('[data-choice]')];
+    const customPick = document.querySelector('#custom-pick');
+    const pickSuggestions = document.querySelector('#pick-suggestions');
+    const payButtons = [...document.querySelectorAll('[data-pay]')];
+    const stripeLinks = {
+      one: 'https://buy.stripe.com/4gM8wIbNc0gt1ee2C00co0s',
+      two: 'https://buy.stripe.com/7sYaEQ04u6ER4qq0tS0co0t',
+      custom: 'https://buy.stripe.com/4gMeV69F48MZcWW3G40co0u'
+    };
+    let activePayTarget = 'custom';
+    let customPickConfirmed = false;
+    const refreshShareLinks = () => {
+      const topic = arenaTopics[activeTopicKey];
+      const chosen = activePayTarget === 'one' ? topic?.one?.[1] : activePayTarget === 'two' ? topic?.two?.[1] : customPick.value.trim();
+      const slug = (chosen || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+      shareUrl = 'https://topten.one/?topic=' + encodeURIComponent(activeTopicKey) + (slug ? '&pick=' + encodeURIComponent(slug) : '');
+      shareTargets.x = 'https://x.com/intent/post?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+      shareTargets.whatsapp = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+      shareTargets.telegram = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(shareText);
+      shareTargets.facebook = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
+      shareTargets.reddit = 'https://www.reddit.com/submit?url=' + encodeURIComponent(shareUrl) + '&title=' + encodeURIComponent(shareText);
+      shareTargets.linkedin = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl);
+      shareTargets.threads = 'https://www.threads.net/intent/post?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+      shareTargets.email = 'mailto:?subject=' + encodeURIComponent(shareText) + '&body=' + encodeURIComponent(shareText + '\n\n' + shareUrl);
+      document.querySelectorAll('[data-share]').forEach((link) => { link.href = shareTargets[link.dataset.share]; });
+    };
+    const buildCheckoutUrl = (target, amount) => {
+      const customSlug = target === 'custom' ? (customPick.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64)) : '';
+      const ref = 'topten_' + activeTopicKey + '_' + target + (customSlug ? '_' + customSlug : '');
+      const base = stripeLinks[target] || stripeLinks.custom;
+      try { sessionStorage.setItem('topten-last-payment', JSON.stringify({ ref, target, topic: activeTopicKey })); } catch {}
+      return base + '?client_reference_id=' + encodeURIComponent(ref) + (amount && amount !== 'custom' ? '&prefilled_amount=' + encodeURIComponent(amount) : '');
+    };
+    const refreshPayLinks = () => payButtons.forEach((button) => {
+      const customReady = activePayTarget !== 'custom' || customPickConfirmed;
+      if (customReady) {
+        button.href = buildCheckoutUrl(activePayTarget, button.dataset.pay);
+        button.setAttribute('aria-label', 'Open secure Stripe checkout for ' + button.dataset.pay + ' dollars');
+        button.removeAttribute('aria-disabled');
+      } else {
+        button.removeAttribute('href');
+        button.setAttribute('aria-disabled', 'true');
+        button.setAttribute('aria-label', 'Choose and confirm a name before opening Stripe checkout');
+      }
+    });
+    let activeTopicKey = 'creators';
+    const topicCatalogs = { creators: ['MrBeast','IShowSpeed','Kai Cenat','Speed','Pokimane','xQc','Mark Rober','Emma Chamberlain','HasanAbi','Logan Paul','MKBHD','Alex Cooper','PewDiePie','KSI','Adin Ross','Ludwig','Ninja','Mrwhosetheboss','Dude Perfect','Sidemen','Rhett & Link','Charli D’Amelio','Addison Rae','David Dobrik','Cody Ko','Danny Duncan','Zach King','Lilly Singh','Casey Neistat','Marques Brownlee','Ali Abdaal','Gary Vaynerchuk','Smosh','The Try Guys','Tana Mongeau','Amouranth','Jacksepticeye','Markiplier','Tom Scott','Huda Beauty'], sport: ['Mbappé','Haaland','Messi','Cristiano Ronaldo','Lando Norris','Lewis Hamilton','LeBron James','Stephen Curry','Conor McGregor','Neymar Jr','Vinícius Júnior','Jude Bellingham','Bukayo Saka','Mohamed Salah','Max Verstappen','Charles Leclerc','Novak Djokovic','Carlos Alcaraz','Coco Gauff','Serena Williams','Simone Biles','Tiger Woods','Rory McIlroy','Patrick Mahomes','Tom Brady','Shohei Ohtani','Giannis Antetokounmpo','Kevin Durant','Anthony Edwards','Katie Ledecky','Usain Bolt','Manny Pacquiao','Alex Pereira','Jon Jones','Ilia Topuria','Aitana Bonmatí','Marta','Mikaela Shiffrin','Ohtani Shohei','Travis Kelce'], entertainment: ['Beyoncé','Taylor Swift','The Weeknd','Billie Eilish','Bad Bunny','Drake','Zendaya','Margot Robbie','Christopher Nolan','Ariana Grande','Sabrina Carpenter','Lady Gaga','Rihanna','Dua Lipa','Kendrick Lamar','Travis Scott','Harry Styles','Bruno Mars','Selena Gomez','Justin Bieber','Miley Cyrus','Timothée Chalamet','Florence Pugh','Jenna Ortega','Pedro Pascal','Ryan Gosling','Emma Stone','Denzel Washington','Leonardo DiCaprio','Tom Holland','Anya Taylor-Joy','Oppenheimer','Stranger Things','The Last of Us','Barbie','Marvel','Netflix','Spotify Wrapped','Coachella'], gaming: ['GTA VI','Minecraft','Fortnite','League of Legends','Valorant','Nintendo Switch 2','PlayStation 5','Xbox Series X','Roblox','Call of Duty','Counter-Strike 2','Elden Ring','The Witcher 4','Pokémon','Super Mario','Zelda','Apex Legends','Overwatch 2','Dota 2','PUBG','Rocket League','FIFA','NBA 2K','Among Us','Baldur’s Gate 3','Cyberpunk 2077','Hades II','Steam Deck','Meta Quest','Riot Games','Epic Games','NVIDIA GeForce','PlayStation VR2','Xbox Game Pass','Twitch Gaming','Unity','Unreal Engine','Nintendo Direct','Speedrunning','Esports World Cup'], ai: ['ChatGPT','Claude','Gemini','Perplexity','Midjourney','Notion','Cursor','Apple','Google','Microsoft','OpenAI','Tesla','Spotify','Anthropic','Meta AI','Grok','DeepSeek','Mistral AI','xAI','Runway','Suno','ElevenLabs','Canva AI','Adobe Firefly','GitHub Copilot','Microsoft Copilot','Amazon AI','NVIDIA AI','Hugging Face','Stability AI','Replit','Vercel','Figma AI','Zapier AI','Grammarly','Otter.ai','Character.AI','Cohere','Scale AI','IBM watsonx'] };
+    const renderSuggestions = () => {
+      const query = customPick.value.trim().toLowerCase();
+      pickSuggestions.replaceChildren();
+      const catalog = topicCatalogs[activeTopicKey] || [];
+      const leaders = (liveRankings[activeTopicKey] || []).filter((row) => Number(row.total_cents || 0) > 0).sort((a, b) => Number(b.total_cents || 0) - Number(a.total_cents || 0)).map((row) => row.handle).filter((name) => !query || name.toLowerCase().startsWith(query));
+      const liveNames = (liveRankings[activeTopicKey] || []).map((row) => row.handle).filter(Boolean);
+      const globalNames = [...new Set([...catalog, ...liveNames])];
+      const matches = [...new Set([...leaders, ...globalNames.filter((name) => !query || name.toLowerCase().startsWith(query))])].slice(0, 40);
+      matches.forEach((name) => { const option = document.createElement('button'); option.type = 'button'; option.setAttribute('role', 'option'); option.textContent = name; option.addEventListener('click', () => { customPick.value = name; activePayTarget = 'custom'; customPickConfirmed = true; pickSuggestions.hidden = true; pickFeedback.textContent = 'You backed ' + name + '. Choose a support amount below.'; refreshPayLinks(); refreshShareLinks(); customPick.focus(); }); pickSuggestions.appendChild(option); });
+      pickSuggestions.hidden = matches.length === 0;
+    };
+    customPick.addEventListener('input', () => { activePayTarget = 'custom'; customPickConfirmed = customPick.value.trim().length > 0; renderSuggestions(); refreshPayLinks(); });
+    customPick.addEventListener('focus', renderSuggestions);
+    const updatePickChoices = (topic) => {
+      pickChoices[0].textContent = 'Back ' + topic.one[1];
+      pickChoices[1].textContent = topic.two ? 'Back ' + topic.two[1] : 'No second live ranking';
+      pickChoices.forEach((choice) => choice.classList.remove('selected'));
+      customPick.value = '';
+      customPickConfirmed = false;
+      pickSuggestions.hidden = true;
+      pickFeedback.textContent = 'Choose a name, or write the one you want, then bring your side into the debate.';
+    };
+    pickTrigger.addEventListener('click', () => {
+      const open = pickPanel.hasAttribute('hidden');
+      pickPanel.toggleAttribute('hidden', !open);
+      pickTrigger.setAttribute('aria-expanded', String(open));
+      if (open) pickPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (open) { activePayTarget = 'custom'; customPickConfirmed = false; refreshPayLinks(); }
+    });
+    document.querySelectorAll('[data-open-pay]').forEach((trigger) => trigger.addEventListener('click', () => {
+      activePayTarget = trigger.dataset.openPay;
+      pickPanel.hidden = false;
+      pickTrigger.setAttribute('aria-expanded', 'true');
+      pickChoices.forEach((item) => item.classList.toggle('selected', item.dataset.choice === activePayTarget));
+      const selectedName = activePayTarget === 'one' ? document.querySelector('#arena-name-one').textContent : document.querySelector('#arena-name-two').textContent;
+      pickFeedback.textContent = 'You are backing ' + selectedName + '. Choose a support amount below.';
+      refreshPayLinks();
+      pickPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }));
+    pickChoices.forEach((choice) => choice.addEventListener('click', () => {
+      activePayTarget = choice.dataset.choice;
+      pickChoices.forEach((item) => item.classList.toggle('selected', item === choice));
+      customPick.value = '';
+      customPickConfirmed = false;
+      pickSuggestions.hidden = true;
+      pickFeedback.textContent = 'You backed ' + choice.textContent.replace('Back ', '') + '. Now bring your side into the debate.';
+      refreshPayLinks();
+      refreshShareLinks();
+    }));
+    document.querySelector('[data-custom-pick]').addEventListener('click', () => {
+      const name = customPick.value.trim();
+      if (!name) { pickFeedback.textContent = 'Write the name you want to back first.'; customPick.focus(); return; }
+      pickChoices.forEach((item) => item.classList.remove('selected'));
+      activePayTarget = 'custom';
+      customPickConfirmed = true;
+      pickFeedback.textContent = 'You backed ' + name + '. Now bring your side into the debate.';
+      refreshPayLinks();
+      refreshShareLinks();
+    });
+    const arenaTopics = {
+      creators: { title: 'Creators Arena', status: 'Global top creators', one: ['M', 'MrBeast', 'Creators · $0.00 support', 'LIVE'], two: ['I', 'IShowSpeed', 'Creators · $0.00 support', 'LIVE'], copyTitle: 'Make every visit feel like a moment.', copy: 'The creator clash with the most energy takes center stage. Pick a side, bring your people, and watch the board move.' },
+      sport: { title: 'Sport Arena', status: '4 battles live', one: ['M', 'Mbappé', 'Football · $0.00 support', 'LIVE'], two: ['H', 'Haaland', 'Football · $0.00 support', 'LIVE'], copyTitle: 'The big game starts before kickoff.', copy: 'Fast rivalries, clear stakes and a reason for every fan to return. This is sport made for the group chat.' },
+      entertainment: { title: 'Entertainment Arena', status: '2 battles live', one: ['B', 'Beyoncé', 'Music · $13.00 support', 'LIVE'], two: ['T', 'Taylor Swift', 'Music · $12.00 support', 'LIVE'], copyTitle: 'Culture moves when the crowd decides.', copy: 'Music, film and pop culture meet in a clean, live debate. Choose the next icon and make the conversation travel.' },
+      gaming: { title: 'Gaming Arena', status: '3 battles live', one: ['G', 'GTA VI', 'Games · $0.00 support', 'LIVE'], two: ['M', 'Minecraft', 'Games · $0.00 support', 'LIVE'], copyTitle: 'Every lobby has a favorite.', copy: 'Settle the arguments around games, esports and consoles with a live board your friends can move together.' },
+      ai: { title: 'Tech & AI Arena', status: '3 battles live', one: ['C', 'ChatGPT', 'AI tools · $0.00 support', 'LIVE'], two: ['C', 'Claude', 'AI tools · $0.00 support', 'LIVE'], copyTitle: 'Tomorrow gets a scoreboard.', copy: 'The tools changing the day-to-day deserve a sharper debate. Put the future to a live public vote.' }
+    };
+    const setArenaTopic = (key) => {
+      const topic = arenaTopics[key];
+      if (!topic) return;
+      activeTopicKey = key;
+      document.querySelector('#arena-title').textContent = topic.title;
+      document.querySelector('#arena-status').textContent = topic.status;
+      document.querySelector('#arena-avatar-one').textContent = topic.one[0];
+      document.querySelector('#arena-name-one').textContent = topic.one[1];
+      document.querySelector('#arena-meta-one').textContent = topic.one[2];
+      document.querySelector('#arena-move-one').textContent = topic.one[3] + ' · BACK';
+      if (topic.two) {
+        document.querySelector('#arena-pay-two').setAttribute('aria-hidden', 'false');
+        document.querySelector('#arena-avatar-two').textContent = topic.two[0];
+        document.querySelector('#arena-name-two').textContent = topic.two[1];
+        document.querySelector('#arena-meta-two').textContent = topic.two[2];
+        document.querySelector('#arena-move-two').textContent = topic.two[3] + ' · BACK';
+      }
+      document.querySelector('#arena-pay-two').hidden = !topic.two;
+      document.querySelector('#arena-pay-two').setAttribute('aria-hidden', topic.two ? 'false' : 'true');
+      document.querySelector('#arena-pay-one').setAttribute('aria-label', 'Support ' + topic.one[1] + ' and choose an amount');
+      if (topic.two) document.querySelector('#arena-pay-two').setAttribute('aria-label', 'Support ' + topic.two[1] + ' and choose an amount');
+      document.querySelector('#arena-copy-title').textContent = topic.copyTitle;
+      document.querySelector('#arena-copy-text').textContent = topic.copy;
+      updatePickChoices(topic);
+      refreshPayLinks();
+      refreshShareLinks();
+    };
+    const applyShareContext = () => {
+      const params = new URLSearchParams(window.location.search);
+      const topic = params.get('topic');
+      const pick = params.get('pick');
+      if (topic && arenaTopics[topic]) setArenaTopic(topic);
+      if (pick) { customPick.value = pick.replace(/-/g, ' '); activePayTarget = 'custom'; customPickConfirmed = true; pickFeedback.textContent = 'Shared pick: ' + customPick.value + '.'; refreshPayLinks(); refreshShareLinks(); }
+    };
+    applyShareContext();
+    const liveRankings = {};
+    const rankingConfig = {
+      creators: { platform: 'podcasts', label: 'CREATORS', meta: 'Creators' },
+      sport: { platform: 'football-players', label: 'SPORT', meta: 'Football' },
+      entertainment: { platform: 'artists', label: 'ENTERTAINMENT', meta: 'Music' },
+      gaming: { platform: 'games', label: 'GAMING', meta: 'Games' },
+      ai: { platform: 'startups', label: 'TECH & AI', meta: 'AI tools' }
+    };
+    const formatSupport = (cents) => '$' + (Number(cents || 0) / 100).toFixed(2) + ' support';
+    const getDisplayRows = (key) => {
+      const live = liveRankings[key] || [];
+      if (key === 'creators') {
+        return (topicCatalogs.creators || []).slice(0, 2).map((name, originalIndex) => ({ ...(live.find((item) => String(item.handle || '').toLowerCase() === name.toLowerCase()) || ({ handle: name, total_cents: 0 })), originalIndex })).sort((a, b) => Number(b.total_cents || 0) - Number(a.total_cents || 0) || a.originalIndex - b.originalIndex);
+      }
+      const liveNames = new Set(live.map((row) => String(row.handle || '').toLowerCase()));
+      const catalogFallback = (topicCatalogs[key] || []).slice(0, 3).filter((name) => !liveNames.has(name.toLowerCase())).map((name) => ({ handle: name, total_cents: 0 }));
+      return [...live.map((row, originalIndex) => ({ ...row, originalIndex })), ...catalogFallback.map((row, originalIndex) => ({ ...row, originalIndex: live.length + originalIndex }))].sort((a, b) => Number(b.total_cents || 0) - Number(a.total_cents || 0) || a.originalIndex - b.originalIndex).slice(0, 3);
+    };
+    const renderLiveTicker = () => {
+      const entries = Object.entries(rankingConfig).flatMap(([key, config]) => getDisplayRows(key).slice(0, 3).map((row, index) => ({ key, label: config.label, rank: index + 1, name: row.handle, cents: row.total_cents })));
+      if (!entries.length) return;
+      document.querySelectorAll('.ticker-run').forEach((run, runIndex) => {
+        const stats = document.createElement('span'); stats.className = 'ticker-stats';
+        const dot = document.createElement('i'); dot.className = 'ticker-live-dot'; dot.setAttribute('aria-hidden', 'true'); stats.append(dot);
+        const live = document.createElement('b'); live.textContent = 'LIVE'; stats.append(live);
+        const total = document.createElement('strong'); total.textContent = run.querySelector('.ticker-stats strong:first-of-type')?.textContent || 'Live total visitors'; stats.append(' ', total, ' · ');
+        const online = document.createElement('strong'); online.textContent = run.querySelector('.ticker-stats strong:last-of-type')?.textContent || 'Online now'; stats.append(online);
+        run.replaceChildren(stats);
+        entries.forEach((entry) => { const item = document.createElement('span'); item.className = 'ticker-item ticker-' + entry.key; const rank = document.createElement('b'); rank.textContent = entry.label + ' #' + entry.rank; item.append(rank, ' ', entry.name, ' · ', formatSupport(entry.cents)); if (Number(entry.cents || 0) > 0) { const paid = document.createElement('em'); paid.textContent = ' · PAID · VERIFIED'; item.append(paid); } run.append(item); });
+      });
+    };
+    const renderLivePreview = () => {
+      document.querySelectorAll('[data-preview]').forEach((card) => {
+        const key = card.dataset.preview;
+        const liveRows = liveRankings[key] || [];
+        const rows = getDisplayRows(key);
+        const names = rows.slice(0, 2).map((row) => row.handle);
+        card.querySelector('small').textContent = names.length > 1 ? names.join(' vs ') : names[0] || 'Awaiting community picks';
+        const hasLiveMatch = liveRows.some((row) => names.some((name) => name.toLowerCase() === String(row.handle || '').toLowerCase()));
+        card.querySelector('b').textContent = hasLiveMatch ? (liveRows.some((row) => Number(row.total_cents || 0) > 0) ? 'UPDATED LIVE' : 'LIVE · NO SUPPORT YET') : (names.length ? 'LIVE COMMUNITY' : 'WAITING FOR DATA');
+      });
+    };
+    const renderArenaHistory = () => {
+      const list = document.querySelector('#arena-history-list');
+      if (!list) return;
+      const paid = (liveRankings[activeTopicKey] || []).filter((row) => Number(row.total_cents || 0) > 0);
+      list.replaceChildren();
+      if (!paid.length) { const empty = document.createElement('p'); empty.className = 'arena-history-empty'; empty.textContent = 'No verified support in this arena yet.'; list.append(empty); return; }
+      paid.forEach((row) => { const item = document.createElement('div'); item.className = 'arena-history-item'; const name = document.createElement('strong'); name.textContent = row.handle; const amount = document.createElement('span'); amount.textContent = formatSupport(row.total_cents); item.append(name, amount); list.append(item); });
+    };
+    const applyLiveArena = (key) => {
+      const rows = liveRankings[key] || [];
+      const config = rankingConfig[key];
+      const displayRows = getDisplayRows(key);
+      if (!config || !displayRows.length) return;
+      const topic = arenaTopics[key];
+      const make = (row) => [String(row.handle || '?').trim().charAt(0).toUpperCase(), row.handle, config.meta + ' · ' + formatSupport(row.total_cents), 'LIVE'];
+      topic.one = make(displayRows[0]); topic.two = displayRows[1] ? make(displayRows[1]) : null; topic.status = key === 'creators' ? 'Global top creators' : (rows.length ? rows.length + ' live rankings' : 'Community rankings');
+      if (activeTopicKey !== key) return;
+      document.querySelector('#arena-status').textContent = topic.status;
+      document.querySelector('#arena-avatar-one').textContent = topic.one[0];
+      document.querySelector('#arena-name-one').textContent = topic.one[1];
+      document.querySelector('#arena-meta-one').textContent = topic.one[2];
+      document.querySelector('#arena-move-one').textContent = topic.one[3] + ' · BACK';
+      document.querySelector('#arena-pay-one').setAttribute('aria-label', 'Support ' + topic.one[1] + ' and choose an amount');
+      if (topic.two) {
+        document.querySelector('#arena-pay-two').hidden = false;
+        document.querySelector('#arena-pay-two').setAttribute('aria-label', 'Support ' + topic.two[1] + ' and choose an amount');
+        document.querySelector('#arena-avatar-two').textContent = topic.two[0];
+        document.querySelector('#arena-name-two').textContent = topic.two[1];
+        document.querySelector('#arena-meta-two').textContent = topic.two[2];
+        document.querySelector('#arena-move-two').textContent = topic.two[3] + ' · BACK';
+      } else { document.querySelector('#arena-pay-two').hidden = true; document.querySelector('#arena-pay-two').setAttribute('aria-hidden', 'true'); }
+      pickChoices[0].textContent = 'Back ' + topic.one[1];
+      pickChoices[1].textContent = topic.two ? 'Back ' + topic.two[1] : 'No second live ranking';
+      renderArenaHistory();
+    };
+    const refreshLiveRankings = async () => {
+      const headers = { apikey: supabasePublishableKey, Authorization: 'Bearer ' + supabasePublishableKey };
+      await Promise.all(Object.entries(rankingConfig).map(async ([key, config]) => {
+        try {
+          const query = 'select=handle,total_cents,last_paid_at,platform&platform=eq.' + encodeURIComponent(config.platform) + '&hidden=eq.false&order=total_cents.desc,last_paid_at.desc.nullslast&limit=100';
+          const response = await fetch(supabaseUrl + '/rest/v1/listings?' + query, { headers });
+          if (!response.ok) return;
+          liveRankings[key] = await response.json();
+          applyLiveArena(key);
+        } catch {}
+      }));
+      renderLivePreview();
+      renderLiveTicker();
+    };
+    refreshLiveRankings();
+    setInterval(refreshLiveRankings, 10000);
+    document.querySelectorAll('[data-topic]').forEach((topic) => topic.addEventListener('click', (event) => { event.preventDefault(); setArenaTopic(topic.dataset.topic); renderArenaHistory(); history.replaceState({}, '', '?topic=' + encodeURIComponent(topic.dataset.topic) + '#arena'); const target = topic.dataset.targetCard && document.querySelector('#arena-pay-' + topic.dataset.targetCard); if (target) window.setTimeout(() => { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); target.focus({ preventScroll: true }); }, 40); }));
+    document.querySelector('[data-open-top-pay]').addEventListener('click', (event) => {
+      event.preventDefault();
+      document.querySelector('#arena').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(() => document.querySelector('#arena-pay-one').click(), 250);
+    });
+    document.querySelectorAll('.navlinks a[href^="#"]:not([data-open-top-pay])').forEach((link) => link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target || event.defaultPrevented) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState({}, '', link.getAttribute('href'));
+    }));
+    const adminShell = document.querySelector('#admin');
+    const adminLogin = document.querySelector('#admin-login');
+    const adminDashboard = document.querySelector('#admin-dashboard');
+    const adminStatus = document.querySelector('#admin-status');
+    const adminSignout = document.querySelector('#admin-signout');
+    const adminEmail = 'bogdan.tanase.ch@gmail.com';
+    let adminClient = null;
+    const showAdminRoute = () => {
+      const isAdminRoute = window.location.hash === '#admin' || new URLSearchParams(window.location.search).get('admin') === '1';
+      adminShell.hidden = !isAdminRoute;
+      if (isAdminRoute) adminShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    const renderAdminSummary = (summary) => {
+      ['visitors_total','visitors_today','online_now','listings_total','payments_total','events_total'].forEach((key) => { const node = document.querySelector('[data-admin="' + key + '"]'); if (node) node.textContent = Number(summary[key] || 0).toLocaleString('en-US'); });
+      document.querySelector('[data-admin="revenue_usd"]').textContent = '$' + Number(summary.revenue_usd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.querySelector('[data-admin="generated_at"]').textContent = new Date(summary.generated_at).toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+      ['ads_visits','organic_visits','direct_visits'].forEach((key) => { const node = document.querySelector('[data-admin="' + key + '"]'); if (node) node.textContent = Number(summary[key] || 0).toLocaleString('en-US'); });
+      const top = document.querySelector('#admin-top-listings'); top.replaceChildren(); (summary.top_listings || []).forEach((row) => { const tr = document.createElement('tr'); [row.handle, row.platform, '$' + (Number(row.total_cents || 0) / 100).toFixed(2), row.payments].forEach((value) => { const td = document.createElement('td'); td.textContent = value; tr.appendChild(td); }); top.appendChild(tr); });
+      const traffic = document.querySelector('#admin-traffic'); traffic.replaceChildren(); (summary.traffic_7d || []).forEach((row) => { const tr = document.createElement('tr'); [row.day, row.visits].forEach((value) => { const td = document.createElement('td'); td.textContent = value; tr.appendChild(td); }); traffic.appendChild(tr); });
+      const fillRows = (selector, rows, fields) => { const body = document.querySelector(selector); body.replaceChildren(); (rows || []).forEach((row) => { const tr = document.createElement('tr'); fields.forEach((field) => { const td = document.createElement('td'); td.textContent = row[field] ?? '—'; tr.appendChild(td); }); body.appendChild(tr); }); };
+      fillRows('#admin-sources', summary.traffic_sources, ['source','visits']);
+      fillRows('#admin-pages', summary.top_pages, ['path','visits']);
+      fillRows('#admin-countries', summary.countries, ['country','visits']);
+      fillRows('#admin-visitors', (summary.recent_visitors || []).map((row) => ({ when: new Date(row.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), source: row.source, page: row.path })), ['when','source','page']);
+      fillRows('#admin-events', (summary.recent_events || []).map((row) => ({ when: new Date(row.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), name: row.name, board: row.board || '—' })), ['when','name','board']);
+      const payments = document.querySelector('#admin-payments'); payments.replaceChildren(); (summary.recent_payments || []).forEach((row) => { const tr = document.createElement('tr'); const when = new Date(row.created_at).toLocaleString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); [when, '$' + Number(row.amount_usd || 0).toFixed(2)].forEach((value) => { const td = document.createElement('td'); td.textContent = value; tr.appendChild(td); }); payments.appendChild(tr); });
+    };
+    const loadAdminSummary = async () => { if (!adminClient) return; const { data, error } = await adminClient.rpc('admin_dashboard_summary'); if (error) { adminStatus.textContent = 'Dashboard data could not be loaded: ' + error.message; return; } renderAdminSummary(data); adminStatus.textContent = 'Signed in as ' + adminEmail + ' · live data refreshes every 10 seconds.'; };
+    const setAdminSession = async (session) => {
+      const email = session?.user?.email?.toLowerCase() || '';
+      if (!session) { adminLogin.hidden = false; adminDashboard.hidden = true; adminSignout.hidden = true; adminStatus.textContent = 'Admin access is protected.'; return; }
+      if (email !== adminEmail) { await adminClient.auth.signOut(); adminLogin.hidden = false; adminDashboard.hidden = true; adminSignout.hidden = true; adminStatus.textContent = 'Access denied. This dashboard is private.'; return; }
+      adminLogin.hidden = true; adminDashboard.hidden = false; adminSignout.hidden = false; adminStatus.textContent = 'Signed in as ' + email + ' · live data refreshes every 10 seconds.'; await loadAdminSummary();
+    };
+    const setupAdminAuth = async () => {
+      try {
+        const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2.57.0');
+        adminClient = createClient(supabaseUrl, supabasePublishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+        adminClient.auth.onAuthStateChange((_event, session) => { setAdminSession(session); });
+        const { data } = await adminClient.auth.getSession(); await setAdminSession(data.session);
+        document.querySelector('#admin-google-login').addEventListener('click', async () => { adminStatus.textContent = 'Opening Google sign-in…'; const { error } = await adminClient.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: window.location.origin + window.location.pathname + '?admin=1' } }); if (error) adminStatus.textContent = 'Google sign-in could not start: ' + error.message; });
+        adminSignout.addEventListener('click', async () => { await adminClient.auth.signOut(); });
+        window.setInterval(() => { if (!adminDashboard.hidden) loadAdminSummary(); }, 10000);
+      } catch (error) { adminStatus.textContent = 'Admin sign-in is unavailable until Google OAuth is enabled in Supabase Auth.'; }
+    };
+    window.addEventListener('hashchange', showAdminRoute);
+    showAdminRoute();
+    setupAdminAuth();
+    const handlePaymentReturn = async () => {
+      const sessionId = new URLSearchParams(window.location.search).get('session_id');
+      if (!sessionId) return;
+      const status = document.querySelector('#payment-status');
+      status.hidden = false;
+      status.textContent = 'Payment received. Confirming your contribution and refreshing the live rank…';
+      let saved = null; try { saved = JSON.parse(sessionStorage.getItem('topten-last-payment') || 'null'); } catch {}
+      if (saved?.topic) setArenaTopic(saved.topic);
+      const headers = { apikey: supabasePublishableKey, Authorization: 'Bearer ' + supabasePublishableKey, 'Content-Type': 'application/json' };
+      try {
+        const response = await fetch(supabaseUrl + '/rest/v1/rpc/payment_result', { method: 'POST', headers, body: JSON.stringify({ p_session_id: sessionId, p_client_ref: saved?.ref || null }) });
+        const result = await response.json();
+        const row = Array.isArray(result) ? result[0] : result;
+        const paidTopic = row?.platform ? Object.entries(rankingConfig).find(([, config]) => config.platform === row.platform)?.[0] : null;
+        if (paidTopic) {
+          setArenaTopic(paidTopic);
+          if (row.handle) {
+            customPick.value = row.handle; activePayTarget = 'custom'; customPickConfirmed = true; refreshShareLinks();
+            const currentRows = [...(liveRankings[paidTopic] || [])];
+            const existingIndex = currentRows.findIndex((item) => String(item.handle || '').toLowerCase() === String(row.handle).toLowerCase());
+            const existing = existingIndex >= 0 ? currentRows[existingIndex] : { handle: row.handle, total_cents: 0, last_paid_at: null };
+            existing.total_cents = Number(row.total_cents ?? (Number(existing.total_cents || 0) + Number(row.amount_cents || 0)));
+            existing.last_paid_at = row.last_paid_at || new Date().toISOString();
+            if (existingIndex < 0) currentRows.push(existing); else currentRows[existingIndex] = existing;
+            liveRankings[paidTopic] = currentRows;
+            applyLiveArena(paidTopic); renderLiveTicker();
+            const recent = document.querySelector('#arena-recent-payment'); recent.textContent = 'Recently paid · ' + row.handle + ' · ' + formatSupport(row.amount_cents) + ' · PAID · VERIFIED'; recent.hidden = false;
+          }
+          await refreshLiveRankings();
+        }
+        if (row?.rank_after != null) {
+          status.textContent = 'Payment confirmed — rank updated to #' + row.rank_after + ' in the live arena.';
+          document.querySelector('#arena-status').textContent = 'Rank updated live';
+        } else {
+          status.textContent = 'Payment received — your vote is confirmed and the live rank is refreshing now.';
+          document.querySelector('#arena-status').textContent = 'Refreshing rank…';
+        }
+      } catch {
+        status.textContent = 'Payment received — your vote is safe. The live rank will refresh as Stripe finishes confirmation.';
+      }
+      history.replaceState({}, '', window.location.pathname + '#arena');
+      document.querySelector('#arena').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    handlePaymentReturn();
+  </script>
 </body>
 </html>

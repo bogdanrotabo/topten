@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">TopTen.one — The internet decides</title>
+  <desc id="desc">TopTen is the live internet arena. Pick a side. Back a name. Watch the ranking move.</desc>
+  <rect width="1200" height="630" fill="#0c0c0d"/>
+  <circle cx="1080" cy="40" r="300" fill="none" stroke="#e9ff4f" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="1080" cy="40" r="210" fill="none" stroke="#7457ff" stroke-opacity=".35" stroke-width="2"/>
+  <text x="72" y="92" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" letter-spacing="-1">TOPTEN<tspan fill="#e9ff4f">.ONE</tspan></text>
+  <rect x="74" y="142" width="14" height="14" rx="7" fill="#e9ff4f"/>
+  <text x="105" y="156" fill="#d3d3cd" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="3">THE LIVE INTERNET ARENA</text>
+  <text x="72" y="310" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="900" letter-spacing="-5">WHO DESERVES</text>
+  <text x="72" y="405" fill="#e9ff4f" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="900" letter-spacing="-5">THE TOP?</text>
+  <text x="76" y="486" fill="#c9c9c3" font-family="Arial, Helvetica, sans-serif" font-size="27">Pick a side. Back a name. Watch the live ranking move.</text>
+  <rect x="76" y="535" width="220" height="4" fill="#7457ff"/>
+  <rect x="76" y="557" width="18" height="18" rx="3" fill="#ff0000"/><rect x="80" y="564" width="10" height="4" fill="#fff"/><rect x="83" y="561" width="4" height="10" fill="#fff"/>
+  <text x="108" y="574" fill="#e9ff4f" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="1.6">SWISS MADE · AVAILABLE WORLDWIDE</text>
+</svg>
