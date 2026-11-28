@@ -301,15 +301,33 @@ function signInSheet(why) {
 function shareLinks(url, text) {
   const u = encodeURIComponent(url); const t = encodeURIComponent(text);
   return [
+    ['X', `https://x.com/intent/post?text=${t}&url=${u}`],
     ['WhatsApp', `https://wa.me/?text=${t}%20${u}`],
-    ['X', `https://twitter.com/intent/tweet?text=${t}&url=${u}`],
-    ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
     ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`],
+    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ['Threads', `https://www.threads.net/intent/post?text=${t}%20${u}`],
+    ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
+    ['Email', `mailto:?subject=${t}&body=${t}%0A%0A${u}`],
   ];
 }
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast('Link copied.'); }
   catch (_) { prompt('Copy this link:', text); }
+}
+
+/* The share bar on every page: the links are already in the HTML; these are
+   the two things a link cannot do. */
+function wireSharebars() {
+  for (const bar of $$('.sharebar')) {
+    const url = bar.dataset.shareUrl; const text = bar.dataset.shareText;
+    $('[data-share-copy]', bar).addEventListener('click', () => copy(url));
+    const more = $('[data-share-sheet]', bar);
+    if (navigator.share) {
+      more.hidden = false;
+      more.addEventListener('click', () => navigator.share({ title: 'TOPTEN.ONE', text, url }).catch(() => {}));
+    }
+  }
 }
 
 /* ------------------------------------------------------------ story card -- */
@@ -890,7 +908,7 @@ async function clip() {
       <div class="panel" id="rank" style="display:grid;gap:10px">${rankLine()}<div id="vote-slot">${voteBtn()}</div></div>
       <div class="panel" style="display:grid;gap:12px"><h2 style="font-size:1.6rem">${mine ? 'Share my clip' : 'Share this clip'}</h2>
         <div class="share">${navigator.share ? `<button type="button" class="btn btn--primary btn--small" id="native">${mine ? 'Share my clip' : 'Share'}</button>` : ''}
-          ${shareLinks(url, text).map(([n, h]) => `<a class="btn btn--ghost btn--small" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')}
+          ${shareLinks(url, text).map(([n, h]) => `<a class="btn btn--ghost btn--small" href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}
           <button type="button" class="btn btn--ghost btn--small" id="copy">Copy link</button></div>
         <div><button type="button" class="btn btn--ghost btn--small" id="story">Make a Story card (1080 × 1920)</button></div></div>
       <p class="note"><button type="button" class="linkish" id="report">Report this clip</button>${cfg.SUPPORT_LINK ? ` · <a href="${esc(cfg.SUPPORT_LINK)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}</p>
@@ -1098,6 +1116,7 @@ async function admin() {
 async function start() {
   recordVisit();
   devBar();
+  wireSharebars();
   await auth.init().catch(() => {});
   const back = sessionStorage.getItem('topten-return');
   if (auth.returned && back) {
