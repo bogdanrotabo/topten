@@ -13,3 +13,7 @@ ADS-REWRITE-*.md
 
 # What scripts/card.mjs draws. Pictures of the live site, not part of it.
 card-preview/
+
+# Captures of the local preview (scripts/dev.mjs). Pictures of the site, not part of it.
+preview-shots/
+.playwright-mcp/

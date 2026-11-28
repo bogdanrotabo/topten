@@ -1,6 +1,24 @@
-# TopTen.one
+# TOPTEN.ONE
 
-> Public rankings where money, not an algorithm, picks #1
+> A weekly gameplay-clip challenge for Grand Theft Auto VI players: one challenge a week, ten places on the board, an archive of winners
+
+TOPTEN.ONE is an independent fan community, unaffiliated with Rockstar Games.
+Each week has one challenge - the first is "The Cleanest Landing": a GTA VI
+clip of 30 seconds or less showing the jump, the landing and three more
+seconds of continuous gameplay. Players on PS5 and Xbox Series X|S enter a
+link to their own YouTube clip; a moderator checks it; anyone can watch, and a
+signed-in account can vote once per clip, for free. The edition closes on
+Sunday at 20:00 Zurich time, the result is saved, and the winner goes into
+the archive at a permanent address.
+
+## Key pages
+- [This week's challenge](https://topten.one/): the challenge, its rules and the board
+- [Vote](https://topten.one/vote/): every eligible clip, in rotation
+- [Enter](https://topten.one/enter/): send your clip
+- [Archive](https://topten.one/archive/): every finished edition and its winner
+- [Terms](https://topten.one/terms.html) and [Privacy](https://topten.one/privacy.html)
+
+## Earlier: the paid rankings
 
 TopTen.one runs 72 public rankings - X accounts, footballers, billionaires,
 crypto coins, cities, actors and more - where positions are decided by one

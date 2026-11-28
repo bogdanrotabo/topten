@@ -24,7 +24,7 @@ const bad = [];
       the moment it is evaluated, and there is no window here. A SyntaxError is
       the only failure that means the file is broken; anything else means it
       parsed, which is what is being asked. */
-for (const f of ['lib.js', 'render.js', 'app.js']) {
+for (const f of ['lib.js', 'render.js', 'app.js', 'assets/c/app.js']) {
   try {
     await import(pathToFileURL(join(root, f)).href);
   } catch (e) {
@@ -52,7 +52,8 @@ for (const f of ['lib.js', 'render.js', 'app.js']) {
 
       So: --check for the .mjs scripts, and the real import above for the three
       browser modules, each checked by the thing that can actually see it. */
-for (const f of ['scripts/build.mjs', 'scripts/og.mjs', 'scripts/card.mjs', 'scripts/check.mjs']) {
+for (const f of ['scripts/build.mjs', 'scripts/og.mjs', 'scripts/card.mjs', 'scripts/check.mjs',
+  'scripts/build-competition.mjs', 'scripts/dev.mjs', 'scripts/test-clips.mjs', 'scripts/make-cover.mjs']) {
   const r = spawnSync(process.execPath, ['--check', join(root, f)], { encoding: 'utf8' });
   if (r.status !== 0) {
     bad.push(`${f} does not parse: ${(r.stderr || '').trim().split('\n').filter((l) => /Error/.test(l))[0] || 'see node --check'}`);
@@ -110,7 +111,9 @@ for (const b of reg.boards) {
   if (!existsSync(join(root, b.slug, 'index.html'))) bad.push(`${b.slug}/ has no page`);
 }
 const known = new Set(['icons', 'og', 'card-preview', 'scripts', 'supabase', 'node_modules', '.git', '.github',
-  'back', 'thanks', 'claim', 'find', 'badge']);
+  'back', 'thanks', 'claim', 'find', 'badge',
+  /* the clip competition, and the single-page arena it replaced */
+  'assets', 'vote', 'enter', 'archive', 'clip', 'edition', 'admin', 'classic', 'preview-shots']);
 for (const d of readdirSync(root, { withFileTypes: true })) {
   if (!d.isDirectory() || known.has(d.name) || d.name.startsWith('.')) continue;
   if (!slugs.has(d.name)) bad.push(`${d.name}/ is a page the registry does not know about`);

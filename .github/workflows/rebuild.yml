@@ -18,7 +18,10 @@ on:
   schedule:
     # 07:23 past every sixth hour. Not on the hour: everybody schedules on the
     # hour, and GitHub runs a busy cron late.
-    - cron: '23 1,7,13,19 * * *'
+    # Hourly since the clip competition: an approved clip gets its own page
+    # (and so its link-preview card) at the next run, and nobody should wait
+    # six hours for that. A run that changes nothing commits nothing.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -54,7 +57,7 @@ jobs:
           # same and this adds nothing; on one where it did, leaving it out
           # would deploy pages asking for a version of app.js that still
           # imports the previous lib.js.
-          git add '*.html' sitemap.xml robots.txt app.js
+          git add -A -- '*.html' sitemap.xml robots.txt app.js manifest.json
           if git diff --cached --quiet; then
             echo "Same rankings, same figures. Nothing to commit."
             exit 0

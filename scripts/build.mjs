@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 
 import { esc, money, shortDate, situation, costToOpen, MIN_CENTS } from '../lib.js';
 import { topTwo, amounts, row, battle, trend, openOne, move, ticker, tally, CROWN } from '../render.js';
+import { buildCompetition } from './build-competition.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const R = (p) => join(root, p);
@@ -682,15 +683,15 @@ function payTo(listingId) {
  */
 function manifest() {
   return JSON.stringify({
-    name: 'TopTen.one — who should be #1?',
-    short_name: 'TopTen.one',
-    description: `${registry.boards.length} rankings, and the only thing that moves you up is money. `
-      + 'Pick a side. Move the ranking.',
+    name: 'TOPTEN.ONE — weekly GTA VI clip challenge',
+    short_name: 'TOPTEN.ONE',
+    description: 'One gameplay challenge a week, ten places on the board, an archive of winners. '
+      + 'Independent fan community. Unaffiliated with Rockstar Games.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    background_color: '#faf9f7',
-    theme_color: '#faf9f7',
+    background_color: '#100D1E',
+    theme_color: '#100D1E',
     orientation: 'portrait-primary',
     icons: [
       { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -719,11 +720,12 @@ const seo = (b) => {
        + `${money(s.price)} away. ${b.q}` };
 };
 
-/* The front page is no longer generated. Since 28 Nov 2026 index.html is the
-   hand-written single-page site that used to be served from ChatGPT Sites; it
-   reads the rankings itself, in the browser, so the build leaves it alone. The
-   ranking pages below are still written from the live figures. */
-console.log('  index.html (hand-written, left alone)');
+/* The front page is the weekly clip competition, and so are /vote/, /enter/,
+   /archive/, /clip/…, /edition/… and 404.html. scripts/build-competition.mjs
+   writes all of them; the single-page arena that stood here until then is
+   kept, unchanged, at /classic/. The ranking pages below are still written
+   from the live figures. */
+const competitionUrls = await buildCompetition({ log: console.log });
 
 for (const b of boards) {
   const { t, d } = seo(b);
@@ -889,8 +891,33 @@ page says so.</p>
 `));
 
 write('terms.html', legalPage('Terms', `
-<p class="stamp">Last updated 6 September 2026.</p>
-<p>TopTen.one is a set of public rankings. You pay to put something on one, and the money you
+<p class="stamp">Last updated 28 November 2026.</p>
+
+<h2>The weekly clip competition</h2>
+<p>TOPTEN.ONE runs a weekly gameplay-clip challenge for players of Grand Theft Auto VI. It is
+an independent fan community and is not affiliated with, endorsed by or sponsored by Rockstar
+Games or Take-Two Interactive. Entering and voting are free; nothing is sold and no prize of
+monetary value is promised.</p>
+<p><b>Entering.</b> You sign in with a Google account and send a link to your own clip on
+YouTube: 30 seconds or less, your own gameplay, on the theme of the edition. One clip per
+person per edition. By entering you declare that the clip is yours to publish, and you allow
+TOPTEN.ONE to show it (through YouTube's own player), its thumbnail, its title and your
+player name on this site and on share cards, for as long as it stays entered. You can
+withdraw a clip yourself at any time.</p>
+<p><b>Moderation.</b> A clip appears only after a moderator has checked its length, its theme
+and your declaration. We may reject or remove a clip that breaks these rules, YouTube's rules
+or the game publisher's content rules, or that somebody credibly reports; a rejection says
+why, and you may send another clip while the edition is open.</p>
+<p><b>Voting.</b> Anyone can watch. A signed-in account may vote once for each clip, may take
+a vote back until the edition closes, and may not vote for its own clip. Votes obtained by
+automation or by multiple accounts may be removed.</p>
+<p><b>The result.</b> An edition closes on Sunday at 20:00, Zurich time. The order is by valid
+votes; a tie goes to the clip approved first. The result is saved at the close and is not
+changed afterwards, except that a clip removed later keeps its place and loses its video.</p>
+
+<h2>The paid rankings</h2>
+<p>The rest of this page covers the rankings TopTen.one ran before the competition, which
+remain online. TopTen.one is a set of public rankings. You pay to put something on one, and the money you
 pay decides where it sits. By submitting a listing or paying towards one, you accept these
 terms.</p>
 
@@ -947,9 +974,25 @@ subject's involvement or approval.</p>
 `));
 
 write('privacy.html', legalPage('Privacy', `
-<p class="stamp">Last updated 6 September 2026.</p>
-<p>TopTen.one has no accounts and no logins. We collect as little as a public ranking can work
-with.</p>
+<p class="stamp">Last updated 28 November 2026.</p>
+<p>We collect as little as a public competition and a public ranking can work with.</p>
+
+<h2>The clip competition: accounts</h2>
+<p>Watching needs no account. To enter a clip or to vote you sign in with Google, and we then
+hold the <b>email address</b> Google gives us, so that each person enters and votes once. It is
+never shown on the site and is not used for marketing.</p>
+<p>If you enter, we store and publish the <b>player name</b>, <b>platform</b>, <b>clip title</b>
+and <b>YouTube link</b> you send, with the state of the entry. If you vote, we store <b>which
+clips you voted for</b>; the public sees totals only. A report you send about a clip is stored
+with your account so that it can be followed up.</p>
+<p>A clip plays through YouTube's privacy-enhanced player, loaded only when you press play;
+until then no request about you goes to YouTube beyond the clip's thumbnail image.</p>
+<p>Accounts and data are kept at Supabase (Frankfurt, EU). To have your entry, your votes or
+your account deleted, write to <a href="mailto:${esc(cfg.mail)}">${esc(cfg.mail)}</a> from the
+address you signed in with.</p>
+
+<h2>The paid rankings</h2>
+<p>The rankings TopTen.one ran before the competition have no accounts and no logins.</p>
 
 <h2>What we store</h2>
 <p>For each listing: the <b>name</b> you submit, an optional link, the running total paid
@@ -990,17 +1033,9 @@ console.log('  about.html, terms.html, privacy.html');
 write('manifest.json', manifest());
 console.log('  manifest.json');
 
-write('404.html', page({
-  title: 'Nothing here | TopTen.one',
-  description: 'That address does not exist on TopTen.one.',
-  path: '/404.html', body: `<div class="wash wash--violet"></div>
-${masthead()}
-<section class="hero above">
-  <h1 class="hero__q">NOTHING<br>HERE.</h1>
-  <p class="hero__sub">That address does not exist. The rankings are this way.</p>
-  <a class="cta" href="/" style="margin-top:28px">Go to the front page</a>
-</section>
-${footer()}` }));
+/* 404.html is written by scripts/build-competition.mjs now: on GitHub Pages it
+   is the page every unknown address gets, and it is what draws a clip or an
+   edition that has no file of its own yet. */
 
 /* /badge/ was an embeddable badge a listing could show off with. The feature
    is gone, and the address is the only one from the old site that no longer
@@ -1039,7 +1074,7 @@ const newest = (rs) => rs.reduce((a, r) => (r.last_paid_at && r.last_paid_at > a
 
 const siteNewest = day(newest(rows));
 const urls = [
-  { u: '/', at: siteNewest },
+  ...competitionUrls,
   { u: '/find/', at: siteNewest },
   { u: '/about.html' }, { u: '/terms.html' }, { u: '/privacy.html' },
   ...boards.map((b) => ({ u: `/${b.slug}/`, at: day(newest(b.rows)) })),

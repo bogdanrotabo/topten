@@ -63,7 +63,7 @@ jobs:
         run: node scripts/check.mjs
 
       - name: The shell scripts parse
-        run: bash -n scripts/stripe-setup.sh supabase/tests/run.sh
+        run: bash -n scripts/stripe-setup.sh supabase/tests/run.sh supabase/tests/clips.sh
 
   money:
     name: The money, on a real Postgres
@@ -93,6 +93,15 @@ jobs:
           PGPASSWORD: postgres
           PSQL: psql -h 127.0.0.1 -p 5432 -U postgres
         run: bash supabase/tests/ci.sh
+
+      # The clip competition's own rules, then the three races a single
+      # in-process database cannot stage: simultaneous votes from one account,
+      # simultaneous votes from many, and simultaneous closings.
+      - name: The clip competition holds, races included
+        env:
+          PGPASSWORD: postgres
+          PSQL: psql -h 127.0.0.1 -p 5432 -U postgres
+        run: bash supabase/tests/clips.sh
 
   functions:
     name: The Edge Functions
