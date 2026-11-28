@@ -1113,7 +1113,7 @@ async function start() {
     else { drawAccount(null); return; }
     $('#view').innerHTML = '<p class="skeleton">Loading…</p>';
   }
-  if (view === 'home') drawAccount(null);
+  if (view === 'home' || view === 'page') drawAccount(null);
   const views = { home, vote, enter, clip, archive, admin };
   if (views[view]) await views[view]().catch((e) => { console.error(e); const r = $('#view'); if (r) r.innerHTML = '<div class="page-head"><h1>Something went wrong</h1><p>Reload the page to try again.</p></div>'; });
 }

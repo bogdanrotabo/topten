@@ -346,6 +346,12 @@ table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px
 table.t th { color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
 .scroll-x { overflow-x: auto; }
 
+/* ---------------------------------------------------------------- prose -- */
+.prose h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 34px 0 10px; }
+.prose p { max-width: 44rem; margin: 0 0 12px; color: #e9dfcf; }
+.prose p b { color: var(--ivory); }
+.prose .page-head p { color: var(--muted); }
+
 /* --------------------------------------------------------------- footer -- */
 .foot { border-top: 1px solid var(--line); padding-block: 26px 34px; color: var(--muted); font-size: .86rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; align-items: baseline; }

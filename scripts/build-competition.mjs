@@ -5,8 +5,8 @@
  *   node scripts/build-competition.mjs            from the live database
  *   node scripts/build-competition.mjs --offline  without a network (shells only)
  *
- * Also called by scripts/build.mjs, so the six-hourly rebuild writes these
- * with everything else.
+ * Also called by scripts/build.mjs, which adds the sitemap, robots.txt and the
+ * manifest; the hourly rebuild runs that.
  *
  * Every page is a real file, because GitHub Pages serves nothing else:
  *
@@ -17,6 +17,7 @@
  *                      preview card with the edition, the player and the picture
  *   /edition/<slug>/   one file per published edition; the permanent address
  *                      of its result
+ *   /terms.html  /privacy.html
  *   /404.html          draws a clip or an edition that has no file yet -- an
  *                      entry approved since the last rebuild still opens
  *
@@ -57,7 +58,8 @@ const NEXT_UP = ['Funniest NPC Encounter', 'Best Night Drive', 'Closest Finish']
 function config() {
   const src = readFileSync(R('config.js'), 'utf8');
   const pick = (k) => (src.match(new RegExp(k + ':\\s*"([^"]*)"')) || [])[1] || '';
-  return { url: pick('SUPABASE_URL'), key: pick('SUPABASE_ANON_KEY'), ga: pick('GA_MEASUREMENT_ID'), support: pick('SUPPORT_LINK') };
+  return { url: pick('SUPABASE_URL'), key: pick('SUPABASE_ANON_KEY'), ga: pick('GA_MEASUREMENT_ID'), support: pick('SUPPORT_LINK'),
+    mail: pick('CONTACT_EMAIL') || 'hello@topten.one' };
 }
 
 const zurich = (iso) => new Intl.DateTimeFormat('en-GB', {
@@ -127,7 +129,7 @@ const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" a
 const footer = (cfg) => `<footer class="foot"><div class="wrap">
   <p class="foot-origin">${origin}</p>
   <span>TOPTEN.ONE · weekly clip challenges by the TOPTEN.ONE community · © 2026</span>
-  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="/find/">Earlier rankings</a><a href="#" id="foot-account">Sign in</a></nav>
+  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="#" id="foot-account">Sign in</a></nav>
   <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
 </div></footer>`;
 
@@ -196,6 +198,97 @@ const viewPage = (view, current, title, description, path, ctx, extra = {}) => s
 <noscript><p class="note">This page needs JavaScript.</p></noscript></div></main>`,
 });
 
+/* The two legal pages. Plain documents: no board, no script of their own. */
+const proseBody = (title, html) => `<main id="main"><div class="wrap section prose" style="padding-top:0">
+<div class="page-head"><h1>${esc(title)}</h1><p>Last updated 28 November 2026.</p></div>
+${html}
+</div></main>`;
+
+const termsHTML = (cfg) => `
+<h2>What this is</h2>
+<p>TOPTEN.ONE runs a weekly gameplay-clip challenge for players of Grand Theft Auto VI. It is
+an independent fan community and is not affiliated with, endorsed by or sponsored by Rockstar
+Games or Take-Two Interactive. Entering and voting are free; nothing is sold and no prize of
+monetary value is promised. By entering or voting you accept these terms.</p>
+
+<h2>Entering</h2>
+<p>You sign in with a Google account and send a link to your own clip on YouTube: 30 seconds
+or less, your own gameplay, on the theme of the edition. One clip per person per edition. By
+entering you declare that the clip is yours to publish, and you allow TOPTEN.ONE to show it
+(through YouTube's own player), its thumbnail, its title and your player name on this site and
+on share cards, for as long as it stays entered. You can withdraw a clip yourself at any
+time.</p>
+
+<h2>Moderation</h2>
+<p>A clip appears only after a moderator has checked its length, its theme and your
+declaration. We may reject or remove a clip that breaks these rules, YouTube's rules or the
+game publisher's content rules, or that somebody credibly reports; a rejection says why, and
+you may send another clip while the edition is open.</p>
+
+<h2>Voting</h2>
+<p>Anyone can watch. A signed-in account may vote once for each clip, may take a vote back
+until the edition closes, and may not vote for its own clip. Votes obtained by automation or
+by multiple accounts may be removed.</p>
+
+<h2>The result</h2>
+<p>An edition closes on Sunday at 20:00, Zurich time. The order is by valid votes; a tie goes
+to the clip approved first. The result is saved at the close and is not changed afterwards,
+except that a clip removed later keeps its place and loses its video.</p>
+
+<h2>Supporting the site</h2>
+<p>A "Support TOPTEN.ONE" link takes a voluntary contribution through Stripe. It is not a
+purchase in the competition: it buys no vote, no place and no entry, it has no effect on any
+result, and it is not refundable.</p>
+
+<h2>The earlier paid rankings</h2>
+<p>Until November 2026 TopTen.one ran public rankings ordered by money paid towards each
+listing. They are closed and their pages are no longer published. Payments made to them were
+final under the terms in force when they were made; the records are kept as accounting
+records.</p>
+
+<h2>Contact</h2>
+<p>Questions, and any complaint about a clip: <a href="mailto:${esc(cfg.mail)}">${esc(cfg.mail)}</a>.</p>`;
+
+const privacyHTML = (cfg) => `
+<p>We collect as little as a public competition can work with.</p>
+
+<h2>Accounts</h2>
+<p>Watching needs no account. To enter a clip or to vote you sign in with Google, and we then
+hold the <b>email address</b> Google gives us, so that each person enters and votes once. It is
+never shown on the site and is not used for marketing.</p>
+
+<h2>Entries, votes and reports</h2>
+<p>If you enter, we store and publish the <b>player name</b>, <b>platform</b>, <b>clip title</b>
+and <b>YouTube link</b> you send, with the state of the entry. If you vote, we store <b>which
+clips you voted for</b>; the public sees totals only. A report you send about a clip is stored
+with your account so that it can be followed up.</p>
+
+<h2>Video</h2>
+<p>A clip plays through YouTube's privacy-enhanced player, loaded only when you press play;
+until then no request about you goes to YouTube beyond the clip's thumbnail image.</p>
+
+<h2>Visits</h2>
+<p>For each visit we keep a random identifier stored in your browser, the address you landed
+on, the site that sent you, your browser's language and description, whether it is a phone or
+a computer, and any campaign tags in the link. No IP address is stored and none of it is shown
+publicly.</p>
+<p>We use Google Analytics 4 to count page views. It sets its own cookies and processes an
+abbreviated IP address; see <a href="https://policies.google.com/privacy" target="_blank"
+rel="noopener">Google's privacy policy</a>. Content blockers are respected: the site works
+without it.</p>
+
+<h2>Payments</h2>
+<p>A contribution through "Support TOPTEN.ONE" is processed entirely by
+<a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe</a>, which acts as
+its own controller for the payment data you give it. We receive the amount and a session
+identifier, never a card number. Records of payments to the earlier paid rankings are kept as
+accounting records.</p>
+
+<h2>Where it is kept, and removal</h2>
+<p>Accounts and data are kept at Supabase (Frankfurt, EU). To have your entry, your votes or
+your account deleted, write to <a href="mailto:${esc(cfg.mail)}">${esc(cfg.mail)}</a> from the
+address you signed in with.</p>`;
+
 export async function buildCompetition({ offline = false, log = console.log } = {}) {
   const cfg = config();
   const v = { css: stampOf('assets/c/competition.css'), app: stampOf('assets/c/app.js'), config: stampOf('config.js') };
@@ -240,7 +333,14 @@ export async function buildCompetition({ offline = false, log = console.log } = 
     body: `<main id="main"><div class="wrap section" id="view" style="padding-top:0"><div class="page-head"><h1>Nothing here</h1><p>That address does not exist.</p>
 <div class="actions"><a class="btn btn--primary" href="/">This week's challenge</a><a class="btn btn--ghost" href="/archive/">Archive</a></div></div></div></main>` }));
 
-  const urls = [{ u: '/' }, { u: '/vote/' }, { u: '/enter/' }, { u: '/archive/' }];
+  write('terms.html', shell({ view: 'page', current: '', title: 'Terms | TOPTEN.ONE', path: '/terms.html', ...ctx,
+    description: 'The rules of the TOPTEN.ONE weekly clip challenge: entering, moderation, voting, the result.',
+    body: proseBody('Terms', termsHTML(cfg)) }));
+  write('privacy.html', shell({ view: 'page', current: '', title: 'Privacy | TOPTEN.ONE', path: '/privacy.html', ...ctx,
+    description: 'What TOPTEN.ONE stores about accounts, entries, votes and visits, and how to have it removed.',
+    body: proseBody('Privacy', privacyHTML(cfg)) }));
+
+  const urls = [{ u: '/' }, { u: '/vote/' }, { u: '/enter/' }, { u: '/archive/' }, { u: '/terms.html' }, { u: '/privacy.html' }];
   if (board || offline === false) {
     /* One file per clip and per edition. Rewritten whole, so a clip that was
        withdrawn loses its file and its preview card on the next build. */

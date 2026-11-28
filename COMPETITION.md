@@ -29,10 +29,8 @@ Hosting is unchanged: static files on GitHub Pages, Supabase behind them.
 | `/vote/` `/enter/` `/archive/` `/admin/` | — | new |
 | `/clip/<code>/` | — | one clip; permanent. Written as a file at the next rebuild after approval; until then `404.html` draws it |
 | `/edition/<slug>/` | — | one edition and its result; permanent |
-| the 72 ranking pages (`/x/`, `/crypto/`, …), `/find/` | paid rankings | **kept, untouched.** No equivalent page exists, so no redirect. Linked once, from the footer ("Earlier rankings") |
-| `/back/` `/thanks/` `/claim/` `/badge/` `/dashboard.html` | payment receipts, old admin | kept, untouched |
-| `/about.html` | describes the paid rankings | kept, no longer linked from the navigation — **its text is still about the old product** |
-| `/terms.html` `/privacy.html` | paid rankings only | a competition section added on top; the paid-ranking terms stay below it |
+| the 72 ranking pages, `/find/`, `/back/` `/thanks/` `/claim/` `/badge/`, `/dashboard.html`, `/about.html` | paid rankings, their receipts and dashboard | **removed on 28 Nov 2026** at the owner's request, and the Stripe Payment Link they used deactivated. They answer 404. Code in the history before `5414ac51` |
+| `/terms.html` `/privacy.html` | paid rankings only | rewritten for the competition, on its own template |
 | `404.html` | "Nothing here" | the same, and it draws `/clip/…` and `/edition/…` addresses that have no file yet |
 
 No redirect was added: no old address has an equivalent here.
@@ -138,8 +136,5 @@ Then, on the live site: open `/`, sign in, open `/admin/`.
 ## What is still the owner's call
 
 - The competition sections of `terms.html` and `privacy.html` are a draft.
-- `about.html` still describes the paid rankings.
-- The legacy ranking pages currently show no listings (the `board` view
-  returns none). That was already so before this branch.
 - Next challenges on the front page ("Funniest NPC Encounter", "Best Night
   Drive", "Closest Finish") are a teaser; each needs scheduling on `/admin/`.
