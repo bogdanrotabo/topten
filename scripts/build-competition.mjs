@@ -126,6 +126,31 @@ const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" a
   </div>
 </nav>`;
 
+/* The share bar, as on rotabo.app: the networks by name, a copy button, and
+   the phone's own sheet where there is one. Plain links, written at build
+   time, so they work before any script has loaded and without one. */
+function sharebar(e) {
+  const url = `${SITE}/`;
+  const text = `${e.title}: this week's GTA VI clip challenge on TOPTEN.ONE. Enter your clip or vote.`;
+  const u = encodeURIComponent(url); const t = encodeURIComponent(text);
+  const nets = [
+    ['X', `https://x.com/intent/post?text=${t}&url=${u}`],
+    ['WhatsApp', `https://wa.me/?text=${t}%20${u}`],
+    ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`],
+    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ['Threads', `https://www.threads.net/intent/post?text=${t}%20${u}`],
+    ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
+    ['Email', `mailto:?subject=${encodeURIComponent(e.title + ' on TOPTEN.ONE')}&body=${t}%0A%0A${u}`],
+  ];
+  return `<div class="sharebar" data-share-url="${esc(url)}" data-share-text="${esc(text)}"><div class="wrap">
+  <span class="sb-k">Share TOPTEN.ONE</span>
+  <button class="sb-btn" type="button" data-share-copy>Copy link</button>
+  ${nets.map(([n, h]) => `<a class="sb-btn" href="${esc(h)}"${h.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('\n  ')}
+  <button class="sb-btn" type="button" data-share-sheet hidden>More</button>
+</div></div>`;
+}
+
 const footer = (cfg) => `<footer class="foot"><div class="wrap">
   <p class="foot-origin">${origin}</p>
   <span>TOPTEN.ONE · weekly clip challenges by the TOPTEN.ONE community · © 2026</span>
@@ -138,6 +163,7 @@ const shell = ({ view, current, body, ...h }) => `${head(h)}
 <a class="skip" href="#main">Skip to content</a>
 ${view === 'home' ? '' : nav(current, true)}
 ${body}
+${sharebar(h.edition || FIRST)}
 ${footer(h.cfg)}
 </body>
 </html>
@@ -166,6 +192,7 @@ ${nav('home', false)}
   <div class="actions" id="hero-actions"><a class="btn btn--primary" href="/enter/">Enter your clip</a><a class="btn btn--ghost" href="#rules">See challenge rules</a></div>
 </div></div>
 </header>
+${sharebar(e)}
 <main id="main">
 <section class="section"><div class="wrap" id="board" aria-live="off"><div class="section-head"><div><p class="eyebrow">Edition ${pad2(e.number)} · ${esc(e.title)}</p><h2>The board</h2></div></div>
   <noscript><p class="note">The board needs JavaScript. The challenge and its rules are below.</p></noscript><p class="skeleton">Loading the board…</p></div></section>
@@ -319,6 +346,7 @@ export async function buildCompetition({ offline = false, log = console.log } = 
     }
   }
   const e = board ? board.edition : FIRST;
+  ctx.edition = e;
 
   write('index.html', homePage(e, ctx));
   write('vote/index.html', viewPage('vote', 'home', `Vote on clips — ${e.title} | TOPTEN.ONE`,

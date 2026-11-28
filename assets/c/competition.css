@@ -352,6 +352,18 @@ table.t th { color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-
 .prose p b { color: var(--ivory); }
 .prose .page-head p { color: var(--muted); }
 
+/* ------------------------------------------------------------- sharebar -- */
+.sharebar { border-block: 1px solid var(--line); background: var(--ink-2); padding-block: 12px; }
+.sharebar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sb-k { font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+.sb-btn {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid rgba(255, 243, 221, .3); background: none; color: var(--ivory);
+  font-size: .86rem; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.sb-btn:hover { border-color: var(--coral); color: var(--coral); }
+.sharebar + .foot { border-top: 0; }
+
 /* --------------------------------------------------------------- footer -- */
 .foot { border-top: 1px solid var(--line); padding-block: 26px 34px; color: var(--muted); font-size: .86rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; align-items: baseline; }
