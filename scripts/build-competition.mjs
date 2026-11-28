@@ -110,8 +110,13 @@ ${cfg.ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc
 </head>`;
 }
 
+/* Where it is made, said once at the top and once at the bottom of every page.
+   The flag is drawn in CSS: a red square and a white cross need no image. */
+const origin = '<span class="origin"><span class="ch-flag" role="img" aria-label="Swiss flag"></span>Swiss made · Available worldwide</span>';
+
 const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" aria-label="Main">
   <a class="brand" href="/" aria-label="TOPTEN.ONE, front page">TOPTEN<b>.ONE</b></a>
+  ${origin}
   <div class="nav-links">
     <a href="/"${current === 'home' ? ' aria-current="page"' : ''}>Competition</a>
     <a href="/archive/"${current === 'archive' ? ' aria-current="page"' : ''}>Archive</a>
@@ -120,6 +125,7 @@ const nav = (current, solid) => `<nav class="nav${solid ? ' nav--solid' : ''}" a
 </nav>`;
 
 const footer = (cfg) => `<footer class="foot"><div class="wrap">
+  <p class="foot-origin">${origin}</p>
   <span>TOPTEN.ONE · weekly clip challenges by the TOPTEN.ONE community · © 2026</span>
   <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="/find/">Earlier rankings</a><a href="#" id="foot-account">Sign in</a></nav>
   <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
