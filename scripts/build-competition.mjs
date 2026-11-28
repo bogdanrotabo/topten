@@ -71,9 +71,10 @@ function head({ title, description, path, image, noindex, cfg, v }) {
     "script-src 'self' https://esm.sh https://www.googletagmanager.com",
     "style-src 'self' https://fonts.googleapis.com", "style-src-attr 'unsafe-inline'",
     'font-src https://fonts.gstatic.com',
-    "img-src 'self' data: blob: https://i.ytimg.com",
+    /* Analytics sends its hits as images too, and through a host per country. */
+    "img-src 'self' data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.ch",
     'frame-src https://www.youtube-nocookie.com',
-    `connect-src 'self' ${cfg.url} https://www.youtube.com https://esm.sh https://*.google-analytics.com https://*.analytics.google.com`,
+    `connect-src 'self' ${cfg.url} https://www.youtube.com https://esm.sh https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net`,
     "base-uri 'self'", "form-action 'self'", "object-src 'none'", "manifest-src 'self'",
   ].join('; ');
   return `<!doctype html>
