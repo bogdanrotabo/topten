@@ -352,6 +352,68 @@ table.t th { color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-
 .prose p b { color: var(--ivory); }
 .prose .page-head p { color: var(--muted); }
 
+/* ------------------------------------------------------- the sister sites -- */
+/* The doors at the foot of the front page, restored from the rankings-era
+   stylesheet (5414ac51:styles.css). Five doors, equal in size, because none is
+   more than the others; each keeps its own ground and its own mark. Five
+   across only where the page is wide; below that two by two with the odd door
+   taking the row, and one column where even two would break a wordmark. */
+.pb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.pb__b {
+  min-width: 0; text-decoration: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  padding: 20px 16px; border-radius: 8px; text-align: center; min-height: 108px;
+  transition: border-color .15s, transform .15s;
+}
+.pb__b:hover { transform: translateY(-1px); }
+.pb__b:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* No gap on the wordmark: "gift" and ".ceo" are two flex items, and a gap
+   falls between them. */
+.pb__w { display: flex; align-items: center; gap: 0; font-family: var(--body);
+  font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.pb__t { font-size: 12px; font-weight: 700; line-height: 1.35; }
+.pb__mark { flex: none; display: block; margin-right: 9px; }
+.pb__logo { display: block; height: 40px; width: auto; max-width: 100%; object-fit: contain; }
+.pb__fine { margin-top: 14px; }
+
+.pb__b--gift { background: #ffffff; border: 1px solid var(--line); }
+.pb__b--gift:hover { border-color: #8d6610; }
+.pb__b--gift, .pb__b--gift:hover { color: #1c1b19; }
+.pb__b--gift b { color: #8d6610; }
+.pb__b--gift .pb__t { color: #6b6864; }
+
+.pb__b--rotabo { background: #ffffff; border: 1px solid var(--line); }
+.pb__b--rotabo:hover { border-color: #9b3fc0; }
+.pb__b--rotabo, .pb__b--rotabo:hover { color: #1c1b19; }
+.pb__b--rotabo .pb__t { color: #6b6864; }
+
+.pb__b--selfies { background: #f6ecf9; border: 1px solid #e2c3ee; }
+.pb__b--selfies:hover { border-color: #9b3fc0; }
+.pb__b--selfies, .pb__b--selfies:hover { color: #7c2d9c; }
+.pb__b--selfies b { color: #9b3fc0; }
+.pb__b--selfies .pb__t { color: #7c2d9c; }
+
+/* selfish.now on its own ink (#151515), its ivory for the line and its
+   yellow on the edge it lifts to -- the colours its masthead wears. */
+.pb__b--selfish { background: #151515; border: 1px solid var(--line); }
+.pb__b--selfish:hover { border-color: #f6d83c; }
+.pb__b--selfish, .pb__b--selfish:hover { color: #f5f0e8; }
+.pb__b--selfish .pb__t { color: #f5f0e8; }
+
+.pb__b--autosport { background: #ffffff; border: 1px solid var(--line); }
+.pb__b--autosport:hover { border-color: #c8102e; }
+.pb__b--autosport, .pb__b--autosport:hover { color: #1c1b19; }
+.pb__b--autosport .pb__t { color: #6b6864; }
+
+@media (max-width: 999px) {
+  .pb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb__b:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 419px) {
+  .pb { grid-template-columns: minmax(0, 1fr); }
+  .pb__b { min-height: 104px; }
+}
+
 /* ------------------------------------------------------------- sharebar -- */
 .sharebar { border-block: 1px solid var(--line); background: var(--ink-2); padding-block: 12px; }
 .sharebar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

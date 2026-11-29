@@ -171,6 +171,42 @@ ${footer(h.cfg)}
 </html>
 `;
 
+/* The sister sites, at the foot of the front page, as they stood here before
+ * the competition replaced the rankings (5414ac51) -- brought back on the
+ * owner's instruction, with selfish.now as the fifth door.
+ *
+ * Each door wears its own ground and its own mark, never this page's colours:
+ * a mark repainted in somebody else's palette is a different mark. selfish.now
+ * has no icon of its own -- its mark is the wordmark in its masthead -- so its
+ * door carries that wordmark, cropped at 2x from the live site on its own dark
+ * ground. Every image is served from here: the CSP allows images from 'self'. */
+const partners = () => `<section class="section" id="partners"><div class="wrap">
+  <p class="eyebrow">Elsewhere</p>
+  <div class="pb">
+    <a class="pb__b pb__b--gift" href="https://gift.ceo" target="_blank" rel="noopener">
+      <span class="pb__w"><img class="pb__mark" src="/icons/gift-mark.svg" width="32" height="32" alt="">gift<b>.ceo</b></span>
+      <span class="pb__t">Only CEOs give here.</span>
+    </a>
+    <a class="pb__b pb__b--rotabo" href="https://rotabo.app" target="_blank" rel="noopener">
+      <span class="pb__w"><img class="pb__mark" src="/icons/rotabo-mark.png" width="38" height="22" alt="">Rotabo</span>
+      <span class="pb__t">People need things. People have things.</span>
+    </a>
+    <a class="pb__b pb__b--selfies" href="https://selfies.lol" target="_blank" rel="noopener">
+      <span class="pb__w"><img class="pb__mark" src="/icons/selfies-mark.png" width="36" height="36" alt="">selfies<b>.lol</b></span>
+      <span class="pb__t">Make your campus impossible to ignore.</span>
+    </a>
+    <a class="pb__b pb__b--selfish" href="https://selfish.now" target="_blank" rel="noopener">
+      <span class="pb__w"><img class="pb__logo" src="/icons/selfish-now-wordmark.png" width="105" height="40" alt="selfish.now"></span>
+      <span class="pb__t">Am I selfish for this?</span>
+    </a>
+    <a class="pb__b pb__b--autosport" href="https://autosportevent.com" target="_blank" rel="noopener">
+      <span class="pb__w"><img class="pb__logo" src="/icons/autosportevent-logo.png" width="60" height="40" alt="AutoSport Event"></span>
+      <span class="pb__t">Motorsport events · Sibiu</span>
+    </a>
+  </div>
+  <p class="note pb__fine">Four sites by the same people, and AutoSport Event, a sponsor.</p>
+</div></section>`;
+
 const splitTitle = (t) => { const w = String(t).trim().split(/\s+/); return w.length < 2 ? [t] : [w.slice(0, -1).join(' '), w[w.length - 1]]; };
 
 function homePage(e, ctx) {
@@ -214,6 +250,7 @@ ${ctx.cfg.support ? `<section class="section" id="support"><div class="wrap">
   <div class="section-head"><div><p class="eyebrow">Archive</p><h2>Last winner</h2></div><p><a href="/archive/">Every finished edition</a></p></div>
   <ul class="archive" id="past-list"></ul>
 </div></section>
+${partners()}
 </main>`;
   return shell({ view: 'home', current: 'home', body, path: '/',
     title: `${e.title} — weekly GTA VI clip challenge | TOPTEN.ONE`,
