@@ -157,6 +157,7 @@ function sharebar(e) {
 const footer = (cfg) => `<footer class="foot"><div class="wrap">
   <p class="foot-origin">${origin}</p>
   <span>Weekly clip challenges by the TOPTEN.ONE community · © 2026 TopTen.one</span>
+  <a href="https://kissmyass.online/" aria-label="Kiss My Ass" title="Kiss My Ass"><img src="/icons/kissmyass.png" width="36" height="36" alt="" loading="lazy"></a>
   <div class="family-visit-meter" data-footer-visits="">
   <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
   <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
