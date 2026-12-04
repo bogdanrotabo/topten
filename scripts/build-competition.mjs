@@ -156,7 +156,7 @@ function sharebar(e) {
 
 const footer = (cfg) => `<footer class="foot"><div class="wrap">
   <p class="foot-origin">${origin}</p>
-  <span>TOPTEN.ONE · weekly clip challenges by the TOPTEN.ONE community · © 2026</span>
+  <span>Weekly clip challenges by the TOPTEN.ONE community · © 2026 TopTen.one</span>
   <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="#" id="foot-account">Sign in</a></nav>
   <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
 </div></footer>`;
