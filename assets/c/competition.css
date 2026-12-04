@@ -442,3 +442,19 @@ table.t th { color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .hero-inner, .hero-art img { transform: none !important; }
 }
+
+.family-visit-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  margin: 0.65rem auto;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: inherit;
+}
+.family-visit-meter > span { display: inline-flex; align-items: center; gap: 0.35em; }
+.family-visit-meter bdi { font-weight: 700; font-variant-numeric: tabular-nums; }
+.family-visit-meter i { width: 0.5em; height: 0.5em; border-radius: 50%; background: #32bc78; }
