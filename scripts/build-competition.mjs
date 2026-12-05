@@ -158,13 +158,13 @@ const footer = (cfg) => `<footer class="foot"><div class="wrap">
   <p class="foot-origin">${origin}</p>
   <span>Weekly clip challenges by the TOPTEN.ONE community · © 2026 TopTen.one</span>
   <a href="https://kissmyass.online/" aria-label="Kiss My Ass" title="Kiss My Ass"><img src="/icons/kissmyass.png" width="36" height="36" alt="" loading="lazy"></a>
+  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="#" id="foot-account">Sign in</a></nav>
+  <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
   <div class="family-visit-meter" data-footer-visits="">
   <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
   <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
 </div>
   <script src="/assets/c/footer-visits.js" defer></script>
-  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>${cfg.support ? `<a href="${esc(cfg.support)}" rel="noopener">Support TOPTEN.ONE</a>` : ''}<a href="#" id="foot-account">Sign in</a></nav>
-  <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
 </div></footer>`;
 
 const shell = ({ view, current, body, ...h }) => `${head(h)}
