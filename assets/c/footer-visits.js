@@ -14,6 +14,7 @@
   let timer;
   let pending = false;
   let nextBeat = 0;
+  let firstBeat = true;
   let session;
   let language;
   let numbers;
@@ -49,8 +50,10 @@
     const timeout = setTimeout(() => controller.abort(), 6000);
     try {
       if (sessionKey && Date.now() >= nextBeat) {
-        nextBeat = Date.now() + 15000;
-        const beat = await fetch(api + 'site_pulse', {
+        // On first arrival the native visit and first heartbeat can reach the database in either order.
+        nextBeat = Date.now() + (firstBeat ? 2000 : 15000);
+        firstBeat = false;
+        const beat = await fetch(api + 'footer_visit_heartbeat', {
           ...request, method: 'POST', headers: { ...request.headers, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_session: sessionId() }), signal: controller.signal
         }).catch(() => null);
