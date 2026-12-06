@@ -921,7 +921,8 @@ async function enter() {
 
 function pathPart(prefix) {
   const m = location.pathname.match(new RegExp('^/' + prefix + '/([^/]+)/?$'));
-  return m ? decodeURIComponent(m[1]) : null;
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch (_) { return null; }
 }
 
 async function clip() {
@@ -1045,7 +1046,7 @@ async function archive() {
   }
   const [list, current] = await Promise.all([rpc('clip_archive', {}), rpc('clip_board', {})]);
   root.innerHTML = `<div class="page-head"><h1>Archive</h1><p>Every finished edition and the clip that won it. A result is saved when the edition closes and does not change afterwards.</p></div>
-    ${list.length ? `<ul class="archive">${list.map(archiveCard).join('')}</ul>`
+    ${list && list.length ? `<ul class="archive">${list.map(archiveCard).join('')}</ul>`
       : `<div class="empty"><h3>No winner yet</h3><p>${current && current.edition.state === 'open' ? `The first edition, ${esc(current.edition.title)}, is still open. Its winner appears here when it closes — ${esc(zurich(current.edition.closes_at))} Zurich time.` : 'The first finished edition will appear here.'}</p>
         <a class="btn btn--primary" href="/">See the current challenge</a></div>`}`;
 }
@@ -1223,7 +1224,11 @@ async function start() {
   const back = sessionStorage.getItem('topten-return');
   if (auth.returned && back) {
     sessionStorage.removeItem('topten-return');
-    if (auth.user && back !== location.pathname + location.search) { location.replace(back); return; }
+    /* Only a path on this site. An address such as topten.one//elsewhere.example/
+       has a pathname that starts with two slashes, and location.replace() reads
+       that as another host. */
+    const ours = /^\/(?![/\\])/.test(back);
+    if (auth.user && ours && back !== location.pathname + location.search) { location.replace(back); return; }
   }
   let view = document.body.dataset.view;
   if (view === '404') {
