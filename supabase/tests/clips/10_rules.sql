@@ -342,3 +342,47 @@ begin
     = 'too_many_entries', 'a sixth entry by one player in one edition is refused');
   perform public.t_as(null);
 end $$;
+
+-- ------------------------------------------- the admin's Accounts tab --
+-- (migration 20261206230000) Number 22 signed in with Google and did nothing
+-- else: that account has to be on the list too, with zeros.
+insert into auth.users (id, email, raw_user_meta_data, last_sign_in_at)
+  values (public.t_u(22), 'lurker22@example.test', '{"full_name":"Lurker <b>Two</b>"}', now())
+  on conflict do nothing;
+insert into auth.identities (user_id, provider) values (public.t_u(22), 'google') on conflict do nothing;
+do $$
+declare a jsonb; me jsonb; one jsonb;
+begin
+  perform public.t_as(public.t_u(3));
+  perform public.t_ok(public.t_err($q$select public.clip_admin_accounts()$q$) = 'admin_required',
+    'a signed-in stranger cannot list the accounts');
+  perform public.t_as(public.t_u(99), 'owner@example.test', false);
+  perform public.t_ok(public.t_err($q$select public.clip_admin_accounts()$q$) = 'admin_required',
+    'nor the owner''s address on a session not made by Google');
+  perform public.t_as(null);
+  perform public.t_ok(public.t_err($q$select public.clip_admin_accounts()$q$) = 'admin_required',
+    'nor somebody signed out');
+  perform public.t_ok(not has_function_privilege('anon', 'public.clip_admin_accounts()', 'execute'),
+    'the anonymous key cannot even call it');
+
+  perform public.t_as(public.t_u(99), 'owner@example.test', true);
+  a := public.clip_admin_accounts();
+  perform public.t_ok(jsonb_array_length(a) = (select count(*) from auth.users),
+    'the administrator gets one row per account');
+  select x into me from jsonb_array_elements(a) x where x ->> 'email' = 'lurker22@example.test';
+  perform public.t_ok(me ->> 'name' = 'Lurker <b>Two</b>' and me ->> 'provider' = 'google'
+                  and (me ->> 'clips')::int = 0 and (me ->> 'votes')::int = 0 and (me ->> 'reports')::int = 0
+                  and me ->> 'last_sign_in_at' is not null,
+    'an account that signed in and did nothing is listed, with its name, provider and zeros');
+  select x into one from jsonb_array_elements(a) x where x ->> 'email' = 'player1@example.test';
+  perform public.t_ok((one ->> 'clips')::int = (select count(*) from public.entries where user_id = public.t_u(1))
+                  and (one ->> 'votes')::int = (select count(*) from public.clip_votes where user_id = public.t_u(1))
+                  and (one ->> 'clips')::int > 0,
+    'a player''s clips and votes are counted');
+  perform public.t_ok((select (x ->> 'admin')::boolean from jsonb_array_elements(a) x where x ->> 'email' = 'owner@example.test')
+                  and not (one ->> 'admin')::boolean,
+    'the administrator''s own account is marked as such, nobody else''s');
+  perform public.t_ok((select x ->> 'provider' from jsonb_array_elements(a) x where x ->> 'email' = 'throwaway21@example.test') = 'email',
+    'an address-and-password account says so');
+  perform public.t_as(null);
+end $$;

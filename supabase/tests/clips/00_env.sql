@@ -12,6 +12,12 @@ grant usage on schema public to anon, authenticated, service_role;
 create schema if not exists auth;
 grant usage on schema auth to anon, authenticated, service_role;
 create table if not exists auth.users (id uuid primary key default gen_random_uuid(), email text);
+-- The columns the admin's Accounts tab reads, as Supabase names them.
+alter table auth.users
+  add column if not exists created_at timestamptz default now(),
+  add column if not exists last_sign_in_at timestamptz,
+  add column if not exists raw_user_meta_data jsonb,
+  add column if not exists raw_app_meta_data jsonb;
 -- Which provider each account signed up through. Migration 0031 reads it.
 create table if not exists auth.identities (
   user_id uuid not null references auth.users(id) on delete cascade,
