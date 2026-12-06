@@ -496,18 +496,28 @@ function devBar() {
 }
 
 /* The site's own count of who arrived, as the old front page kept it. */
-function recordVisit() {
+async function recordVisit() {
   if (DEV || !cfg.SUPABASE_URL) return;
   try {
     if (sessionStorage.getItem('topten-visit-recorded')) return;
     let id = localStorage.getItem('topten-visitor-session');
     if (!id || !/^[0-9a-f-]{36}$/.test(id)) { id = crypto.randomUUID(); localStorage.setItem('topten-visitor-session', id); }
     const u = new URL(location.href);
+    /* The country, which the admin's Visitors tab is for (owner's call,
+       2026-12-06). The site sits behind Cloudflare, and Cloudflare answers
+       /cdn-cgi/trace on every proxied domain with the visitor's country as
+       loc=XX. Read once per visit, never stored on the device, and only a
+       real two-letter code is sent: XX and Tor's T1 would be refused by the
+       table's own check and take the whole visit with them. */
+    const country = await fetch('/cdn-cgi/trace', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : ''))
+      .then((t) => { const m = /^loc=([A-Z]{2})$/m.exec(t); return m && m[1] !== 'XX' ? m[1] : null; })
+      .catch(() => null);
     fetch(cfg.SUPABASE_URL + '/rest/v1/site_visits', {
       method: 'POST', keepalive: true,
       headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({
-        path: location.pathname, referrer: document.referrer.slice(0, 400) || null, language: navigator.language.slice(0, 35), session_id: id,
+        path: location.pathname, referrer: document.referrer.slice(0, 400) || null, language: navigator.language.slice(0, 35), session_id: id, country,
         utm_source: u.searchParams.get('utm_source'), utm_medium: u.searchParams.get('utm_medium'), utm_campaign: u.searchParams.get('utm_campaign'),
         user_agent: navigator.userAgent.slice(0, 240), device: /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
       }),
@@ -1101,10 +1111,28 @@ async function admin() {
       ${data.reports.map((r) => `<tr><td>${esc(stamp(r.created_at))}</td><td><a href="${clipHref(r.code)}">${esc(r.title)}</a><br>${esc(r.handle)} · ${esc(r.entry_status)}</td><td>${esc(r.reason)}</td>
         <td>${r.resolved_at ? 'Resolved' + (r.resolution ? ': ' + esc(r.resolution) : '') : 'Open'}</td><td>${r.resolved_at ? '' : `<button type="button" class="linkish" data-resolve="${r.id}">Resolve</button>`}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="skeleton">No reports.</p>'),
+    /* Who came, when and from where (owner's call, 2026-12-06). Loaded the
+       first time the tab opens, not with the rest of the admin. */
+    visitors: () => {
+      if (!visits) {
+        rpc('clip_admin_visitors', {}, { authed: true })
+          .then((v) => { visits = Array.isArray(v) ? v : []; })
+          .catch(() => { visits = []; })
+          .then(() => { if (tab === 'visitors') draw(); });
+        return '<p class="skeleton">Loading…</p>';
+      }
+      if (!visits.length) return '<p class="skeleton">No visits recorded yet.</p>';
+      const flag = (c) => (c && /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map((x) => 0x1f1e6 + x.charCodeAt(0) - 65)) + ' ' : '');
+      const host = (r) => { try { return new URL(r).hostname.replace(/^www\./, ''); } catch (_) { return r || ''; } };
+      return `<p class="note" style="margin-bottom:10px">The ${visits.length} most recent page loads, newest first. Countries are recorded from 6 Dec 2026 on.</p>
+        <div class="scroll-x"><table class="t"><thead><tr><th>When</th><th>Country</th><th>Page</th><th>Device</th><th>From</th></tr></thead><tbody>
+        ${visits.map((v) => `<tr><td>${esc(stamp(v.at))}</td><td>${v.country ? flag(v.country) + esc(v.country) : '—'}</td><td class="adm-clip" title="${esc(v.path)}">${esc(v.path)}</td><td>${esc(v.device || '—')}</td><td class="adm-clip" title="${esc(v.referrer || '')}">${esc(host(v.referrer)) || '—'}</td></tr>`).join('')}</tbody></table></div>`;
+    },
     audit: () => `<div class="scroll-x"><table class="t"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
       ${data.audit.map((a) => `<tr><td>${esc(stamp(a.at))}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target || '')}</td><td class="adm-clip" title="${esc(JSON.stringify(a.detail))}">${esc(JSON.stringify(a.detail))}</td></tr>`).join('')}</tbody></table></div>`,
   };
-  const names = { queue: `Queue (${data.entries.filter((x) => x.status === 'pending').length})`, clips: 'All clips', editions: 'Editions', reports: 'Reports', audit: 'Audit trail' };
+  const names = { queue: `Queue (${data.entries.filter((x) => x.status === 'pending').length})`, clips: 'All clips', editions: 'Editions', reports: 'Reports', visitors: 'Visitors', audit: 'Audit trail' };
+  let visits = null;
 
   function draw() {
     names.queue = `Queue (${data.entries.filter((x) => x.status === 'pending').length})`;
