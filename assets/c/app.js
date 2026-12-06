@@ -140,6 +140,7 @@ const auth = {
     if (error) toast('Google sign-in could not start: ' + error.message);
   },
   async signOut() {
+    try { sessionStorage.removeItem('topten-admin-probe'); } catch (_) { /* denied */ }
     if (DEV) { localStorage.removeItem('topten-dev-user'); location.reload(); return; }
     if (this.client) await this.client.auth.signOut();
     location.reload();
@@ -453,8 +454,30 @@ function drawAccount(me) {
       <button type="button" class="btn btn--ghost" data-out>Sign out</button></div>`);
     $('[data-out]', d).addEventListener('click', () => auth.signOut());
   };
+  navAdmin();
   const f = $('#foot-account');
   if (f) { f.textContent = auth.user ? 'Sign out' : 'Sign in'; f.onclick = (ev) => { ev.preventDefault(); auth.user ? auth.signOut() : signInSheet('Sign in to enter a clip or to vote.'); }; }
+}
+
+/* An Admin link in the top bar on every page, for the operator only (owner's
+   call, 2026-12-06). Drawn after the server says yes; the answer is kept for
+   the tab. The lock is still clip_is_admin() behind every admin call. */
+async function navAdmin() {
+  const links = $('.nav-links');
+  if (!links || $('[data-nav-admin]', links) || !auth.user) return;
+  const KEY = 'topten-admin-probe';
+  let known = null;
+  try { known = sessionStorage.getItem(KEY); } catch (_) { /* denied */ }
+  if (known === 'no') return;
+  if (known !== 'yes') {
+    const ok = await rpc('clip_am_i_admin', {}, { authed: true }).catch(() => false);
+    try { sessionStorage.setItem(KEY, ok === true ? 'yes' : 'no'); } catch (_) { /* denied */ }
+    if (ok !== true) return;
+  }
+  if ($('[data-nav-admin]', links)) return;
+  const a = document.createElement('a');
+  a.href = '/admin/'; a.textContent = 'Admin'; a.dataset.navAdmin = '';
+  links.insertBefore(a, $('#nav-me', links));
 }
 
 function devBar() {
