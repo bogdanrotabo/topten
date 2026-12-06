@@ -362,6 +362,14 @@ body[data-view="admin"] .queue .acts { grid-auto-flow: column; }
 .adm-reason input { padding-block: 6px; font-size: .85rem; }
 body[data-view="admin"] table.t td { vertical-align: middle; }
 td.adm-clip { max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; color: var(--muted); font-size: .8rem; }
+/* Accounts tab: its figures, then the search box and the "nothing yet"
+   filter on one line. A filtered-out row stays hidden in the phone layout too,
+   which would otherwise set it back to display: block. */
+.adm-acc-figs { margin-bottom: 12px; }
+.adm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 12px; }
+.adm-tools .field { flex: 1 1 240px; max-width: 380px; margin: 0; }
+.adm-tools .check { align-items: center; }
+body[data-view="admin"] table.t tr[hidden] { display: none; }
 @media (max-width: 760px) {
   body[data-view="admin"] .queue li { grid-template-columns: 96px minmax(0, 1fr); }
   body[data-view="admin"] .queue .acts { grid-column: 1 / -1; justify-content: end; }

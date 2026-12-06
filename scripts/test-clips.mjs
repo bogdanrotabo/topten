@@ -29,6 +29,8 @@ await db.exec(sql('supabase/migrations/0030_clip_competition.sql'));
 await db.exec(sql('supabase/migrations/0030_clip_competition.sql'));
 await db.exec(sql('supabase/migrations/0031_hardening.sql'));
 await db.exec(sql('supabase/migrations/0031_hardening.sql'));
+await db.exec(sql('supabase/migrations/20261206230000_clip_admin_accounts.sql'));
+await db.exec(sql('supabase/migrations/20261206230000_clip_admin_accounts.sql'));
 lines.length = 0;
 await db.exec(sql('supabase/tests/clips/10_rules.sql'), opt);
 

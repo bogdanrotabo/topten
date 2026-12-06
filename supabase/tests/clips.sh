@@ -21,6 +21,9 @@ $PSQL -v ON_ERROR_STOP=1 -q -f supabase/tests/clips/00_env.sql > /dev/null
 H=supabase/migrations/0031_hardening.sql
 { echo 'begin;'; cat "$H"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
 { echo 'begin;'; cat "$H"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
+A=supabase/migrations/20261206230000_clip_admin_accounts.sql
+{ echo 'begin;'; cat "$A"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
+{ echo 'begin;'; cat "$A"; echo 'commit;'; } | $PSQL -v ON_ERROR_STOP=1 -q -f - > /dev/null
 
 fail=0
 echo "— the rules —"

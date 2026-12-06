@@ -1129,11 +1129,58 @@ async function admin() {
         <div class="scroll-x"><table class="t"><thead><tr><th>When</th><th>Country</th><th>Page</th><th>Device</th><th>From</th></tr></thead><tbody>
         ${visits.map((v) => `<tr><td>${esc(stamp(v.at))}</td><td>${v.country ? flag(v.country) + esc(v.country) : '—'}</td><td class="adm-clip" title="${esc(v.path)}">${esc(v.path)}</td><td>${esc(v.device || '—')}</td><td class="adm-clip" title="${esc(v.referrer || '')}">${esc(host(v.referrer)) || '—'}</td></tr>`).join('')}</tbody></table></div>`;
     },
+    /* Every account, including the ones that signed in and did nothing else
+       (owner's call, 2026-12-06). Loaded the first time the tab opens. */
+    accounts: () => {
+      if (!accounts) {
+        rpc('clip_admin_accounts', {}, { authed: true })
+          .then((v) => { accounts = Array.isArray(v) ? v : []; })
+          .catch(() => { accounts = []; })
+          .then(() => { if (tab === 'accounts') draw(); });
+        return '<p class="skeleton">Loading…</p>';
+      }
+      if (!accounts.length) return '<p class="skeleton">No accounts yet.</p>';
+      const n = (v) => Number(v) || 0;
+      const did = (a) => n(a.clips) + n(a.votes) + n(a.reports) > 0;
+      const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+      const what = (a) => (did(a) ? [
+        n(a.clips) && plural(n(a.clips), 'clip') + (n(a.approved) ? ` (${n(a.approved)} approved)` : ''),
+        n(a.votes) && plural(n(a.votes), 'vote'),
+        n(a.reports) && plural(n(a.reports), 'report'),
+      ].filter(Boolean).join(' · ') : 'Nothing yet');
+      const week = Date.now() - 7 * 864e5;
+      const figs = [
+        [accounts.length, 'accounts'],
+        [accounts.filter((a) => new Date(a.created_at).getTime() > week).length, 'new this week'],
+        [accounts.filter((a) => n(a.clips)).length, 'sent a clip'],
+        [accounts.filter((a) => n(a.votes)).length, 'voted'],
+        [accounts.filter((a) => !did(a)).length, 'nothing yet'],
+      ];
+      return `<div class="adm-figs adm-acc-figs">${figs.map(([k, w]) => `<span><b>${k}</b>${w}</span>`).join('')}</div>
+        <div class="adm-tools"><div class="field"><label class="sr" for="acc-q">Search accounts</label><input type="text" id="acc-q" placeholder="Search by name or address" autocomplete="off" value="${esc(accQ)}"></div>
+          <label class="check"><input type="checkbox" id="acc-none"${accNone ? ' checked' : ''}><span>Only “nothing yet”</span></label></div>
+        <div class="scroll-x"><table class="t"><thead><tr><th>Name</th><th>Email</th><th>Sign-in</th><th>Signed up</th><th>Last seen</th><th>What they have</th></tr></thead><tbody>
+        ${accounts.map((a) => `<tr data-acc="${esc(`${a.name || ''} ${a.email || ''}`.toLowerCase())}" data-none="${did(a) ? '0' : '1'}"><td>${esc(a.name || '—')}${a.admin ? ' <span class="badge">admin</span>' : ''}</td><td class="adm-clip" title="${esc(a.email || '')}">${esc(a.email || '—')}</td><td>${esc(a.provider || '—')}</td><td>${esc(stamp(a.created_at))}</td><td>${a.last_sign_in_at ? esc(stamp(a.last_sign_in_at)) : '—'}</td><td>${esc(what(a))}</td></tr>`).join('')}</tbody></table></div>
+        <p class="skeleton" id="acc-empty" hidden>No account matches.</p>`;
+    },
     audit: () => `<div class="scroll-x"><table class="t"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
       ${data.audit.map((a) => `<tr><td>${esc(stamp(a.at))}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target || '')}</td><td class="adm-clip" title="${esc(JSON.stringify(a.detail))}">${esc(JSON.stringify(a.detail))}</td></tr>`).join('')}</tbody></table></div>`,
   };
-  const names = { queue: `Queue (${data.entries.filter((x) => x.status === 'pending').length})`, clips: 'All clips', editions: 'Editions', reports: 'Reports', visitors: 'Visitors', audit: 'Audit trail' };
+  const names = { queue: `Queue (${data.entries.filter((x) => x.status === 'pending').length})`, clips: 'All clips', editions: 'Editions', reports: 'Reports', visitors: 'Visitors', accounts: 'Accounts', audit: 'Audit trail' };
   let visits = null;
+  let accounts = null; let accQ = ''; let accNone = false;
+  /* Search and the "nothing yet" filter hide rows in place, so the search box
+     keeps its focus while it is typed in. */
+  const filterAccounts = () => {
+    const q = accQ.trim().toLowerCase();
+    let shown = 0;
+    for (const tr of $$('tr[data-acc]', root)) {
+      const on = (!q || tr.dataset.acc.includes(q)) && (!accNone || tr.dataset.none === '1');
+      tr.hidden = !on; if (on) shown += 1;
+    }
+    const empty = $('#acc-empty', root);
+    if (empty) empty.hidden = shown > 0 || !$$('tr[data-acc]', root).length;
+  };
   /* Each table cell carries its column's name, which the phone layout shows as
      the label of its line (competition.css, admin at 760px and below). */
   const labelCells = () => {
@@ -1159,6 +1206,7 @@ async function admin() {
       <div class="tabs" role="tablist">${Object.keys(panels).map((k) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}">${names[k]}</button>`).join('')}</div>
       <div role="tabpanel">${panels[tab]()}</div>`;
     labelCells();
+    if (tab === 'accounts') filterAccounts();
     for (const el of $$('[data-avail]')) {
       checkVideo(el.dataset.avail).then((r) => { el.textContent = r.ok ? `YouTube: available — “${r.title}”` : r.ok === false ? `YouTube: ${r.why === 'private' ? 'private or embedding disabled' : 'not found'}` : 'YouTube: could not check'; });
     }
@@ -1178,6 +1226,8 @@ async function admin() {
       });
     }
   }
+  root.addEventListener('input', (ev) => { if (ev.target.id === 'acc-q') { accQ = ev.target.value; filterAccounts(); } });
+  root.addEventListener('change', (ev) => { if (ev.target.id === 'acc-none') { accNone = ev.target.checked; filterAccounts(); } });
   root.addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-tab]');
     if (t) { tab = t.dataset.tab; sessionStorage.setItem('topten-admin-tab', tab); draw(); return; }
