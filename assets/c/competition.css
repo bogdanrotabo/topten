@@ -341,6 +341,32 @@ dialog.sheet h2 { font-size: 2rem; margin-bottom: 10px; }
 .queue .t { font-weight: 700; overflow-wrap: anywhere; }
 .queue .m { color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .queue li { grid-template-columns: minmax(0, 1fr); } .queue img { max-width: 220px; } }
+/* The admin is a desk, not a page of the competition: no share bar, a head
+   the size of a heading rather than a poster, the figures in one line, and
+   clips as compact rows with the reason field beside the buttons. */
+body[data-view="admin"] .sharebar { display: none; }
+.adm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding-block: 22px 14px; }
+.adm-head h1 { font-size: clamp(2rem, 4vw, 2.6rem); }
+.adm-head p { margin-top: 4px; font-size: .9rem; }
+.adm-figs { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-figs span { display: grid; min-width: 86px; padding: 8px 12px; background: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.adm-figs b { color: var(--ivory); font-size: 1.25rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+body[data-view="admin"] .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; }
+body[data-view="admin"] .tabs button { white-space: nowrap; padding: 10px 12px; }
+body[data-view="admin"] .queue { gap: 8px; }
+body[data-view="admin"] .queue li { grid-template-columns: 128px minmax(0, 1fr) auto; gap: 14px; padding: 10px; align-items: center; }
+body[data-view="admin"] .queue .t { font-size: .98rem; }
+body[data-view="admin"] .queue .m { font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+body[data-view="admin"] .queue .acts { grid-auto-flow: column; }
+.adm-reason { margin-top: 6px; }
+.adm-reason input { padding-block: 6px; font-size: .85rem; }
+body[data-view="admin"] table.t td { vertical-align: middle; }
+td.adm-clip { max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; color: var(--muted); font-size: .8rem; }
+@media (max-width: 760px) {
+  body[data-view="admin"] .queue li { grid-template-columns: 96px minmax(0, 1fr); }
+  body[data-view="admin"] .queue .acts { grid-column: 1 / -1; justify-content: end; }
+  body[data-view="admin"] .queue img { max-width: none; }
+}
 table.t { width: 100%; border-collapse: collapse; font-size: .9rem; }
 table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 table.t th { color: var(--muted); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
