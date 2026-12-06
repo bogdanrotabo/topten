@@ -1039,11 +1039,10 @@ async function admin() {
     remember([{ ...x, rank: 0 }]);
     return `<li data-code="${esc(x.code)}"><button type="button" class="row-thumb" data-play="${esc(x.code)}" aria-label="Play ${esc(x.title)}"><img src="${esc(thumb(x.youtube_id))}" alt="" width="320" height="180" loading="lazy"></button>
       <div><p class="t">${esc(x.title)} <span class="badge badge--${x.status}">${x.status}</span>${x.is_test ? ' <span class="badge">test</span>' : ''}</p>
-        <p class="m">${esc(x.handle)} · ${esc(PLATFORM[x.platform])}${x.spoiler ? ' · spoiler' : ''} · ${esc(x.edition_title)} · ${x.votes} votes</p>
-        <p class="m">${esc(x.email || '')} · sent ${esc(stamp(x.created_at))} · <a href="https://www.youtube.com/watch?v=${esc(x.youtube_id)}" target="_blank" rel="noopener">YouTube</a> · <a href="${clipHref(x.code)}">clip page</a></p>
+        <p class="m">${esc(x.handle)} · ${esc(PLATFORM[x.platform])}${x.spoiler ? ' · spoiler' : ''} · ${esc(x.edition_title)} · ${x.votes} votes · sent ${esc(stamp(x.created_at))}</p>
+        <p class="m">${esc(x.email || '')} · <a href="https://www.youtube.com/watch?v=${esc(x.youtube_id)}" target="_blank" rel="noopener">YouTube</a> · <a href="${clipHref(x.code)}">clip page</a> · <span data-avail="${esc(x.youtube_id)}"></span></p>
         ${x.reason ? `<p class="m">Reason given: ${esc(x.reason)}</p>` : ''}
-        <p class="m" data-avail="${esc(x.youtube_id)}"></p>
-        <div class="field" style="margin-top:8px"><label class="sr" for="r-${esc(x.code)}">Reason</label><input type="text" id="r-${esc(x.code)}" maxlength="280" placeholder="Reason (required to reject or retire; the player sees it)"></div></div>
+        <div class="field adm-reason"><label class="sr" for="r-${esc(x.code)}">Reason</label><input type="text" id="r-${esc(x.code)}" maxlength="280" placeholder="Reason (required to reject or retire; the player sees it)"></div></div>
       <div class="acts">${x.status !== 'approved' ? '<button type="button" class="btn btn--primary btn--small" data-mod="approved">Approve</button>' : ''}
         ${x.status === 'pending' ? '<button type="button" class="btn btn--ghost btn--small" data-mod="rejected">Reject</button>' : ''}
         ${x.status === 'approved' ? '<button type="button" class="btn btn--ghost btn--small" data-mod="withdrawn">Retire</button>' : ''}</div></li>`;
@@ -1080,14 +1079,23 @@ async function admin() {
         <td>${r.resolved_at ? 'Resolved' + (r.resolution ? ': ' + esc(r.resolution) : '') : 'Open'}</td><td>${r.resolved_at ? '' : `<button type="button" class="linkish" data-resolve="${r.id}">Resolve</button>`}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="skeleton">No reports.</p>'),
     audit: () => `<div class="scroll-x"><table class="t"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
-      ${data.audit.map((a) => `<tr><td>${esc(stamp(a.at))}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target || '')}</td><td>${esc(JSON.stringify(a.detail))}</td></tr>`).join('')}</tbody></table></div>`,
+      ${data.audit.map((a) => `<tr><td>${esc(stamp(a.at))}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target || '')}</td><td class="adm-clip" title="${esc(JSON.stringify(a.detail))}">${esc(JSON.stringify(a.detail))}</td></tr>`).join('')}</tbody></table></div>`,
   };
   const names = { queue: `Queue (${data.entries.filter((x) => x.status === 'pending').length})`, clips: 'All clips', editions: 'Editions', reports: 'Reports', audit: 'Audit trail' };
 
   function draw() {
     names.queue = `Queue (${data.entries.filter((x) => x.status === 'pending').length})`;
     names.reports = `Reports (${data.reports.filter((r) => !r.resolved_at).length})`;
-    root.innerHTML = `<div class="page-head"><h1>Admin</h1><p>Signed in as ${esc(data.admin)}.</p></div>
+    const live = data.editions.find((e) => e.state === 'open');
+    const figs = [
+      [data.entries.filter((x) => x.status === 'pending').length, 'waiting'],
+      [data.entries.filter((x) => x.status === 'approved').length, 'approved'],
+      [data.entries.length, 'clips'],
+      [data.editions.length, 'editions'],
+      [data.reports.filter((r) => !r.resolved_at).length, 'open reports'],
+    ];
+    root.innerHTML = `<div class="page-head adm-head"><div><h1>Admin</h1><p>Signed in as ${esc(data.admin)}${live ? ` · open now: <a href="/edition/${esc(live.slug)}/">${esc(live.title)}</a>` : ''}.</p></div>
+      <div class="adm-figs">${figs.map(([n, k]) => `<span><b>${n}</b>${k}</span>`).join('')}</div></div>
       <div class="tabs" role="tablist">${Object.keys(panels).map((k) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}">${names[k]}</button>`).join('')}</div>
       <div role="tabpanel">${panels[tab]()}</div>`;
     for (const el of $$('[data-avail]')) {
