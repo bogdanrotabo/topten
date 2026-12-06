@@ -366,6 +366,21 @@ td.adm-clip { max-width: 340px; white-space: nowrap; overflow: hidden; text-over
   body[data-view="admin"] .queue li { grid-template-columns: 96px minmax(0, 1fr); }
   body[data-view="admin"] .queue .acts { grid-column: 1 / -1; justify-content: end; }
   body[data-view="admin"] .queue img { max-width: none; }
+  /* Checked at 375px: six tabs hid 241px sideways, the clip lines were cut so
+     each "clip page" link sat behind the edge, and the tables ran tall and
+     wide. On a phone the tabs wrap, the clip lines wrap, and every admin table
+     becomes one card per row with a label on each line (set by app.js). */
+  body[data-view="admin"] .tabs { flex-wrap: wrap; overflow: visible; }
+  body[data-view="admin"] .tabs button { padding: 9px 10px; font-size: .9rem; }
+  body[data-view="admin"] .queue .m { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+  body[data-view="admin"] .scroll-x { overflow: visible; }
+  body[data-view="admin"] table.t, body[data-view="admin"] table.t tbody, body[data-view="admin"] table.t tr, body[data-view="admin"] table.t td { display: block; width: 100%; }
+  body[data-view="admin"] table.t thead { display: none; }
+  body[data-view="admin"] table.t tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  body[data-view="admin"] table.t td { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border: 0; text-align: right; }
+  body[data-view="admin"] table.t td::before { content: attr(data-label); flex: none; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; text-align: left; padding-top: 2px; }
+  body[data-view="admin"] table.t td[data-label=""]::before { display: none; }
+  body[data-view="admin"] td.adm-clip { max-width: none; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 }
 table.t { width: 100%; border-collapse: collapse; font-size: .9rem; }
 table.t th, table.t td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }

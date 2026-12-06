@@ -1133,6 +1133,14 @@ async function admin() {
   };
   const names = { queue: `Queue (${data.entries.filter((x) => x.status === 'pending').length})`, clips: 'All clips', editions: 'Editions', reports: 'Reports', visitors: 'Visitors', audit: 'Audit trail' };
   let visits = null;
+  /* Each table cell carries its column's name, which the phone layout shows as
+     the label of its line (competition.css, admin at 760px and below). */
+  const labelCells = () => {
+    for (const table of $$('table.t', root)) {
+      const heads = $$('thead th', table).map((th) => th.textContent.trim());
+      for (const tr of $$('tbody tr', table)) [...tr.cells].forEach((td, i) => td.setAttribute('data-label', heads[i] || ''));
+    }
+  };
 
   function draw() {
     names.queue = `Queue (${data.entries.filter((x) => x.status === 'pending').length})`;
@@ -1149,6 +1157,7 @@ async function admin() {
       <div class="adm-figs">${figs.map(([n, k]) => `<span><b>${n}</b>${k}</span>`).join('')}</div></div>
       <div class="tabs" role="tablist">${Object.keys(panels).map((k) => `<button type="button" role="tab" aria-selected="${k === tab}" data-tab="${k}">${names[k]}</button>`).join('')}</div>
       <div role="tabpanel">${panels[tab]()}</div>`;
+    labelCells();
     for (const el of $$('[data-avail]')) {
       checkVideo(el.dataset.avail).then((r) => { el.textContent = r.ok ? `YouTube: available — “${r.title}”` : r.ok === false ? `YouTube: ${r.why === 'private' ? 'private or embedding disabled' : 'not found'}` : 'YouTube: could not check'; });
     }
