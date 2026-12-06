@@ -71,6 +71,7 @@ async function build(name) {
   await db.exec(sqlFile('supabase/tests/clips/00_env.sql'));
   await db.exec(sqlFile('supabase/migrations/0030_clip_competition.sql'));
   await db.exec(sqlFile('supabase/migrations/0031_hardening.sql'));
+  await db.exec(sqlFile('supabase/migrations/20261206150000_clip_am_i_admin.sql'));
   await db.exec(`insert into auth.users (id, email)
     select ('00000000-0000-4000-8000-0000000000' || lpad(n::text, 2, '0'))::uuid, 'player' || n || '@example.test'
     from generate_series(1, 60) n;
