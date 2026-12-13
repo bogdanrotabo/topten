@@ -222,7 +222,7 @@ export default {
     } catch { return reply(blank, 400); }
     const signal = AbortSignal.timeout(7000);
     async function cached(path, load, ttl) {
-      const key = new URL("/_preview/v2/" + path, url).href;
+      const key = new URL("/_preview/v3/" + path, url).href;
       const hit = await caches.default.match(key).catch(() => null);
       if (hit) return hit.json();
       const data = await load();
@@ -238,7 +238,7 @@ export default {
     } catch { return reply(blank, 503); }
     if (!domains.includes(domain)) return reply(blank, 403);
     const data = await cached((logoOnly ? "logo/" : "site/") + domain, () => preview(domain, signal, logoOnly).catch(() => blank),
-      p => p.title || p.description || p.image ? 86400 : 300);
+      p => p.image ? 3600 : 60);
     return reply(data);
   },
 };
