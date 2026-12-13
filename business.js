@@ -3,6 +3,7 @@
   const t = (en, ro) => lang === "ro" ? ro : en;
   const rpc = (name, args = {}) => window.ttAuth.rpc(name, args);
   const offers = country => rpc("tt_public_offers", { p_country: country });
+  const sharedDomains = new Set(["privaterelay.appleid.com","icloud.com","me.com","mac.com","gmail.com","googlemail.com","outlook.com","hotmail.com","live.com","yahoo.com","msn.com","ymail.com","aol.com","proton.me","protonmail.com","pm.me","mail.com","gmx.com","gmx.de","web.de"]);
   const pendingKey = "tt-requested-offer";
   function clearPending(id) {
     try { if (sessionStorage.getItem(pendingKey) === id) sessionStorage.removeItem(pendingKey); } catch {}
@@ -43,7 +44,10 @@
       sold_out: t("All vouchers have been claimed.", "Toate voucherele au fost alocate."),
       voucher_not_found: t("No matching voucher for this business.", "Nu am găsit acest voucher pentru firma ta."),
       already_used: t("Already redeemed. No second discount was applied.", "Voucher deja folosit. Nu se acordă o nouă reducere."),
-      verified_email_required: t("Sign in with a verified Google account.", "Conectează-te cu un cont Google verificat."),
+      verified_email_required: t("Sign in with a verified email.", "Conectează-te cu o adresă de email verificată."),
+      invalid_email: t("Enter a valid email address.", "Introdu o adresă de email validă."),
+      business_email_required: t("Use an email on your company's own domain.", "Folosește o adresă de pe domeniul propriu al firmei."),
+      rate_limit: t("Wait before requesting another link.", "Așteaptă puțin înainte să ceri alt link."),
       camera: t("No voucher detected. Try a clearer photo or type the reference.", "Nu am detectat voucherul. Încearcă o poză mai clară sau introdu seria.")
     };
     return Object.hasOwn(errors, reason) ? errors[reason] :
@@ -70,21 +74,61 @@
     form.append(b);
     form.onsubmit = ev => { ev.preventDefault(); return run(b, action); };
   }
-  function login(main, view) {
+  async function login(main, view, draft) {
     const business = view !== "wallet";
+    const group = el("div", null, "tt-signin");
     main.append(el("p", business ?
-      t("Use a Google account on your company’s website domain, such as lena@alpen.example for alpen.example.",
-        "Folosește un cont Google pe domeniul site-ului firmei, de exemplu lena@alpen.example pentru alpen.example.") :
-      t("Sign in to save and use your vouchers.", "Conectează-te ca să păstrezi și să folosești voucherele.")));
-    let signIn = () => window.ttAuth.login("", view);
-    const connect = button(t("Continue with Google", "Continuă cu Google"), () => run(connect, signIn), "tt-primary");
-    main.append(connect);
-    if (business) {
-      const contact = el("a", t("No Google account? Contact TopTen.one", "Nu ai un cont Google? Scrie echipei TopTen.one"), "tt-contact");
-      contact.href = "mailto:topten.one.ch@gmail.com";
-      main.append(contact);
+      t("Use your official work email on your website domain. For example, lena@alpen.example for alpen.example.",
+        "Folosește adresa oficială de pe domeniul firmei. De exemplu, lena@alpen.example pentru alpen.example.") :
+      t("Sign in to save your vouchers. You can use your iCloud email address.",
+        "Conectează-te ca să păstrezi voucherele. Poți folosi și adresa ta de iCloud.")), group);
+    const snapshot = view === "business" ? application(main, "", [], draft) : () => undefined;
+    const methods = await window.ttAuth.providers();
+    if (!group.isConnected) return;
+    for (const provider of ["google","apple"]) {
+      if (!methods[provider]) continue;
+      const name = provider === "google" ? "Google" : "Apple";
+      const connect = button(t("Continue with ", "Continuă cu ") + name, () =>
+        run(connect, () => window.ttAuth.login(provider, view, snapshot())), "tt-primary tt-" + provider);
+      group.append(connect);
     }
-    if (view === "business") signIn = application(main, "", []);
+    if (methods.email) {
+      const form = el("form", null, "tt-email-form");
+      if (group.childElementCount) group.append(el("span", t("or", "sau"), "tt-divider"));
+      group.append(form);
+      const address = field(form, business ? t("Business email", "Emailul firmei") : t("Email address", "Adresa de email"),
+        {type:"email", autocomplete:"email", inputMode:"email", maxLength:254, placeholder:business ? "lena@alpen.example" : "alex@icloud.com"});
+      const send = button(t("Email me a sign-in link", "Trimite-mi linkul de conectare"), null, "tt-primary tt-email-submit");
+      form.append(send);
+      form.onsubmit = ev => {
+        ev.preventDefault();
+        return run(send, async () => {
+          const email = address.value.trim().toLowerCase();
+          const domain = email.slice(email.lastIndexOf("@") + 1);
+          const data = snapshot();
+          if (!domain.includes(".")) throw Error("invalid_email");
+          if (business && sharedDomains.has(domain)) throw Error("business_email_required");
+          if (data?.website?.trim() && websiteHost(data.website.trim()) !== domain) throw Error("domain_mismatch");
+          await window.ttAuth.login("email", view, data, email);
+          const status = el("p", t("Check your inbox. Open the link in this browser on this device. Keep this tab open.",
+            "Verifică mesajele primite. Deschide linkul în acest browser, pe același dispozitiv. Păstrează fila deschisă."), "tt-mail-status tt-success");
+          status.setAttribute("role", "status");
+          const change = button(t("Use a different address", "Folosește altă adresă"), () => {
+            form.hidden = false;
+            status.remove();
+            change.remove();
+            address.focus();
+          });
+          form.hidden = true;
+          group.append(status, change);
+        });
+      };
+    }
+    if (!methods.email && business) {
+      const contact = el("a", t("Need help signing in? Contact TopTen.one", "Probleme la conectare? Scrie echipei TopTen.one"), "tt-contact");
+      contact.href = "mailto:topten.one.ch@gmail.com";
+      group.append(contact);
+    }
   }
   function card(item) {
     const status = {
@@ -104,11 +148,11 @@
   function application(main, email, list, draft) {
     const domain = email.slice(email.lastIndexOf("@") + 1).toLowerCase().replace(/^www\./, "");
     const expected = draft && websiteHost(draft.website?.trim() || "");
-    if (expected && expected !== domain) {
-      const retry = button(t("Choose another Google account", "Alege alt cont Google"),
-        () => run(retry, () => window.ttAuth.login("", "business", draft)), "tt-primary");
-      main.append(el("p", message("domain_mismatch"), "tt-error"), retry,
-        button(t("Discard draft", "Renunță la ciornă"), () => open("business")));
+    if (email && (sharedDomains.has(domain) || (expected && expected !== domain))) {
+      const retry = button(t("Sign in with your work email", "Conectează-te cu emailul firmei"),
+        () => run(retry, async () => { await window.ttAuth.logout(); await open("business", draft); }), "tt-primary");
+      main.append(el("p", message(sharedDomains.has(domain) ? "business_email_required" : "domain_mismatch"), "tt-error"), retry);
+      if (draft) main.append(button(t("Discard draft", "Renunță la ciornă"), () => open("business")));
       return;
     }
     for (const item of list) {
@@ -152,21 +196,23 @@
     code.oninput = () => { code.value = code.value.toUpperCase(); };
     const fields = { company, website, country, city, desc, percent, cap, code };
     window.addOfferPreview?.(form, fields);
-    if (!email) {
-      form.append(el("small", t("Sign in to review and authorize this offer.", "Conectează-te pentru a verifica și autoriza oferta.")));
-      const signIn = () => {
-        const snapshot = Object.fromEntries(Object.entries(fields).map(([k,v]) => [k,v.value]));
-        const edited = Object.keys(snapshot).some(k => k !== "country" && snapshot[k]);
-        return window.ttAuth.login("", "business", edited || snapshot.country !== (board === "GLOBAL" ? "" : board) ? snapshot : undefined);
-      };
-      submit(form, t("Continue with Google", "Continuă cu Google"), signIn);
-      return signIn;
-    }
     if (draft) {
       for (const [key, input] of Object.entries(fields)) input.value = draft[key] || "";
       if (!website.value) website.value = domain;
       desc.oninput();
       details.open = true;
+    }
+    if (!email) {
+      submit(form, t("Choose how to sign in", "Alege metoda de conectare"), () => {
+        const group = main.querySelector(".tt-signin");
+        group.scrollIntoView({ block:"center" });
+        group.querySelector("input,button")?.focus({preventScroll:true});
+      });
+      return () => {
+        const data = Object.fromEntries(Object.entries(fields).map(([k,v]) => [k,v.value]));
+        const edited = Object.keys(data).some(k => k !== "country" && data[k]);
+        return edited || data.country !== (board === "GLOBAL" ? "" : board) ? data : undefined;
+      };
     }
     const label = el("label", null, "tt-consent");
     const consent = Object.assign(el("input"), { type: "checkbox", required: true, autocomplete: "off" });
@@ -287,7 +333,7 @@
     const email = window.ttAuth.user();
     if (!email) {
       if (offerId) try { sessionStorage.setItem(pendingKey, offerId); } catch {}
-      return login(main, view);
+      return login(main, view, draft);
     }
     const account = el("div", null, "tt-line");
     const logout = button(t("Sign out", "Deconectare"), () => run(logout, async () => {

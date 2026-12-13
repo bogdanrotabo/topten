@@ -19,7 +19,7 @@ Object.assign(ro,{business:"Înscrie firma",wallet:"Voucherele mele",examples:"V
 Object.assign(english,{country:"Country"});
 Object.assign(ro,{
  seeOffers:"Vezi ofertele",howFirm:"Publică o ofertă",howVoucher:"Folosește un voucher",
- howFirmText:"Conectează-te cu un cont Google pe domeniul firmei. Introdu o singură dată procentul, codul, condițiile și numărul de vouchere. Verifică previzualizarea și autorizează emiterea. Înainte de publicare verificăm firma și dreptul tău de reprezentare.",
+ howFirmText:"Conectează-te cu emailul firmei sau cu un cont Google de pe același domeniu. Introdu o singură dată procentul, codul, condițiile și numărul de vouchere. Verifică previzualizarea și autorizează emiterea. Înainte de publicare verificăm firma și dreptul tău de reprezentare.",
  howVoucherText:"Alege o ofertă și conectează-te ca să obții voucherul. Arată la casă codul QR sau seria unică. Magazinul verifică voucherul și confirmă folosirea o singură dată. Ofertele marcate „Exemplu” sunt demonstrative."
 });
 const field=$("form").elements;
