@@ -32,6 +32,13 @@ body{padding:20px 0 0}
 .hero.longName h1{font-size:5.05cqw;line-height:1;max-width:90%}
 .hero.longestName h1{font-size:4.38cqw;line-height:1;max-width:85%}
 .hero .lime{display:inline-flex;background:var(--coral);font-size:2.8cqw;line-height:1.06;letter-spacing:-.015em;min-height:6.4cqw;min-width:33cqw;margin-top:3.15cqw;border-radius:1.3cqw;padding:0 2cqw;color:#10102c;font-weight:770}
+@media(min-width:641px){
+ html:lang(ro) .hero.national:not(.mediumName) h1{font-size:9.3cqw;line-height:.88}
+ html:lang(ro) .hero.national .lime{margin-top:4.45cqw}
+}
+@media(min-width:641px) and (max-height:520px){
+ html:lang(ro) .hero.national:not(.mediumName) h1{font-size:8.2cqw}
+}
 .showcase{padding:1.25% .9% 0;border-radius:0 0 21px 21px;background:white;box-shadow:0 8px 20px #3f26cd0a}
 #showcards,#actualOffers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5%}
 #showcards:empty{display:none}
