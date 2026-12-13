@@ -11,7 +11,7 @@
 <link rel="preload" href="/outfit.ttf" as="font" crossorigin>
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/offers.css?v=3"><link rel="stylesheet" href="/business.css?v=4">
 <script defer src="/assets/vendor/supabase-2.57.0.js"></script>
-<script defer src="/auth.js?v=4"></script><script defer src="/site.js?v=4"></script>
+<script defer src="/auth.js?v=4"></script><script defer src="/site.js?v=5"></script>
 <script defer src="/qr.js"></script><script defer src="/jsQR.js"></script>
 <script defer src="/business.js?v=4"></script><script defer src="/offers.js?v=4"></script>
 </head>
@@ -92,6 +92,7 @@
     <small data-t="tax">USD 1–9,999 per payment. Any applicable tax is included. Only the domain is displayed. The bid does not give you control of a company profile.</small>
     <small><span data-t="agreement">By continuing, you agree to the</span> <a href="/terms.html" target="_blank" rel="noopener" data-t="terms">Terms</a>.</small>
     <p id="err" role="alert" hidden></p>
+    <small data-t="walletPay">Stripe requests an address for tax. Nothing will be shipped. Card, Apple Pay, Google Pay and Link appear when available.</small>
     <button id="pay" class="action" type="submit"><span data-t="pay">Continue to Stripe</span><b aria-hidden="true">↗</b></button>
   </form>
 </dialog>

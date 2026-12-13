@@ -42,6 +42,19 @@ test("builds one USD line item with fixed product and tax included", () => {
   assert.deepEqual(params, checkout());
 });
 
+test("uses the TopTen wallet configuration and Stripe Tax address collection for guest bids", () => {
+  const first = checkout({board:"GLOBAL", shipping_address_collection:null, payment_method_configuration:"pmc_untrusted"});
+  const countries = first.shipping_address_collection.allowed_countries;
+  assert.equal(first.payment_method_configuration, "pmc_1UmLA82eIfG2oegbKADatM4P");
+  assert.equal(first.automatic_tax.enabled,true);
+  assert.equal(first.customer,undefined);
+  assert.equal(first.shipping_options,undefined);
+  assert.equal(new Set(countries).size,countries.length);
+  for(const code of ["CH","RO","US","GB","ES","JP"]) assert.ok(countries.includes(code));
+  for(const code of ["GLOBAL","RU","PW","ZZ"]) assert.ok(!countries.includes(code));
+  assert.deepEqual(countries,checkout({board:"PW"}).shipping_address_collection.allowed_countries);
+});
+
 test("uses localized Checkout and fixed return destinations", () => {
   for (const [lang, board] of [["en", "CH"], ["ro", "GLOBAL"]]) {
     const params = checkout({ lang, board, success_url: "https://elsewhere.ch" });
