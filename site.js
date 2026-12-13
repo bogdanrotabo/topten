@@ -54,7 +54,7 @@ function shareLinks(){
    linkedin:"https://www.linkedin.com/sharing/share-offsite/?url="+u,
    threads:"https://www.threads.com/intent/post?text="+post,
    reddit:"https://www.reddit.com/submit?url="+u+"&title="+encodeURIComponent(title),
-   pinterest:"https://www.pinterest.com/pin/create/button/?url="+u,
+   pinterest:"https://www.pinterest.com/pin/create/button/?url="+u+"&media="+encodeURIComponent("https://topten.one/topten-share.jpg"),
    email:"mailto:?subject="+encodeURIComponent(title)+"&body="+t+"%0A%0A"+u
  };
  shareBar.querySelectorAll("[data-share-to]").forEach(a=>a.href=urls[a.dataset.shareTo]);
