@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", ieskaitot visus piemērojamos nodokļus. Ierobežojums attiecas uz katru maksājumu. Varat solīt vēlreiz, un kopējā summa var pārsniegt $9,999."
     ],
-    "Katrs apstiprinātais maksājums pievieno pilnu vērtību uzņēmuma kopsummai atlasītajā līderu sarakstā. Piedāvājums negarantē ne fiksētu pozīciju, ne vietu Top 10.",
+    "Katru apstiprināto piedāvājumu konkrētai valstij pilnā apmērā ieskaita vienu reizi šīs valsts reitingā un vienu reizi pasaules reitingā. Piedāvājums tieši pasaules reitingam tiek ieskaitīts tikai tajā. Piedāvājums negarantē noteiktu vietu vai iekļūšanu pirmajā desmitniekā.",
     "Reklamējiet mani · Mēneša abonements",
     "Ritināmajā reklāmas reklāmkarogā tiek rādīts jūsu uzņēmuma nosaukums, valsts karogs un vietnes logotips vai iniciālis, ja logotips nav pieejams. Jūsu ieraksts ir saistīts ar jūsu vietni un tiek rādīts visos rangos. Tas nemaina jūsu rangu. Iesniedziet tikai informāciju, kurai ir atļauja reklamēt.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " un ",
       "velo.ch",
-      " skaitās kopā. Katrai valstij un pasaules līderu sarakstam ir atsevišķas kopsummas. $10 cena Šveicē un $5 globālā cena tiek uzskatīta par $10 Šveicē un $5 visā pasaulē."
+      " skaitās kopā. Katra domēna pasaules kopsummā ietilpst visu valstu apstiprinātie piedāvājumi un apstiprinātie piedāvājumi tieši pasaules reitingam. Ja piedāvājat $10 Šveices reitingam un $5 tieši pasaules reitingam, Šveices kopsumma pieaug par $10, bet pasaules kopsumma par $15."
     ],
     "Pirmajā vietā ierindojas uzņēmums ar augstāko kopējo summu. Neizšķirta gadījumā uzņēmums, kas iepriekš sasniedza šo kopējo summu, ir augstāks.",
     "Ko nozīmē saraksts",

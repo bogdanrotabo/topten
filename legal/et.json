@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", sealhulgas kõik kohaldatavad maksud. Limiit kehtib iga makse kohta. Saate uuesti pakkumise teha ja kogusumma võib ületada $9,999."
     ],
-    "Iga kinnitatud makse lisab kogu väärtuse valitud edetabeli ettevõtte kogusummale. Pakkumine ei garanteeri kindlat positsiooni ega kohta Top 10 hulgas.",
+    "Iga riigi jaoks tehtud kinnitatud pakkumine läheb täies mahus arvesse üks kord selle riigi edetabelis ja üks kord maailma edetabelis. Otse maailma edetabelisse tehtud pakkumine läheb arvesse ainult seal. Pakkumine ei taga kindlat kohta ega pääsu esikümnesse.",
     "Reklaamige mind · Kuu tellimus",
     "Kerival reklaambänneril kuvatakse teie ettevõtte nimi, riigi lipp ja veebisaidi logo või initsiaalid, kui logo pole saadaval. Teie kirje lingib teie veebisaidile ja kuvatakse kõigis pingereas. See ei muuda teie edetabelit. Esitage ainult teave, mille reklaamimiseks teil on luba.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ja ",
       "velo.ch",
-      " lähevad arvesse. Igal riigil ja ülemaailmsel edetabelil on eraldi kogusummad. $10 pakkumine Šveitsis ja $5 ülemaailmne pakkumine loetakse Šveitsis $10-ks ja kogu maailmas $5-ks."
+      " lähevad arvesse ühe domeenina. Iga domeeni ülemaailmne kogusumma hõlmab kõigi riikide kinnitatud pakkumisi ja otse maailma edetabelisse tehtud kinnitatud pakkumisi. Kui pakute Šveitsi edetabelis $10 ja otse maailma edetabelis $5, suureneb Šveitsi kogusumma $10 võrra ja ülemaailmne kogusumma $15 võrra."
     ],
     "Esikohal on kõige suurema kogusummaga ettevõte. Võrdse tulemuse korral on varem selle kogusumma saavutanud ettevõte kõrgemal kohal.",
     "Mida loetlemine tähendab",

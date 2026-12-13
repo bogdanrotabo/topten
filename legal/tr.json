@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       " tutarında tek bir Stripe ödemesidir. Limit her ödeme için geçerlidir. Tekrar teklif verebilirsiniz ve toplam tutar $9,999'yi aşabilir."
     ],
-    "Onaylanan her ödeme, seçilen skor tablosundaki işletmenin toplamına tam değerini ekler. Bir teklif ne sabit bir konumu ne de İlk 10'daki yeri garanti eder.",
+    "Bir ülke için verilen ve onaylanan her teklif, tam tutarıyla o ülkenin sıralamasında bir kez, dünya sıralamasında da bir kez sayılır. Doğrudan dünya sıralamasına verilen teklifler yalnızca orada sayılır. Teklif vermek belirli bir sırayı veya ilk 10’a girmeyi garanti etmez.",
     "Beni tanıtın · Aylık abonelik",
     "Kayan reklam banner'ında işletmenizin adı, ülke bayrağı ve web sitesi logosu veya logo mevcut değilse baş harfi görüntülenir. Girişiniz web sitenize bağlanır ve tüm sıralamalarda görünür. Sıralamanızı değiştirmez. Yalnızca reklamını yapma izniniz olan bilgileri gönderin.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ve ",
       "velo.ch",
-      " birlikte sayılır. Her ülkenin ve küresel liderlik tablosunun ayrı toplamları vardır. İsviçre'de bir $10 teklifi ve küresel bir $5 teklifi, İsviçre'de $10 ve küresel olarak $5 olarak sayılır."
+      " birlikte sayılır. Her alan adının dünya toplamına tüm ülkelerde onaylanan teklifler ve doğrudan dünya sıralamasına verilen onaylı teklifler dâhildir. İsviçre için $10 ve doğrudan dünya sıralaması için $5 teklif verirseniz İsviçre toplamına $10, dünya toplamına $15 eklenir."
     ],
     "Toplam toplamı en yüksek olan işletme ilk sırada yer alır. Beraberlik durumunda bu toplama daha önce ulaşan işletme daha üst sıralarda yer alır.",
     "Listeleme ne anlama gelir?",

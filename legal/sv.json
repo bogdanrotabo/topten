@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", inklusive eventuell skatt. Gränsen gäller för varje betalning. Du kan bjuda igen, och summan kan överstiga $9,999."
     ],
-    "Varje bekräftad betalning lägger till sitt fulla värde till företagets totalsumma på den valda topplistan. Ett bud garanterar varken en fast position eller en plats i topp 10.",
+    "Varje bekräftat bud för ett land räknas med hela beloppet en gång på landets lista och en gång på världslistan. Bud direkt på världslistan räknas bara där. Ett bud garanterar varken en fast placering eller en plats bland de tio främsta.",
     "Marknadsför mig · Månadsprenumeration",
     "Den rullande reklambannern visar ditt företagsnamn, landsflagga och webbplatslogotyp, eller en initial om logotypen inte är tillgänglig. Din lista länkar till din webbplats och visas i alla rankningar. Det ändrar inte din ranking. Skicka endast information som du har tillstånd att annonsera.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " och ",
       "velo.ch",
-      " räknas tillsammans. Varje land och den globala topplistan har separata summor. Ett $10-bud i Schweiz och ett $5 globalt bud räknas som $10 i Schweiz och $5 globalt."
+      " räknas tillsammans. Den globala summan för varje domän omfattar bekräftade bud från alla länder och bekräftade bud direkt på världslistan. Ett bud på $10 i Schweiz och ett på $5 direkt på världslistan ökar den schweiziska summan med $10 och den globala med $15."
     ],
     "Verksamheten med den högsta totalen rankas först. Om det blir oavgjort rankas verksamheten som nådde den summan tidigare högre.",
     "Vad en notering betyder",

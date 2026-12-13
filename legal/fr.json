@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", y compris toute taxe applicable. La limite s'applique à chaque paiement. Vous pouvez enchérir à nouveau et le total peut dépasser $9,999."
     ],
-    "Chaque paiement confirmé ajoute sa pleine valeur au total de l’entreprise dans le classement sélectionné. Une offre ne garantit ni une position fixe ni une place dans le Top 10.",
+    "Chaque enchère confirmée pour un pays compte pour son montant intégral une fois dans le classement de ce pays et une fois dans le classement mondial. Une enchère placée directement dans le classement mondial ne compte que dans celui-ci. Aucune enchère ne garantit une position fixe ni une place dans les dix premiers.",
     "Faites ma promotion · Abonnement mensuel",
     "La bannière publicitaire défilante affiche le nom de votre entreprise, le drapeau de votre pays et le logo de votre site Web, ou une initiale si le logo n'est pas disponible. Votre annonce renvoie à votre site Web et apparaît dans tous les classements. Cela ne change pas votre classement. Soumettez uniquement les informations pour lesquelles vous êtes autorisé à faire de la publicité.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " et ",
       "velo.ch",
-      " comptent ensemble. Chaque pays et le classement mondial ont des totaux distincts. Une offre $10 en Suisse et une offre mondiale $5 comptent comme $10 en Suisse et $5 dans le monde."
+      " comptent ensemble. Le total mondial de chaque domaine comprend les enchères confirmées de tous les pays et celles confirmées directement dans le classement mondial. Une enchère de $10 en Suisse et une autre de $5 directement dans le classement mondial ajoutent $10 au total suisse et $15 au total mondial."
     ],
     "L’entreprise avec le total le plus élevé arrive en première position. En cas d’égalité, l’entreprise qui a atteint ce total plus tôt se classe plus haut.",
     "Ce que signifie une inscription",

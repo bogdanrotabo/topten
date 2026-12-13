@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", inclusa qualsiasi imposta applicabile. Il limite si applica a ciascun pagamento. Puoi fare un'altra offerta e il totale può superare $9,999."
     ],
-    "Ogni pagamento confermato aggiunge il suo intero valore al totale dell'azienda nella classifica selezionata. Un'offerta non garantisce né una posizione fissa né un posto nella Top 10.",
+    "Ogni offerta confermata per un Paese viene conteggiata per intero una volta nella classifica di quel Paese e una volta nella classifica mondiale. Le offerte fatte direttamente nella classifica mondiale valgono solo per quella classifica. Un’offerta non garantisce una posizione fissa né un posto nella Top 10.",
     "Promuovimi · Abbonamento mensile",
     "Il banner pubblicitario scorrevole mostra il nome della tua attività, la bandiera del paese e il logo del sito web o un'iniziale se il logo non è disponibile. La tua inserzione si collega al tuo sito web e appare in tutte le classifiche. Non cambia la tua classifica. Invia solo le informazioni che sei autorizzato a pubblicizzare.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " e ",
       "velo.ch",
-      " contano insieme. Ogni paese e la classifica globale hanno totali separati. Un'offerta $10 in Svizzera e un'offerta globale $5 contano come $10 in Svizzera e $5 a livello globale."
+      " contano insieme. Il totale mondiale di ciascun dominio comprende le offerte confermate di tutti i Paesi e quelle confermate direttamente nella classifica mondiale. Un’offerta di $10 in Svizzera e una di $5 direttamente nella classifica mondiale aggiungono $10 al totale svizzero e $15 a quello mondiale."
     ],
     "L'azienda con il totale più alto si classifica per prima. In caso di parità, l'azienda che ha raggiunto prima quel totale si classifica più in alto.",
     "Cosa significa un elenco",

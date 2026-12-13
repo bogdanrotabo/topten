@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       " összegben, beleértve a vonatkozó adókat. A limit minden fizetésre vonatkozik. Újra licitálhat, és a végösszeg meghaladhatja az $9,999-t."
     ],
-    "Minden egyes visszaigazolt kifizetés hozzáadja a teljes értékét a vállalkozás teljes értékéhez a kiválasztott ranglistán. A licit nem garantál sem fix pozíciót, sem helyet a Top 10-ben.",
+    "Az adott országra leadott, visszaigazolt licit teljes összege egyszer számít az adott ország ranglistáján és egyszer a világranglistán. A közvetlenül a világranglistára leadott licit csak ott számít. A licit nem garantál fix helyezést vagy helyet az első tízben.",
     "Promotáljon engem · Havi előfizetés",
     "A görgető reklámszalag megjeleníti a vállalkozás nevét, az ország zászlóját és a webhely logóját, vagy egy kezdőbetűt, ha az embléma nem érhető el. Az adatlap az Ön webhelyére mutat, és minden rangsorban megjelenik. Ez nem változtat a rangsoron. Csak olyan információkat adjon meg, amelyekre jogosult a hirdetésre.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " és a ",
       "velo.ch",
-      " együtt számítanak. Minden országnak és a globális ranglistának külön összesítése van. Egy $10 ajánlat Svájcban és egy $5 globális ajánlat $10-nek számít Svájcban és $5 globálisan."
+      " együtt számítanak. Az egyes domainek világszintű összesítésében minden ország visszaigazolt licitjei és a közvetlenül a világranglistára leadott, visszaigazolt licitek szerepelnek. Ha Svájcra $10, közvetlenül a világranglistára pedig $5 összeggel licitál, Svájcban $10, világszinten pedig $15 adódik hozzá a teljes összeghez."
     ],
     "Az első helyen a legmagasabb összértéket elérő vállalkozás áll. Döntetlen esetén az a vállalkozás áll előrébb, amelyik korábban elérte ezt a teljes összeget.",
     "Mit jelent a listázás",

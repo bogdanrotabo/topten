@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", incluido cualquier impuesto aplicable. El límite se aplica a cada pago. Puede ofertar nuevamente y el total puede exceder $9,999."
     ],
-    "Cada pago confirmado suma su valor total al total de la empresa en la tabla de clasificación seleccionada. Una oferta no garantiza ni una posición fija ni un lugar en el Top 10.",
+    "Cada puja confirmada para un país se suma íntegramente una vez en la clasificación de ese país y otra en la mundial. Las pujas directas en la clasificación mundial solo cuentan en ella. Una puja no garantiza una posición fija ni un lugar entre los diez primeros.",
     "Promociona mi empresa · Suscripción mensual",
     "El banner publicitario desplazable muestra el nombre de su empresa, la bandera de su país y el logotipo del sitio web, o una inicial si el logotipo no está disponible. Su listado enlaza con su sitio web y aparece en todas las clasificaciones. No cambia tu ranking. Envíe sólo información que tenga permiso para anunciar.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " y ",
       "velo.ch",
-      " cuentan juntos. Cada país y la clasificación mundial tienen totales separados. Una oferta $10 en Suiza y una oferta global $5 cuentan como $10 en Suiza y $5 a nivel mundial."
+      " cuentan juntos. El total mundial de cada dominio suma las pujas confirmadas de todos los países y las pujas directas confirmadas en la clasificación mundial. Una puja de $10 en Suiza y otra de $5 directamente en la clasificación mundial añaden $10 al total de Suiza y $15 al mundial."
     ],
     "La empresa con el total más alto ocupa el primer lugar. En caso de empate, la empresa que alcanzó ese total antes ocupa un lugar más alto.",
     "Qué implica aparecer en la clasificación",

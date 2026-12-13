@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", įskaitant visus taikomus mokesčius. Limitas taikomas kiekvienam mokėjimui. Galite siūlyti dar kartą, o bendra suma gali viršyti $9,999."
     ],
-    "Kiekvienas patvirtintas mokėjimas prideda visą vertę prie bendros įmonės sumos pasirinktoje pirmaujančiųjų sąraše. Pasiūlymas negarantuoja nei fiksuotos pozicijos, nei vietos Top 10.",
+    "Kiekvieno patvirtinto pasiūlymo konkrečiai šaliai visa suma įskaitoma vieną kartą tos šalies reitinge ir vieną kartą pasauliniame reitinge. Tiesiogiai pasauliniam reitingui pateiktas pasiūlymas įskaitomas tik jame. Pasiūlymas negarantuoja nei konkrečios vietos, nei vietos pirmajame dešimtuke.",
     "Reklamuokite mane · Mėnesio prenumerata",
     "Slenkančioje reklaminėje juostoje rodomas jūsų įmonės pavadinimas, šalies vėliava ir svetainės logotipas arba inicialas, jei logotipas nepasiekiamas. Jūsų įrašas nukreipia į jūsų svetainę ir rodomas visuose reitinguose. Tai nekeičia jūsų reitingo. Pateikite tik informaciją, kurią turite leidimą reklamuoti.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ir ",
       "velo.ch",
-      " skaičiuojami kartu. Kiekviena šalis ir pasaulinė lyderių lentelė turi atskiras sumas. $10 kainos pasiūlymas Šveicarijoje ir $5 pasaulinis pasiūlymas skaičiuojamas kaip $10 Šveicarijoje ir $5 visame pasaulyje."
+      " skaičiuojami kartu. Į kiekvieno domeno pasaulinę sumą įtraukiami patvirtinti visų šalių pasiūlymai ir tiesiogiai pasauliniam reitingui pateikti patvirtinti pasiūlymai. Pasiūlius $10 Šveicarijos reitingui ir $5 tiesiogiai pasauliniam reitingui, Šveicarijos suma padidėja $10, o pasaulinė – $15."
     ],
     "Pirmoje vietoje yra verslas, kurio bendra suma yra didžiausia. Jei rezultatas yra lygus, anksčiau tą sumą pasiekęs verslas yra aukščiau.",
     "Ką reiškia sąrašas",

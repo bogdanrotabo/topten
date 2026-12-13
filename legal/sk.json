@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       " vrátane príslušnej dane. Limit platí pre každú platbu. Môžete prihadzovať znova a celková suma môže prekročiť $9,999."
     ],
-    "Každá potvrdená platba pridáva svoju plnú hodnotu k celkovej hodnote firmy vo vybranom rebríčku. Ponuka nezaručuje pevnú pozíciu ani umiestnenie v Top 10.",
+    "Každú potvrdenú ponuku pre konkrétnu krajinu započítame v plnej výške raz do rebríčka tejto krajiny a raz do svetového rebríčka. Ponuka zadaná priamo do svetového rebríčka sa počíta iba v ňom. Ponuka nezaručuje pevnú pozíciu ani miesto v prvej desiatke.",
     "Propagujte ma · Mesačné predplatné",
     "Rolovací reklamný banner zobrazuje názov vašej firmy, vlajku krajiny a logo webovej stránky alebo iniciály, ak logo nie je k dispozícii. Váš záznam odkazuje na váš web a zobrazuje sa vo všetkých hodnoteniach. Nezmení to vaše hodnotenie. Odosielajte iba informácie, na ktoré máte povolenie inzerovať.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " a ",
       "velo.ch",
-      " sa počítajú spolu. Každá krajina a globálny rebríček majú samostatné súčty. Ponuka $10 vo Švajčiarsku a globálna ponuka $5 sa počítajú ako $10 vo Švajčiarsku a $5 globálne."
+      " sa počítajú spolu. Svetový súčet pre každú doménu zahŕňa potvrdené ponuky zo všetkých krajín a potvrdené ponuky zadané priamo do svetového rebríčka. Ponuka $10 pre Švajčiarsko a $5 priamo pre svetový rebríček zvýšia švajčiarsky súčet o $10 a svetový o $15."
     ],
     "Podnik s najvyšším súčtom je na prvom mieste. V prípade nerozhodného výsledku sa firma, ktorá dosiahla tento celkový počet skôr, umiestnila vyššie.",
     "Čo znamená zoznam",

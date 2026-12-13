@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", incluindo qualquer imposto aplicável. O limite se aplica a cada pagamento. Você pode dar um lance novamente e o total pode exceder $9,999."
     ],
-    "Cada pagamento confirmado adiciona seu valor total ao total da empresa na tabela de classificação selecionada. Uma oferta não garante uma posição fixa nem um lugar no Top 10.",
+    "Cada lance confirmado para um país conta pelo valor integral uma vez na classificação desse país e uma vez na classificação mundial. Os lances feitos diretamente na classificação mundial contam apenas nela. Um lance não garante uma posição fixa nem um lugar entre os dez primeiros.",
     "Promova-me · Assinatura mensal",
     "O banner publicitário de rolagem exibe o nome da sua empresa, a bandeira do país e o logotipo do site, ou uma inicial se o logotipo não estiver disponível. Sua listagem está vinculada ao seu site e aparece em todas as classificações. Isso não altera sua classificação. Envie apenas informações que você tem permissão para anunciar.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " e ",
       "velo.ch",
-      " contam juntos. Cada país e a tabela de classificação global têm totais separados. Uma oferta $10 na Suíça e uma oferta global $5 contam como $10 na Suíça e $5 globalmente."
+      " contam juntos. O total mundial de cada domínio inclui os lances confirmados de todos os países e os lances confirmados feitos diretamente na classificação mundial. Um lance de $10 na Suíça e outro de $5 diretamente na classificação mundial acrescentam $10 ao total suíço e $15 ao total mundial."
     ],
     "A empresa com o total mais alto fica em primeiro lugar. Em caso de empate, o negócio que atingiu esse total anteriormente terá uma classificação superior.",
     "O que significa uma listagem",

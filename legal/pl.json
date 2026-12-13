@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", w tym wszelki należny podatek. Limit dotyczy każdej płatności. Możesz licytować ponownie, a łączna kwota może przekroczyć $9,999."
     ],
-    "Każda potwierdzona płatność dodaje swoją pełną wartość do sumy firmy w wybranej tabeli liderów. Złożenie oferty nie gwarantuje ani stałej pozycji, ani miejsca w pierwszej dziesiątce.",
+    "Każdą potwierdzoną ofertę dla danego kraju wliczamy w pełnej wysokości raz do rankingu tego kraju i raz do rankingu światowego. Oferta złożona bezpośrednio w rankingu światowym liczy się tylko w nim. Oferta nie gwarantuje stałej pozycji ani miejsca w pierwszej dziesiątce.",
     "Promuj mnie · Miesięczna subskrypcja",
     "Przewijany baner reklamowy wyświetla nazwę Twojej firmy, flagę kraju i logo witryny lub inicjał, jeśli logo jest niedostępne. Twój wpis prowadzi do Twojej witryny i pojawia się we wszystkich rankingach. Nie zmienia to Twojego rankingu. Przesyłaj tylko te informacje, na których reklamowanie masz pozwolenie.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " i ",
       "velo.ch",
-      " liczą się razem. Każdy kraj i globalna tabela liderów mają osobne sumy. Oferta $10 w Szwajcarii i globalna oferta $5 liczą się jako $10 w Szwajcarii i $5 na całym świecie."
+      " liczą się razem. Światowa suma dla każdej domeny obejmuje potwierdzone oferty ze wszystkich krajów oraz potwierdzone oferty złożone bezpośrednio w rankingu światowym. Oferta $10 dla Szwajcarii i $5 bezpośrednio w rankingu światowym zwiększają sumę dla Szwajcarii o $10, a sumę światową o $15."
     ],
     "Firma z największą sumą zajmuje pierwsze miejsce. W przypadku remisu firma, która wcześniej osiągnęła tę sumę, zajmuje wyższą pozycję.",
     "Co oznacza wpis",

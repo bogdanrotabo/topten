@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", bao gồm mọi khoản thuế hiện hành. Giới hạn áp dụng cho mỗi lần thanh toán. Bạn có thể đặt giá thầu lại và tổng số tiền có thể vượt quá $9,999."
     ],
-    "Mỗi khoản thanh toán được xác nhận sẽ cộng toàn bộ giá trị của nó vào tổng giá trị của doanh nghiệp trên bảng xếp hạng đã chọn. Giá thầu không đảm bảo một vị trí cố định hay một vị trí trong Top 10.",
+    "Mỗi lượt đặt giá đã xác nhận cho một quốc gia được tính đủ số tiền một lần trên bảng xếp hạng của quốc gia đó và một lần trên bảng xếp hạng toàn cầu. Lượt đặt giá trực tiếp trên bảng xếp hạng toàn cầu chỉ được tính ở đó. Việc đặt giá không đảm bảo vị trí cố định hay một suất trong Top 10.",
     "Quảng cáo cho tôi · Đăng ký hàng tháng",
     "Biểu ngữ quảng cáo cuộn hiển thị tên doanh nghiệp, cờ quốc gia và biểu tượng trang web của bạn hoặc tên viết tắt nếu không có biểu tượng. Danh sách của bạn liên kết đến trang web của bạn và xuất hiện trên tất cả các bảng xếp hạng. Nó không thay đổi thứ hạng của bạn. Chỉ gửi thông tin bạn có quyền quảng cáo.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " và ",
       "velo.ch",
-      " được tính cùng nhau. Mỗi quốc gia và bảng xếp hạng toàn cầu có tổng số riêng biệt. Giá thầu $10 ở Thụy Sĩ và giá thầu toàn cầu $5 được tính là $10 ở Thụy Sĩ và $5 trên toàn cầu."
+      " được tính cùng nhau. Tổng toàn cầu của mỗi tên miền bao gồm các lượt đặt giá đã xác nhận từ tất cả các quốc gia và các lượt đặt giá trực tiếp đã xác nhận trên bảng xếp hạng toàn cầu. Nếu bạn đặt $10 ở Thụy Sĩ và $5 trực tiếp trên bảng xếp hạng toàn cầu, tổng ở Thụy Sĩ tăng $10 và tổng toàn cầu tăng $15."
     ],
     "Doanh nghiệp có tổng doanh thu cao nhất xếp hạng đầu tiên. Trong trường hợp bằng điểm, doanh nghiệp đạt được tổng điểm đó trước đó sẽ xếp hạng cao hơn.",
     "Ý nghĩa của một danh sách",

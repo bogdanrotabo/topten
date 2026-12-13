@@ -50,7 +50,7 @@
     let label = code === "ro" ? "Limbă" : "Language";
     if (!article) {
       try {
-        const response = await fetch("/legal/" + code + ".json?v=1");
+        const response = await fetch("/legal/" + code + ".json?v=2");
         if (!response.ok) throw Error("unavailable");
         const copy = await response.json();
         article = translated(code, copy[document.body.dataset.page]);

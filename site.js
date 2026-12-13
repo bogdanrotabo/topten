@@ -4,15 +4,15 @@ const codes=["AL","DZ","AD","AG","AR","AM","AU","AT","AZ","BS","BH","BB","BE","B
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const english={
- a:"Global and each of the 100 countries have separate totals. The language you choose does not change the ranking.",
- b:"Enter its public name and website. Bids for the same domain are added together on the chosen board. Anyone can promote a company. This does not mean the company endorses the listing.",
+ a:"A confirmed national bid counts once in that country and once globally. A direct global bid only counts globally. Changing the language does not change the ranking.",
+ b:"Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.",
  c:"Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.",
  global:"Global Top 10",country:"Choose a country",local:"Bid for a Spot",placeGlobal:"Bid for a Global Spot",bid:"Bid",open:"Spot available",empty:"Be the first to bid",loading:"Loading rankings…",retry:"Retry",problem:"We couldn’t load the rankings.",wait:"Waiting for Stripe to confirm the payment. Please do not pay again.",paid:"Payment confirmed. Your bid has been counted.",cancelled:"Checkout cancelled. You can start a new bid.",invalid_website:"Enter the public website of a business, such as velo.ch.",invalid_name:"Enter a business name of up to 80 characters.",invalid_amount:"Enter $1 to $9,999 with at most two decimal places.",not_ready:"Payments are not yet available. No charge has been made.",failed:"Couldn’t start Checkout. Please try again or contact topten.one.ch@gmail.com.",sending:"Opening Stripe…",limited:"Rankings are open for preview. Stripe checkout is awaiting activation.", countryRank:"Top 10",rank:"Rank"};
 document.querySelectorAll("[data-t]").forEach(el=>{if(el.textContent) english[el.dataset.t]=el.textContent});
 const ro={
  how:"Cum funcționează",promo:"Clasament cu promovare plătită",headline:"Adu o firmă",em:"în Top 10.",lead:"Licitează între 1 și 9.999 USD în clasamentul global sau într-o țară. Fiecare plată confirmată se adună la total.",global:"Top 10 mondial",world:"Global",country:"Alege o țară",local:"Licitează în clasament",placeGlobal:"Licitează în topul global",rank:"Loc",firm:"Firmă",sum:"Total · USD",bid:"Licitează",open:"Loc disponibil",empty:"Licitează primul",explain:"Poziția reflectă promovarea plătită. Oricine poate licita fără cont pentru o firmă. Numele plătitorilor nu sunt publice.",terms:"Condiții",privacy:"Confidențialitate",swiss:"Creat în Elveția · Disponibil în întreaga lume",place:"Promovează o firmă",guest:"O singură plată. Nu ai nevoie de cont TopTen.one.",market:"Clasament",name:"Numele firmei",web:"Site-ul firmei",value:"Suma licitată · USD",tax:"Între 1 și 9.999 USD pe plată, cu taxele aplicabile incluse. Din adresă afișăm doar domeniul. Licitația nu îți dă controlul profilului firmei.",agreement:"Continuând, accepți",pay:"Continuă la Stripe",step1:"1. Alege clasamentul",step2:"2. Alege o firmă",step3:"3. Licitează prin Stripe",
- a:"Clasamentul global și cele 100 de clasamente naționale au totaluri separate. Poți schimba limba fără să schimbi țara.",
- b:"Introdu numele public al firmei și site-ul ei. Sumele pentru același domeniu se adună în clasamentul ales. Oricine poate promova o firmă, inclusiv fără participarea acesteia.",
+ a:"O licitație confirmată într-o țară contează o dată în țara respectivă și o dată în clasamentul mondial. O licitație directă în Global contează doar în clasamentul mondial. Schimbarea limbii nu afectează clasamentul.",
+ b:"Introdu numele firmei și site-ul ei. Pentru fiecare domeniu, totalul mondial adună licitațiile confirmate din toate țările și pe cele făcute direct în Global. Oricine poate promova o firmă, chiar dacă firma nu participă.",
  c:"Plătești o singură dată între 1 și 9.999 USD. Suma confirmată intră integral în clasament. Totalul cel mai mare ocupă primul loc. La egalitate are prioritate firma care a atins prima suma. Afișăm primele zece firme.",
  loading:"Se încarcă clasamentul…",retry:"Reîncearcă",problem:"Clasamentul nu a putut fi încărcat.",wait:"Așteptăm confirmarea plății de la Stripe. Te rugăm să nu mai plătești o dată.",paid:"Plata a fost confirmată. Suma a intrat în clasament.",cancelled:"Plata a fost anulată. Poți începe o nouă licitație.",invalid_website:"Introdu site-ul public al firmei, de exemplu velo.ch.",invalid_name:"Introdu un nume de cel mult 80 de caractere.",invalid_amount:"Introdu între 1 și 9.999 USD, cu maximum două zecimale.",not_ready:"Plățile nu sunt încă disponibile. Nu s-a debitat nicio sumă.",failed:"Plata nu a putut fi inițiată. Reîncearcă sau scrie la topten.one.ch@gmail.com.",sending:"Se deschide Stripe…",limited:"Poți consulta clasamentele. Plata prin Stripe este în curs de activare.",countryRank:"Top 10"};
 Object.assign(ro,{business:"Înscrie firma",wallet:"Voucherele mele",examples:"Vezi exemplele de oferte",verify:"Verifică un voucher",available:"Vouchere disponibile",country:"Țară",placeGlobal:"Licitează mondial"});
@@ -39,7 +39,7 @@ async function setLanguage(selection,remember=false){
  let strings={};
  if(code!=="en"&&code!=="ro"){
    try{
-     const resp=await fetch("/locales/"+code+".json?v=1",{signal:AbortSignal.timeout(7000)});
+     const resp=await fetch("/locales/"+code+".json?v=2",{signal:AbortSignal.timeout(7000)});
      if(!resp.ok)throw Error();
      strings=await resp.json();
    }catch{

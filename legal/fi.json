@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", mukaan lukien sovellettavat verot. Raja koskee jokaista maksua. Voit tehdä tarjouksen uudelleen, ja kokonaissumma voi ylittää $9,999."
     ],
-    "Jokainen vahvistettu maksu lisää täyden arvon yrityksen kokonaissummaan valitussa tulostaulukossa. Tarjous ei takaa kiinteää paikkaa eikä paikkaa Top 10:ssä.",
+    "Jokainen vahvistettu maakohtainen tarjous lasketaan täysimääräisenä kerran kyseisen maan sijoituslistalla ja kerran maailmanlistalla. Suoraan maailmanlistalle tehty tarjous lasketaan vain siellä. Tarjous ei takaa tiettyä sijoitusta eikä paikkaa kymmenen parhaan joukossa.",
     "Mainosta minua · Kuukausitilaus",
     "Vierivä mainosbanneri näyttää yrityksesi nimen, maasi lipun ja verkkosivuston logon tai alkukirjaimen, jos logoa ei ole saatavilla. Tietosi linkittävät verkkosivustoosi ja näkyvät kaikissa sijoituksissa. Se ei muuta sijoitustasi. Lähetä vain tiedot, joilla sinulla on lupa mainostaa.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ja ",
       "velo.ch",
-      " lasketaan yhteen. Jokaisella maalla ja maailmanlaajuisella tulostaulukolla on erilliset kokonaissummat. $10-hinta Sveitsissä ja $5 maailmanlaajuinen tarjous lasketaan $10:ksi Sveitsissä ja $5:ksi maailmanlaajuisesti."
+      " lasketaan yhteen. Kunkin verkkotunnuksen maailmanlaajuinen summa sisältää kaikkien maiden vahvistetut tarjoukset ja suoraan maailmanlistalle tehdyt vahvistetut tarjoukset. Jos tarjoat Sveitsin listalle $10 ja suoraan maailmanlistalle $5, Sveitsin summa kasvaa $10 ja maailmanlaajuinen summa $15."
     ],
     "Yritys, jolla on suurin kokonaissumma, on ensimmäisellä sijalla. Tasatilanteessa yritys, joka saavutti tämän kokonaissumman aiemmin, sijoittuu korkeammalle.",
     "Mitä listaus tarkoittaa",

@@ -1,6 +1,6 @@
 {
- "Global and each of the 100 countries have separate totals. The language you choose does not change the ranking.": "전 세계 및 100개 국가 각각의 합계가 다릅니다. 선택한 언어는 순위를 변경하지 않습니다.",
- "Enter its public name and website. Bids for the same domain are added together on the chosen board. Anyone can promote a company. This does not mean the company endorses the listing.": "공개 이름과 웹사이트를 입력하세요. 동일한 도메인에 대한 입찰은 선택한 보드에 함께 추가됩니다. 누구나 회사를 홍보할 수 있습니다. 이는 회사가 해당 목록을 승인한다는 의미는 아닙니다.",
+ "A confirmed national bid counts once in that country and once globally. A direct global bid only counts globally. Changing the language does not change the ranking.": "국가별 순위에서 입찰이 확정되면 해당 국가와 세계 순위에 각각 한 번씩 반영됩니다. 세계 순위에 직접 입찰하면 세계 순위에만 반영됩니다. 언어를 바꿔도 순위는 그대로입니다.",
+ "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "업체명과 웹사이트를 입력하세요. 도메인별 세계 총입찰액은 모든 국가에서 확정된 입찰액과 세계 순위에 직접 입찰한 금액을 합한 값입니다. 업체의 지지가 없어도 누구나 해당 업체를 홍보할 수 있습니다.",
  "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe는 $1에서 $9,999 USD까지의 단일 결제를 처리합니다. 확인된 결제에는 전체 금액이 추가됩니다. 총합이 높은 사람이 1위를 차지합니다. 동점인 경우 먼저 금액에 도달한 사람이 승리합니다. 상위 10개만 표시됩니다.",
  "Global Top 10": "세계 상위 10개사",
  "Country": "국가",

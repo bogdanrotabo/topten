@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", vključno z vsemi veljavnimi davki. Omejitev velja za vsako plačilo. Ponovno lahko ponudite in skupni znesek lahko preseže $9,999."
     ],
-    "Vsako potrjeno plačilo doda svojo polno vrednost vsoti podjetja na izbrani lestvici najboljših. Ponudba ne zagotavlja niti fiksnega položaja niti mesta med 10 najboljših.",
+    "Vsako potrjeno ponudbo za določeno državo v celoti upoštevamo enkrat na lestvici te države in enkrat na svetovni lestvici. Ponudba, oddana neposredno za svetovno lestvico, šteje samo tam. Ponudba ne zagotavlja stalnega mesta ali uvrstitve med prvih deset.",
     "Promoviraj me · Mesečna naročnina",
     "Drseča oglasna pasica prikazuje ime vašega podjetja, zastavo države in logotip spletnega mesta ali začetnico, če logotip ni na voljo. Vaš seznam je povezan z vašim spletnim mestom in je prikazan na vseh lestvicah. To ne spremeni vaše uvrstitve. Pošljite le informacije, za katere imate dovoljenje za oglaševanje.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " in ",
       "velo.ch",
-      " štejeta skupaj. Vsaka država in svetovna lestvica najboljših imata ločene skupne vrednosti. Ponudba $10 v Švici in globalna ponudba $5 štejeta kot $10 v Švici in $5 globalno."
+      " štejeta skupaj. Svetovni seštevek za vsako domeno vključuje potrjene ponudbe iz vseh držav in potrjene ponudbe, oddane neposredno za svetovno lestvico. Ponudba za $10 v Švici in ponudba za $5 neposredno za svetovno lestvico povečata švicarski seštevek za $10 in svetovnega za $15."
     ],
     "Podjetje z najvišjo vsoto je na prvem mestu. V primeru izenačenja se podjetje, ki je prej doseglo to skupno vrednost, uvrsti višje.",
     "Kaj pomeni seznam",
