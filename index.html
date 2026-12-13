@@ -9,9 +9,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://iezclmijwrtjibgflfqj.supabase.co https://*.stripe.com; frame-src https://*.stripe.com; script-src 'self' https://*.stripe.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="/mark.svg">
 <link rel="preload" href="/outfit.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/offers.css?v=3"><link rel="stylesheet" href="/business.css?v=4">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/offers.css?v=6"><link rel="stylesheet" href="/business.css?v=4">
 <script defer src="/assets/vendor/supabase-2.57.0.js"></script>
-<script defer src="/auth.js?v=4"></script><script defer src="/site.js?v=5"></script>
+<script defer src="/auth.js?v=4"></script><script defer src="/site.js?v=6"></script>
 <script defer src="/qr.js"></script><script defer src="/jsQR.js"></script>
 <script defer src="/business.js?v=4"></script><script defer src="/offers.js?v=4"></script>
 </head>
@@ -72,6 +72,24 @@
   </div>
   <div id="offerContent"></div>
 </dialog>
+<section id="shareBar" aria-labelledby="shareTitle">
+  <h2 id="shareTitle" data-t="share">Share TopTen.one</h2>
+  <button type="button" data-share-copy data-t="copyLink">Copy link</button>
+  <a data-share-to="x" target="_blank" rel="noopener noreferrer">X</a>
+  <a data-share-to="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a data-share-to="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+  <a data-share-to="snapchat" target="_blank" rel="noopener noreferrer">Snapchat</a>
+  <a data-share-to="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+  <a data-share-to="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a data-share-to="threads" target="_blank" rel="noopener noreferrer">Threads</a>
+  <a data-share-to="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+  <a data-share-to="pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
+  <a data-share-instagram href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram · <span data-t="copyLink">Copy link</span></a>
+  <a data-share-to="email">Email</a>
+  <button type="button" data-share-sheet data-t="shareMore" hidden>More options</button>
+  <span id="shareStatus" role="status"></span>
+  <label data-share-manual hidden><span data-t="copyLink">Copy link</span> <input type="url" readonly dir="ltr"></label>
+</section>
 <footer class="wrap">
   <span class="swiss"><i></i><span data-t="swiss">Swiss made · Available worldwide</span></span>
   <button data-open="help" data-t="how">How it works</button>

@@ -17,6 +17,8 @@ const ro={
  loading:"Se încarcă clasamentul…",retry:"Reîncearcă",problem:"Clasamentul nu a putut fi încărcat.",wait:"Așteptăm confirmarea plății de la Stripe. Te rugăm să nu mai plătești o dată.",paid:"Plata a fost confirmată. Suma a intrat în clasament.",cancelled:"Plata a fost anulată. Poți începe o nouă licitație.",invalid_website:"Introdu site-ul public al firmei, de exemplu velo.ch.",invalid_name:"Introdu un nume de cel mult 80 de caractere.",invalid_amount:"Introdu între 1 și 9.999 USD, cu maximum două zecimale.",not_ready:"Plățile nu sunt încă disponibile. Nu s-a debitat nicio sumă.",failed:"Plata nu a putut fi inițiată. Reîncearcă sau scrie la topten.one.ch@gmail.com.",sending:"Se deschide Stripe…",limited:"Poți consulta clasamentele. Plata prin Stripe este în curs de activare.",countryRank:"Top 10"};
 Object.assign(ro,{business:"Înscrie firma",wallet:"Voucherele mele",examples:"Vezi exemplele de oferte",verify:"Verifică un voucher",available:"Vouchere disponibile",country:"Țară",placeGlobal:"Licitează mondial"});
 Object.assign(english,{country:"Country"});
+Object.assign(ro,{share:"Distribuie TopTen.one",copyLink:"Copiază linkul",shareMore:"Alte opțiuni",copied:"Link copiat.",paste:"Link copiat. Lipește-l în Instagram."});
+Object.assign(english,{copied:"Link copied.",paste:"Link copied. Paste it in Instagram."});
 ro.walletPay="Stripe cere adresa pentru taxe. Nu se expediază niciun produs. Poți plăti cu cardul, Apple Pay, Google Pay sau Link, în funcție de disponibilitate.";
 Object.assign(ro,{
  seeOffers:"Vezi ofertele",howFirm:"Publică o ofertă",howVoucher:"Folosește un voucher",
@@ -33,6 +35,44 @@ let rows=[],ready=null,confirmed=false,timer,requestId;
 const tr=k=>lang==="ro"?ro[k]:english[k];
 function note(key){$("note").hidden=!key;$("note").textContent=key?tr(key):""}
 function link(){history.replaceState(null,"","/?lang="+lang+"&board="+board);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
+const shareBar=$("shareBar"),manual=shareBar.querySelector("[data-share-manual]");
+function shareData(){
+ const url=new URL("https://topten.one/");
+ if(lang!=="en"||board!=="GLOBAL")url.search=new URLSearchParams({lang,board});
+ const text=lang==="ro"?"Descoperă firme și vouchere pe TopTen.one.":"Discover businesses and vouchers on TopTen.one.";
+ return {title:document.title,text,url:url.href};
+}
+function shareLinks(){
+ const {text,url,title}=shareData();
+ const u=encodeURIComponent(url),t=encodeURIComponent(text),post=t+"%20"+u;
+ const urls={
+   x:"https://x.com/intent/post?text="+t+"&url="+u,
+   whatsapp:"https://wa.me/?text="+post,
+   telegram:"https://t.me/share/url?url="+u+"&text="+t,
+   snapchat:"https://www.snapchat.com/scan?attachmentUrl="+u,
+   facebook:"https://www.facebook.com/sharer/sharer.php?u="+u,
+   linkedin:"https://www.linkedin.com/sharing/share-offsite/?url="+u,
+   threads:"https://www.threads.com/intent/post?text="+post,
+   reddit:"https://www.reddit.com/submit?url="+u+"&title="+encodeURIComponent(title),
+   pinterest:"https://www.pinterest.com/pin/create/button/?url="+u,
+   email:"mailto:?subject="+encodeURIComponent(title)+"&body="+t+"%0A%0A"+u
+ };
+ shareBar.querySelectorAll("[data-share-to]").forEach(a=>a.href=urls[a.dataset.shareTo]);
+ $("shareStatus").textContent="";manual.hidden=true;manual.querySelector("input").value=url;
+}
+function selectShareUrl(){
+ manual.hidden=false;const input=manual.querySelector("input");input.focus();input.select();
+}
+async function copyShare(key){
+ manual.hidden=true;$("shareStatus").textContent="";
+ try{await navigator.clipboard.writeText(shareData().url);$("shareStatus").textContent=tr(key)}
+ catch{selectShareUrl()}
+}
+shareBar.querySelector("[data-share-copy]").onclick=()=>copyShare("copied");
+shareBar.querySelector("[data-share-instagram]").onclick=()=>copyShare("paste");
+const sheet=shareBar.querySelector("[data-share-sheet]");
+sheet.hidden=!navigator.share;
+sheet.onclick=async()=>{try{await navigator.share(shareData())}catch(e){if(e.name!=="AbortError")selectShareUrl()}};
 function translate(){
  document.documentElement.lang=lang;$("lang").value=lang;
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));
@@ -58,7 +98,7 @@ function translate(){
  hero.classList.toggle("mediumName",len>=8);hero.classList.toggle("longName",len>13);hero.classList.toggle("longestName",len>20);
  window.renderTopOffers?.();
  field.amount.placeholder=lang==="ro"?"1 – 9.999":"1 – 9,999";
- link();
+ link();shareLinks();
 }
 function el(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function paint(){

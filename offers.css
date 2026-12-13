@@ -136,3 +136,12 @@ body{padding:20px 0 0}
  .brand .swiss{align-items:flex-start;font-size:10.5px;gap:4px}
  .brand .swiss i{margin-top:1px}.brand .swiss span span{display:block}
 }
+#shareBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:min(560px,94%);margin:28px auto 8px;padding:18px 14px;border:1px solid var(--line);border-radius:16px;background:white;text-align:center}
+#shareBar h2{width:100%;margin:0 0 5px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--v)}
+#shareBar a,#shareBar button{display:inline-flex;align-items:center;min-height:38px;padding:7px 14px;border:1px solid #d4cff9;border-radius:999px;background:white;color:var(--ink);font:680 14px/1.3 Outfit,sans-serif;text-decoration:none;white-space:pre}
+#shareBar [data-share-copy]{background:var(--v);border-color:var(--v);color:white}
+#shareBar :is(a,button):hover{border-color:var(--v);background:var(--paper);color:var(--v);filter:none}
+#shareBar [hidden],#shareStatus:empty{display:none}
+#shareStatus,#shareBar label{width:100%;font-size:14px;font-weight:600;color:var(--v)}
+#shareBar input{display:block;width:100%;margin:6px auto;padding:9px;border:1px solid #d4cff9;border-radius:8px}
+@media(max-width:480px){#shareBar{padding:15px 8px;gap:7px}#shareBar a,#shareBar button{min-height:41px;padding:6px 11px}}
