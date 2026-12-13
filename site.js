@@ -97,6 +97,7 @@ function translate(){
  const len=Math.max($("heroFirst").textContent.length,$("heroLast").textContent.length);
  hero.classList.toggle("mediumName",len>=8);hero.classList.toggle("longName",len>13);hero.classList.toggle("longestName",len>20);
  window.renderTopOffers?.();
+ window.translatePromotion?.();
  field.amount.placeholder=lang==="ro"?"1 – 9.999":"1 – 9,999";
  link();shareLinks();
 }

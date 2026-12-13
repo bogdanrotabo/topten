@@ -47,6 +47,8 @@ footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px soli
     <p>Guest payments are not anonymous to Stripe. Stripe collects an address to calculate taxes for the promotion and processes your payment and contact details. No goods are shipped. TopTen.one does not store the address in the rankings. Rotabo in Switzerland operates the payment account. TopTen.one does not store your card details.</p>
     <h2>What we record</h2>
     <p>To count each payment once, calculate rankings and look up a payment when you contact us, we use Supabase to store the Stripe session ID, request ID, leaderboard, business name, domain, full amount in US cents and date.</p>
+    <h2>Monthly promotion</h2>
+    <p>Stripe manages your subscription and billing email. To display paid promotions, we store Stripe event and subscription IDs, payment periods, and the business name, website domain and country in Supabase. The strip publicly displays the business name, website link, country flag and a logo retrieved from the website through Cloudflare when available.</p>
     <h2>Business accounts and vouchers</h2>
     <p>Supabase handles sign-in via Google or email. Cloudflare delivers one-time sign-in links to your email address. We store the account ID, email, application details, consent and review record. Approved offers display the business name, location, domain, discount, campaign code, terms and available quantity. We store individual voucher IDs, account links and claim and redemption dates to prevent reuse. The business can check a voucher without seeing the customer's email.</p>
     <h2>When you visit</h2>
@@ -63,6 +65,8 @@ footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px soli
     <p>Chiar dacă plătești fără cont, plata nu este anonimă pentru Stripe. Stripe colectează adresa pentru a calcula taxele promovării și procesează datele de plată și de contact. Nu se expediază produse. TopTen.one nu stochează adresa în clasament. Rotabo din Elveția administrează contul de plăți. TopTen.one nu stochează datele cardului.</p>
     <h2>Ce date păstrăm</h2>
     <p>În Supabase păstrăm identificatorul sesiunii Stripe, identificatorul cererii, clasamentul, numele firmei, domeniul, suma integrală în cenți americani și data. Folosim aceste date pentru a număra fiecare plată o singură dată, a calcula clasamentele și a găsi plata când ne contactezi.</p>
+    <h2>Promovare lunară</h2>
+    <p>Stripe gestionează abonamentul și adresa de email pentru facturare. Pentru afișarea promovărilor plătite, păstrăm în Supabase identificatorii evenimentelor și abonamentelor Stripe, perioadele plătite, numele firmei, domeniul site-ului și țara. Banda afișează public numele firmei, linkul, steagul țării și, când este disponibilă, sigla preluată prin Cloudflare de pe site-ul firmei.</p>
     <h2>Conturi de firmă și vouchere</h2>
     <p>Supabase gestionează conectarea prin Google sau email. Cloudflare trimite linkurile de conectare de unică folosință la adresa ta de email. Păstrăm identificatorul contului, adresa de email, datele cererii, acordul și rezultatul verificării. Ofertele aprobate afișează numele firmei, localitatea, domeniul, reducerea, codul campaniei, condițiile și disponibilitatea. Înregistrăm seriile individuale, legătura cu contul, data emiterii și data folosirii, pentru a preveni utilizarea repetată. Firma verifică voucherul fără a vedea emailul clientului.</p>
     <h2>Când vizitezi site-ul</h2>

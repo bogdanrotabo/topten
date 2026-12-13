@@ -1,5 +1,6 @@
 const ORIGIN = "https://topten.one";
 const API = "https://iezclmijwrtjibgflfqj.supabase.co/functions/v1/topten-bid?board=";
+const DIRECTORY = "https://iezclmijwrtjibgflfqj.supabase.co/functions/v1/topten-promote";
 const BOARDS = new Set("GLOBAL AL DZ AD AG AR AM AU AT AZ BS BH BB BE BZ BA BW BR BN BG CV CA CL CN CO CR HR CY CZ DK DO EC EE FI FR GE DE GR GD GY HU IS ID IE IL IT JM JP KZ KW LV LI LT LU MY MV MT MU MX MD MC ME NR NL NZ MK NO OM PW PA PY PE PH PL PT QA RO SM SA RS SC SG SK SI ZA KR ES KN LC VC SE CH TH TT TR UA AE GB US UY VN".split(" "));
 const headers = {
   "Access-Control-Allow-Origin": ORIGIN, "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -47,13 +48,15 @@ async function read(response, limit, prefixOnly = false) {
   } finally { await reader.cancel().catch(() => {}); }
 }
 
-async function ranking(board, signal) {
-  const response = await fetch(API + board, { redirect: "manual", signal });
+async function eligibleDomains(board, signal) {
+  const directory = board === null;
+  const response = await fetch(directory ? DIRECTORY : API + board, { redirect: "manual", signal });
   if (!response.ok) {
     await response.body?.cancel();
-    throw new Error("ranking unavailable");
+    throw new Error("list unavailable");
   }
-  const { ranking } = JSON.parse(new TextDecoder().decode(await read(response, 32768)));
+  const { ranking, businesses } = JSON.parse(new TextDecoder().decode(await read(response, directory ? 512 * 1024 : 32768)));
+  if (directory) return businesses.map(row => row.domain);
   return ranking.slice(0, 10).filter(row => Number.isSafeInteger(row.cents) && row.cents >= 100)
     .map(row => row.domain);
 }
@@ -112,6 +115,51 @@ async function metadata(bytes) {
   };
 }
 
+function organizationLogo(text) {
+  let doc;
+  try { doc = JSON.parse(text); } catch { return ""; }
+  const nodes = Array.isArray(doc) ? doc : [doc];
+  for (const node of nodes) {
+    const graph = Array.isArray(node?.["@graph"]) ? node["@graph"] : [];
+    for (const item of [node, ...graph]) {
+      const types = [item?.["@type"]].flat();
+      if (!types.includes("Organization") && !types.includes("LocalBusiness")) continue;
+      const logo = item.logo?.url || item.logo?.contentUrl || item.logo;
+      if (typeof logo === "string") return logo;
+    }
+  }
+  return "";
+}
+
+// Only brand-specific sources. Social sharing artwork belongs to /preview.
+async function logoSources(bytes) {
+  let json = "", organization = "", apple = "", icon = "", marked = "";
+  const parsed = new HTMLRewriter()
+    .on('script[type="application/ld+json"]', { text(t) {
+      if (organization) return;
+      if (json.length <= 32768) json += t.text;
+      if (t.lastInTextNode) {
+        if (json.length <= 32768) organization = organizationLogo(json);
+        json = "";
+      }
+    } })
+    .on("link", { element(el) {
+      const rel = (el.getAttribute("rel") || "").toLowerCase().split(/\s+/);
+      const href = el.getAttribute("href");
+      if (!href || /\.(?:ico|svg)(?:[?#]|$)/i.test(href)) return;
+      if (rel.includes("apple-touch-icon") || rel.includes("apple-touch-icon-precomposed")) apple ||= href;
+      else if (rel.includes("icon")) icon ||= href;
+    } })
+    .on("img", { element(el) {
+      if (!marked && ["itemprop", "alt", "id", "class", "src"].some(key =>
+        /(?:^|[^a-z])logo(?:[^a-z]|$)/i.test(el.getAttribute(key) || ""))) marked = el.getAttribute("src");
+    } })
+    .transform(new Response(bytes));
+  await parsed.body.pipeTo(new WritableStream());
+  return [organization, apple, icon, marked, "/apple-touch-icon.png", "/favicon.png"]
+    .filter(raw => raw && !/\.(?:ico|svg)(?:[?#]|$)/i.test(raw)).map(decode);
+}
+
 function raster({ type, bytes }) {
   if (bytes.length < 32) return "";
   const has = (offset, ...magic) => magic.every((b, i) => bytes[offset + i] === b);
@@ -125,31 +173,33 @@ function raster({ type, bytes }) {
   return "data:" + type + ";base64," + btoa(binary);
 }
 
-async function preview(domain, signal) {
+async function preview(domain, signal, logoOnly) {
   const page = await download("https://" + domain + "/", domain, false, signal);
-  if (!page) return empty;
-  const { title, description, images } = await metadata(page.bytes);
+  if (!page) return logoOnly ? { image: "" } : empty;
+  const { images, ...result } = logoOnly ? { images: await logoSources(page.bytes) } : await metadata(page.bytes);
   const candidates = [...new Set(images.map(raw => target(raw, page.url, domain)).filter(Boolean))];
-  for (const url of candidates.slice(0, 2)) {
+  for (const url of candidates.slice(0, logoOnly ? 4 : 2)) {
     if (signal.aborted) break;
-    const result = await download(url, domain, true, signal).catch(() => null);
-    const image = result && raster(result);
-    if (image) return { title, description, image };
+    const asset = await download(url, domain, true, signal).catch(() => null);
+    const image = asset && raster(asset);
+    if (image) return { ...result, image };
   }
-  return { title, description, image: "" };
+  return { ...result, image: "" };
 }
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname !== "/preview") return reply(empty, 404);
+    const logoOnly = url.pathname === "/logo";
+    const blank = logoOnly ? { image: "" } : empty;
+    if (!logoOnly && url.pathname !== "/preview") return reply(empty, 404);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-    if (request.method !== "GET") return reply(empty, 405);
-    if (request.headers.has("Origin") && request.headers.get("Origin") !== ORIGIN) return reply(empty, 403);
-    const board = url.searchParams.get("board"), domain = url.searchParams.get("domain");
+    if (request.method !== "GET") return reply(blank, 405);
+    if (request.headers.has("Origin") && request.headers.get("Origin") !== ORIGIN) return reply(blank, 403);
+    const board = logoOnly ? null : url.searchParams.get("board"), domain = url.searchParams.get("domain");
     try {
-      if (!BOARDS.has(board) || !domainOK(domain)) return reply(empty, 400);
-    } catch { return reply(empty, 400); }
+      if ((!logoOnly && !BOARDS.has(board)) || !domainOK(domain)) return reply(blank, 400);
+    } catch { return reply(blank, 400); }
     const signal = AbortSignal.timeout(7000);
     async function cached(path, load, ttl) {
       const key = new URL("/_preview/v1/" + path, url).href;
@@ -162,10 +212,10 @@ export default {
     }
     let domains;
     try {
-      domains = await cached("board/" + board, () => ranking(board, signal), () => 5);
-    } catch { return reply(empty, 503); }
-    if (!domains.includes(domain)) return reply(empty, 403);
-    const data = await cached("site/" + domain, () => preview(domain, signal).catch(() => empty),
+      domains = await cached(logoOnly ? "directory" : "board/" + board, () => eligibleDomains(board, signal), () => 5);
+    } catch { return reply(blank, 503); }
+    if (!domains.includes(domain)) return reply(blank, 403);
+    const data = await cached((logoOnly ? "logo/" : "site/") + domain, () => preview(domain, signal, logoOnly).catch(() => blank),
       p => p.title || p.description || p.image ? 86400 : 300);
     return reply(data);
   },

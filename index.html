@@ -27,9 +27,11 @@
 <link rel="preload" href="/outfit.ttf" as="font" crossorigin>
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/offers.css?v=7"><link rel="stylesheet" href="/business.css?v=4">
 <script defer src="/assets/vendor/supabase-2.57.0.js"></script>
-<script defer src="/auth.js?v=4"></script><script defer src="/site.js?v=7"></script>
+<script defer src="/auth.js?v=4"></script><script defer src="/site.js?v=8"></script>
 <script defer src="/qr.js"></script><script defer src="/jsQR.js"></script>
 <script defer src="/business.js?v=4"></script><script defer src="/offers.js?v=7"></script>
+<link rel="stylesheet" href="/promote.css?v=1">
+<script defer src="/promote.js?v=1"></script>
 </head>
 <body>
 <header class="nav wrap">
@@ -44,6 +46,7 @@
   <label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="lang" aria-label="Language / Limbă"><option value="en">English</option><option value="ro">Română</option></select></label>
   <label class="pick country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg><select id="country" aria-label="Country / Țară"></select></label>
 </header>
+<section id="promotion" class="wrap" aria-label="Sponsored businesses / Firme promovate"></section>
 <main class="wrap">
   <p id="note" role="status" hidden></p>
   <p id="loginNote" role="status" hidden></p>
@@ -80,6 +83,7 @@
   </section>
   <section id="publicOffers" hidden><h2 data-t="available">Available vouchers</h2><div id="actualOffers"></div></section>
 </main>
+<dialog id="promoteDialog" aria-labelledby="promoteTitle"></dialog>
 <dialog id="sample" aria-labelledby="sampleHead"></dialog>
 <dialog id="offerDetails" aria-labelledby="offerHeading">
   <div class="tt-head">

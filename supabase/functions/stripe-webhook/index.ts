@@ -1,3 +1,4 @@
+import { FLOW, promotionEvent } from "../topten-promote/core.ts";
 import { paidBid } from "../topten-bid/core.ts";
 // TopTen.one — Stripe webhook.
 //
@@ -149,6 +150,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return new Response("bad json", { status: 400 });
   }
 
+  if (event.type === "invoice.paid" || event.type === "customer.subscription.deleted") {
+    const promotion = promotionEvent(event);
+    if (!promotion) return new Response("Not a TopTen promotion");
+    const res = await rpc("tt_promotion_event", promotion);
+    if (!res.ok) return new Response("Could not record subscription", { status: 503 });
+    return new Response("Recorded");
+  }
+
   // Two events carry a paid session. `checkout.session.completed` is the
   // ordinary one, a card cleared while the payer waited. A method that
   // settles later -- a bank debit, a redirect the payer finished after
@@ -172,6 +181,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
   const session = (event.data?.object ?? {}) as Record<string, unknown>;
   const meta = session.metadata as Record<string, unknown> | undefined;
+  if (meta?.flow === FLOW) return new Response("Handled by subscription invoices");
   if (meta?.flow === "topten_bid_v1") {
     if (session.livemode !== true || session.payment_status !== "paid")
       return new Response("No credit due");
