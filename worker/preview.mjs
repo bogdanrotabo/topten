@@ -133,7 +133,7 @@ function organizationLogo(text) {
 
 // Only brand-specific sources. Social sharing artwork belongs to /preview.
 async function logoSources(bytes) {
-  let json = "", organization = "", apple = "", icon = "", marked = "";
+  let json = "", organization = "", apple = "", icon = "", largeIcon = "", marked = "";
   const parsed = new HTMLRewriter()
     .on('script[type="application/ld+json"]', { text(t) {
       if (organization) return;
@@ -148,7 +148,10 @@ async function logoSources(bytes) {
       const href = el.getAttribute("href");
       if (!href || /\.(?:ico|svg)(?:[?#]|$)/i.test(href)) return;
       if (rel.includes("apple-touch-icon") || rel.includes("apple-touch-icon-precomposed")) apple ||= href;
-      else if (rel.includes("icon")) icon ||= href;
+      else if (rel.includes("icon")) {
+        icon ||= href;
+        if (/\b192x192\b/i.test(el.getAttribute("sizes") || "")) largeIcon ||= href;
+      }
     } })
     .on("img", { element(el) {
       if (!marked && ["itemprop", "alt", "id", "class", "src"].some(key =>
@@ -156,7 +159,7 @@ async function logoSources(bytes) {
     } })
     .transform(new Response(bytes));
   await parsed.body.pipeTo(new WritableStream());
-  return [organization, apple, icon, marked, "/apple-touch-icon.png", "/favicon.png"]
+  return [organization, largeIcon, apple, icon, marked, "/apple-touch-icon.png", "/favicon.png"]
     .filter(raw => raw && !/\.(?:ico|svg)(?:[?#]|$)/i.test(raw)).map(decode);
 }
 
@@ -203,7 +206,7 @@ export default {
     } catch { return reply(blank, 400); }
     const signal = AbortSignal.timeout(7000);
     async function cached(path, load, ttl) {
-      const key = new URL("/_preview/v1/" + path, url).href;
+      const key = new URL("/_preview/v2/" + path, url).href;
       const hit = await caches.default.match(key).catch(() => null);
       if (hit) return hit.json();
       const data = await load();
