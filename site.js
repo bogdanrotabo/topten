@@ -34,12 +34,14 @@ let result=params.get("payment"),receipt=params.get("session_id"),tries=0,sequen
 let rows=[],ready=null,confirmed=false,timer,requestId;
 const tr=k=>lang==="ro"?ro[k]:english[k];
 function note(key){$("note").hidden=!key;$("note").textContent=key?tr(key):""}
-function link(){history.replaceState(null,"","/?lang="+lang+"&board="+board);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
+function link(){history.replaceState(null,"",shareData().url);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
 const shareBar=$("shareBar"),manual=shareBar.querySelector("[data-share-manual]");
 function shareData(){
- const url=new URL("https://topten.one/");
- if(lang!=="en"||board!=="GLOBAL")url.search=new URLSearchParams({lang,board});
- const text=lang==="ro"?"Descoperă firme și vouchere pe TopTen.one.":"Discover businesses and vouchers on TopTen.one.";
+ const url=new URL(document.querySelector('meta[property="og:url"]').content);
+ if(lang!=="en"||board!=="GLOBAL"){
+   url.searchParams.set("lang",lang);url.searchParams.set("board",board);
+ }
+ const text=lang==="ro"?"Descoperă firme și vouchere în Top 10.":"Discover businesses and vouchers in the Top 10.";
  return {title:document.title,text,url:url.href};
 }
 function shareLinks(){
@@ -54,7 +56,7 @@ function shareLinks(){
    linkedin:"https://www.linkedin.com/sharing/share-offsite/?url="+u,
    threads:"https://www.threads.com/intent/post?text="+post,
    reddit:"https://www.reddit.com/submit?url="+u+"&title="+encodeURIComponent(title),
-   pinterest:"https://www.pinterest.com/pin/create/button/?url="+u+"&media="+encodeURIComponent("https://topten.one/topten-share.jpg"),
+   pinterest:"https://www.pinterest.com/pin/create/button/?url="+u+"&media="+encodeURIComponent(document.querySelector('meta[property="og:image"]').content),
    email:"mailto:?subject="+encodeURIComponent(title)+"&body="+t+"%0A%0A"+u
  };
  shareBar.querySelectorAll("[data-share-to]").forEach(a=>a.href=urls[a.dataset.shareTo]);
