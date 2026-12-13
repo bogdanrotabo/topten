@@ -101,20 +101,64 @@ function translate(){
  link();shareLinks();
 }
 function el(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function businessLink(domain){
+ const a=el("a",domain);
+ a.href="https://"+domain;a.target="_blank";a.rel="noopener noreferrer sponsored nofollow";
+ a.setAttribute("aria-label",(lang==="ro"?"Deschide site-ul ":"Visit ")+domain+(lang==="ro"?" într-o filă nouă":" in a new tab"));
+ return a;
+}
+const previews=new Map();
+function sitePreview(r,photo,title){
+ const domain=r.domain;
+ if(!previews.has(domain)){
+   const url=new URL("https://tt-one-site-preview.bogdan-tanase-ch.workers.dev/preview");
+   url.search=new URLSearchParams({board,domain});
+   const request=async()=>{
+     const get=()=>fetch(url,{credentials:"omit",signal:AbortSignal.timeout(11000)});
+     let res=await get();
+     // A newly confirmed bid can arrive just before the five-second board cache expires.
+     if(res.status===403){
+       await new Promise(resolve=>setTimeout(resolve,5200));
+       if(url.searchParams.get("board")!==board)return null;
+       res=await get();
+     }
+     return res.ok?res.json():null;
+   };
+   previews.set(domain,request().catch(()=>null));
+ }
+ previews.get(domain).then(data=>{
+   if(!data||!photo.isConnected)return;
+   const detail=data.title&&data.title!==r.company?data.title:data.description;
+   if(detail){
+     const summary=el("span",detail,"site-summary");summary.dir="auto";summary.title=detail;
+     title.append(summary);
+   }
+   if(!/^data:image\/(?:png|jpeg|webp);base64,/.test(data.image))return;
+   const img=new Image();img.alt="";img.decoding="async";
+   img.onload=()=>{
+     if(img.naturalWidth<200||img.naturalWidth<=img.naturalHeight*1.2)img.className="site-icon";
+     photo.replaceChildren(img);
+   };
+   img.src=data.image;
+ });
+}
 function paint(){
  const body=$("rows");body.replaceChildren();
  const money=new Intl.NumberFormat(lang==="ro"?"ro-RO":"en-US",{style:"currency",currency:"USD",currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:2});
  for(let i=0;i<10;i++){
    const r=rows[i];const line=el("div",null,"row"),biz=el("div",null,"biz");
    if(r){
-     const title=el("span"),a=el("a",r.domain);a.href="https://"+r.domain;a.target="_blank";a.rel="noopener noreferrer sponsored nofollow";
+     line.classList.add("ranked");
+     const title=el("span"),photo=el("span",r.company.slice(0,1).toUpperCase(),"initial");
      title.dataset.domain=r.domain;
-     title.append(el("strong",r.company),a);biz.append(el("span",r.company.slice(0,1).toUpperCase(),"initial"),title);
+     title.append(el("strong",r.company),businessLink(r.domain));
+     biz.append(photo,title);sitePreview(r,photo,title);
    }else biz.append(el("span",i===0?tr("empty"):tr("open"),"open"));
    const btn=el("button",tr("bid"));btn.setAttribute("aria-label",tr("bid")+" · "+(r?.company||tr("rank")+" "+(i+1)));
    btn.onclick=()=>start(r);
    line.append(el("span",i+1,"medal"),biz,el("strong",r?money.format(r.cents/100):"—"),btn);body.append(line);
  }
+ window.renderRankedCards?.();
  window.attachRankedOffers?.();
 }
 async function load(){
@@ -136,7 +180,7 @@ async function load(){
    const p=el("p",tr("problem"),"blank"),button=el("button",tr("retry"));button.onclick=load;p.append(button);$("rows").replaceChildren(p);
  }
 }
-function choose(c){board=c;result=null;receipt=null;tries=0;note(null);translate();load()}
+function choose(c){rows=[];previews.clear();board=c;result=null;receipt=null;tries=0;note(null);translate();load()}
 $("world").onclick=()=>choose("GLOBAL");
 $("country").onchange=e=>choose(e.target.value);
 $("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("tt-lang",lang)}catch{}translate();load()};

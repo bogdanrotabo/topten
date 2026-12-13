@@ -109,10 +109,7 @@
    const {id,company,description,city,country,percent,domain,issued,cap,code}=offer;
    const article=el("article",null,"real-offer");
    const head=el("div",null,"offer-head");
-   const name=el("div"),site=el(preview?"span":"a",domain);
-   if(!preview){
-     site.href="https://"+domain;site.rel="noopener noreferrer nofollow";site.target="_blank";
-   }
+   const name=el("div"),site=preview?el("span",domain):businessLink(domain);
    name.append(el("h3",company),site);
    head.append(name,el("strong","−"+percent+"%"));
    const terms=el("div",null,"offer-stock");
@@ -164,11 +161,42 @@
      title.append(badge);
    }
  }
+ function rankedCard(r,index){
+   const a=businessLink(r.domain),meta=el("span",null,"shop-meta");
+   a.className="show-card ranked-card";
+   a.setAttribute("aria-label",r.company+" · "+a.getAttribute("aria-label"));
+   const title=el("span",null,"shop-title"),photo=el("span",r.company.slice(0,1).toUpperCase(),"site-photo");
+   title.append(el("strong",r.company),el("small",r.domain));
+   meta.append(el("span",String(index+1).padStart(2,"0"),"shop-no"),title,el("span","↗","visit"));
+   a.replaceChildren(photo,meta);sitePreview(r,photo,title);
+   return a
+ }
+ function rankedCards(offset=0){
+   const box=$("showcards"),pages=$("cardPages");
+   pages.hidden=rows.length<=3;
+   if(!rows.length){
+     const ids=board==="GLOBAL"?["velo","casa","alpen"]:["velo","maison","alpen","sora","casa"].filter(id=>D(id).market===board);
+     box.replaceChildren(...ids.map(card));
+     return
+   }
+   box.replaceChildren(...rows.slice(offset,offset+3).map((r,i)=>rankedCard(r,i+offset)));
+   if(pages.hidden)return;
+   const last=Math.floor((rows.length-1)/3)*3;
+   const prev=btn("←",()=>rankedCards(offset?offset-3:last),"page-step");
+   const next=btn("→",()=>rankedCards(offset===last?0:offset+3),"page-step");
+   prev.setAttribute("aria-label",T("Previous businesses","Firmele anterioare"));
+   next.setAttribute("aria-label",T("Next businesses","Firmele următoare"));
+   const range=el("span",(offset+1)+"–"+Math.min(rows.length,offset+3)+" / "+rows.length);
+   range.setAttribute("role","status");
+   const focused=pages.contains(document.activeElement)?document.activeElement.textContent:"";
+   pages.replaceChildren(prev,range,next);
+   if(focused)(focused==="←"?prev:next).focus({preventScroll:true});
+ }
+ window.renderRankedCards=rankedCards;
  let generation=0;
  async function render(){
    const n=++generation;
-   const ids=board==="GLOBAL"?["velo","casa","alpen"]:["velo","maison","alpen","sora","casa"].filter(id=>D(id).market===board);
-   $("showcards").replaceChildren(...ids.map(card));
+   rankedCards();
    byDomain.clear();
    attachRankedOffers();
    $("voucherLink").hidden=$("publicOffers").hidden=true;

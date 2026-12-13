@@ -1,0 +1,12 @@
+{
+  "name": "tt-one-site-preview",
+  "main": "preview.mjs",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}
