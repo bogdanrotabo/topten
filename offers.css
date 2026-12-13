@@ -158,8 +158,8 @@ body{padding:20px 0 0}
 .ranked .biz a:focus-visible::after,.real-offer a:focus-visible::after{outline:3px solid var(--coral);outline-offset:-3px}
 .ranked .biz .initial,.site-photo{display:grid;place-items:center;overflow:hidden;background:linear-gradient(117deg,#2715e4,#5745ff);color:var(--lime);font-weight:880;padding:0}
 .ranked .biz .initial{position:relative;flex:none;width:clamp(70px,8vw,110px);height:58px;font-size:30px;border-radius:9px}
-.site-photo{position:relative;aspect-ratio:2.235;border-radius:13px;font-size:25cqw}
-.site-photo img,.ranked .initial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.site-photo{position:relative;aspect-ratio:1200/630;border-radius:13px;font-size:25cqw}
+.site-photo img,.ranked .initial img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f3f2ff}
 .site-photo .site-icon,.ranked .initial .site-icon{object-fit:contain;padding:6%;background:#f3f2ff}
 .ranked-card{color:var(--ink);text-decoration:none}
 .ranked-card .shop-title>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
