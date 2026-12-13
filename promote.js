@@ -21,7 +21,7 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const logos = new Map();
   let businesses = [], available = null, portal = "", paused = false, animation;
-  let language, payment = params.get("promotion");
+  let language, currentBoard, generation = 0, retry, payment = params.get("promotion");
   const receipt = params.get("promo_session") || "";
   const messages = () => ({
     cancelled: t("Checkout cancelled. No subscription started.", "Plata a fost anulată. Abonamentul nu a început."),
@@ -49,7 +49,7 @@
       const mark = entry.target, domain = mark.dataset.logo;
       observer.unobserve(mark);
       if (!logos.has(domain)) {
-        const image = fetch(LOGO + "?domain=" + encodeURIComponent(domain), {
+        const image = fetch(LOGO + "?" + new URLSearchParams({board,domain}), {
           credentials: "omit", signal: AbortSignal.timeout(8000)
         }).then(r => r.ok ? r.json() : null).then(data => data?.image).catch(() => "");
         logos.set(domain, image);
@@ -73,9 +73,17 @@
       link.rel = "noopener noreferrer sponsored nofollow";
       link.title = domain;
     }
-    const flag = el("img", null, "promo-flag");
-    flag.src = "/flags/" + country.toLowerCase() + ".svg";
-    flag.alt = names.of(country);
+    let flag;
+    if (country === "GLOBAL") {
+      flag = el("span", null, "promo-flag");
+      flag.setAttribute("role", "img");
+      flag.setAttribute("aria-label", tr("world"));
+      flag.append($("world").querySelector("svg").cloneNode(true));
+    } else {
+      flag = el("img", null, "promo-flag");
+      flag.src = "/flags/" + country.toLowerCase() + ".svg";
+      flag.alt = names.of(country);
+    }
     const mark = el("span", Array.from(company)[0].toUpperCase(), "promo-mark");
     mark.setAttribute("aria-hidden", "true");
     if (domain) mark.dataset.logo = domain;
@@ -144,8 +152,15 @@
     playback();
   });
   window.translatePromotion = () => {
-    if (language === lang) return;
+    const switched = currentBoard !== board;
+    if (!switched && language === lang) return;
     language = lang;
+    if (switched) {
+      currentBoard = board;
+      businesses = [];
+      logos.clear();
+      load();
+    }
     bar.setAttribute("aria-label", t("Sponsored businesses", "Firme promovate"));
     start.replaceChildren(el("strong", t("Promote me", "Promovează-mă")), el("span", price()));
     showStatus();
@@ -234,21 +249,28 @@
   start.onclick = open;
   track.onclick = event => { if (event.target.closest("button")) open(); };
   async function load(attempt = 0) {
+    clearTimeout(retry);
+    const request = ++generation;
     const url = new URL(API);
+    url.searchParams.set("board", board);
     if (payment === "pending") url.searchParams.set("session_id", receipt);
     try {
       const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(9000) });
       if (!response.ok) throw Error();
       const data = await response.json();
+      if (request !== generation) return;
       available = data.ready === true;
       portal = /^https:\/\/billing\.stripe\.com\/p\/login\//.test(data.portal) ? data.portal : "";
-      const next = data.businesses.filter(b => codes.includes(b?.country) && typeof b.company === "string" && b.company.trim() &&
+      const next = data.businesses.filter(b => (b?.country === "GLOBAL" || codes.includes(b?.country)) && typeof b.company === "string" && b.company.trim() &&
         typeof b.domain === "string" && /^(?:[a-z0-9-]+\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i.test(b.domain));
       if (JSON.stringify(next) !== JSON.stringify(businesses)) { businesses = next; render(); }
       if (payment === "pending" && data.confirmed === true) payment = "confirmed";
-    } catch { if (available === null) available = false; }
+    } catch {
+      if (request !== generation) return;
+      if (available === null) available = false;
+    }
     if (payment === "pending") {
-      if (attempt < 4) setTimeout(() => load(attempt + 1), 2400);
+      if (attempt < 4) retry = setTimeout(() => load(attempt + 1), 2400);
       else payment = "delayed";
     }
     showStatus();
@@ -256,9 +278,9 @@
   }
   if (payment === "success") payment = /^cs_(live|test)_[a-zA-Z0-9_]+$/.test(receipt) ? "pending" : "delayed";
   else if (payment !== "cancelled") payment = null;
+  window.refreshPromotion = () => load();
   window.ttReady.then(() => {
     window.translatePromotion();
     if (window.initialTopTenView === "promote") open();
-    load();
   });
 })();

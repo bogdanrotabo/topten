@@ -48,9 +48,9 @@ async function read(response, limit, prefixOnly = false) {
   } finally { await reader.cancel().catch(() => {}); }
 }
 
-async function eligibleDomains(board, signal) {
-  const directory = board === null;
-  const response = await fetch(directory ? DIRECTORY : API + board, { redirect: "manual", signal });
+async function eligibleDomains(board, directory, signal) {
+  const source = directory ? DIRECTORY + (board ? "?board=" + board : "") : API + board;
+  const response = await fetch(source, { redirect: "manual", signal });
   if (!response.ok) {
     await response.body?.cancel();
     throw new Error("list unavailable");
@@ -196,9 +196,10 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "GET") return reply(blank, 405);
     if (request.headers.has("Origin") && request.headers.get("Origin") !== ORIGIN) return reply(blank, 403);
-    const board = logoOnly ? null : url.searchParams.get("board"), domain = url.searchParams.get("domain");
+    const board = url.searchParams.get("board"), domain = url.searchParams.get("domain");
+    const subscribersOnly = logoOnly && board === null;
     try {
-      if ((!logoOnly && !BOARDS.has(board)) || !domainOK(domain)) return reply(blank, 400);
+      if ((!subscribersOnly && !BOARDS.has(board)) || !domainOK(domain)) return reply(blank, 400);
     } catch { return reply(blank, 400); }
     const signal = AbortSignal.timeout(7000);
     async function cached(path, load, ttl) {
@@ -212,7 +213,9 @@ export default {
     }
     let domains;
     try {
-      domains = await cached(logoOnly ? "directory" : "board/" + board, () => eligibleDomains(board, signal), () => 5);
+      // Always check eligibility in this context before using a domain's cached image.
+      const list = logoOnly ? "directory/" + (board ?? "subscribers") : "board/" + board;
+      domains = await cached(list, () => eligibleDomains(board, logoOnly, signal), () => 5);
     } catch { return reply(blank, 503); }
     if (!domains.includes(domain)) return reply(blank, 403);
     const data = await cached((logoOnly ? "logo/" : "site/") + domain, () => preview(domain, signal, logoOnly).catch(() => blank),

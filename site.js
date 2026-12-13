@@ -210,6 +210,7 @@ async function load(){
    const res=await fetch(url,{signal:AbortSignal.timeout(10500)});
    if(!res.ok)throw Error();const data=await res.json();if(current!==sequence)return;
    rows=data.ranking;ready=data.ready;paint();
+   if(!confirmed&&data.confirmed)window.refreshPromotion?.();
    confirmed=confirmed||data.confirmed;
    if(result==="success"&&receipt){
      note(confirmed?"paid":"wait");

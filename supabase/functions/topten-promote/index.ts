@@ -1,3 +1,4 @@
+import { BOARDS } from "../topten-bid/boards.ts";
 import Stripe from "npm:stripe@23.2.0";
 import { buildPromotion, FLOW, PORTAL } from "./core.ts";
 
@@ -32,9 +33,12 @@ Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response(null,{status:204,headers});
   try {
     if (req.method === "GET") {
-      const id = new URL(req.url).searchParams.get("session_id");
+      const params = new URL(req.url).searchParams;
+      const id = params.get("session_id"), board = params.get("board");
+      if (board !== null && !BOARDS.includes(board)) return reply({error:"invalid_board"},400);
       const paid = id && await confirmed(id).catch(() => false);
-      return reply({ businesses: await rpc("tt_promotion_list"), ready, portal: PORTAL, confirmed: !!paid });
+      const businesses = board ? await rpc("tt_promotion_band",{ p_board: board }) : await rpc("tt_promotion_list");
+      return reply({ businesses, ready, portal: PORTAL, confirmed: !!paid });
     }
     if (req.method !== "POST") return reply({error:"method"},405);
     if (req.headers.get("origin") !== origin) return reply({error:"origin"},403);
