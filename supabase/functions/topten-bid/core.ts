@@ -63,6 +63,8 @@ export function buildCheckout(input: unknown, productId: string) {
     customer_creation: "if_required" as const,
     client_reference_id: requestId,
     integration_identifier: "topten_bid_rgsmjjyk",
+    // Website Advertising uses direct Stripe Checkout with Rotabo as the seller.
+    managed_payments: { enabled: false },
     automatic_tax: { enabled: true },
     adaptive_pricing: { enabled: false },
     line_items: [{

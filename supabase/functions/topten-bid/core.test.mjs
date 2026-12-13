@@ -25,6 +25,7 @@ test("builds one USD line item with fixed product and tax included", () => {
   const params = checkout({ product: "other", currency: "eur", email: "ignore@velo.ch" });
   assert.equal(params.mode, "payment");
   assert.equal(params.customer_creation, "if_required");
+  assert.deepEqual(params.managed_payments, { enabled: false });
   assert.deepEqual(params.automatic_tax, { enabled: true });
   assert.deepEqual(params.adaptive_pricing, { enabled: false });
   assert.deepEqual(params.line_items, [{
