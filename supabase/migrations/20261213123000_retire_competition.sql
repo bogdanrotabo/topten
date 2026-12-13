@@ -70,18 +70,5 @@ begin
   -- The mutual references between entries and editions are internal to this set.
   drop table public.clip_reports, public.clip_votes, public.edition_results,
              public.clip_audit, public.entries, public.editions restrict;
-
-  -- Remove competition-era activity for this site's contest and shared pages.
-  delete from public.site_presence sp where exists (
-    select 1 from public.site_visits v where v.session_id=sp.session_id
-     and v.created_at >= timestamptz '2026-11-28 21:02:21.84577+00'
-     and (v.path in ('/','/index.html','/privacy.html','/terms.html','/404.html')
-       or v.path ~ '^/(vote|enter|admin|edition|archive|clip)([/?#]|$)'))
-     and sp.last_seen >= timestamptz '2026-11-28 21:02:21.84577+00';
-  delete from public.site_visits where created_at >= timestamptz '2026-11-28 21:02:21.84577+00'
-    and path in ('/','/index.html','/privacy.html','/terms.html','/404.html');
-  delete from public.site_visits
-   where created_at >= timestamptz '2026-11-28 00:00:00+00'
-     and path ~ '^/(vote|enter|admin|edition|archive|clip)([/?#]|$)';
 end;
 $retire$;
