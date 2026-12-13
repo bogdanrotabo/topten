@@ -237,7 +237,6 @@ ${nav('home', false)}
   <div class="actions" id="hero-actions"><a class="btn btn--primary" href="/enter/">Enter your clip</a><a class="btn btn--ghost" href="#rules">See challenge rules</a></div>
 </div></div>
 </header>
-${sharebar(e)}
 <main id="main">
 <section class="section"><div class="wrap" id="board" aria-live="off"><div class="section-head"><div><p class="eyebrow">Edition ${pad2(e.number)} · ${esc(e.title)}</p><h2>The board</h2></div></div>
   <noscript><p class="note">The board needs JavaScript. The challenge and its rules are below.</p></noscript><p class="skeleton">Loading the board…</p></div></section>
