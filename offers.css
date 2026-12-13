@@ -43,9 +43,10 @@ body{padding:20px 0 0}
  html:lang(ro) .hero.national:not(.mediumName) h1{font-size:8.2cqw}
 }
 .showcase{padding:1.25% .9% 0;border-radius:0 0 21px 21px;background:white;box-shadow:0 8px 20px #3f26cd0a}
-#showcards,#actualOffers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5%}
-#showcards:empty{display:none}
-@media(min-width:641px){#showcards>.show-card:only-child{grid-column:2}}
+#sampleCards,#showcards,#actualOffers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5%}
+#sampleCards:empty,#showcards:empty{display:none}
+#sampleCards:not(:empty)+#showcards:not(:empty){margin-top:clamp(12px,1.6vw,22px)}
+@media(min-width:641px){#sampleCards>.show-card:only-child,#showcards>.show-card:only-child{grid-column:2}}
 .show-card{border:1px solid #e2dffd;border-radius:15px;display:block;overflow:hidden;text-align:left;background:white;box-shadow:0 3px 9px #442bcd11;transition:transform .16s;container-type:inline-size}
 .show-card:hover{transform:translateY(-3px);filter:none;box-shadow:0 4px 14px #442bcd24}
 .shop-photo{position:relative;overflow:hidden;display:block;aspect-ratio:2.235;border-radius:13px;background-image:url(/world-art.png);background-size:340% auto;background-position:5.12% 70.45%}
@@ -110,7 +111,7 @@ body{padding:20px 0 0}
  .hero{aspect-ratio:2.28}.hero .copy{padding-left:4%;width:55%}.hero h1{font-size:11.35cqw;line-height:.89}.hero.mediumName h1{font-size:7.25cqw}.hero.longName h1{font-size:5.45cqw}.hero.longestName h1{font-size:4.8cqw}.hero .lime{min-height:10cqw;margin-top:5.45cqw;font-size:3.85cqw;padding:0 3cqw;border-radius:2.1cqw}
  #heroArtwork{inset:0 -8% 0 auto;width:112%;height:auto;aspect-ratio:1464/444;margin:auto;mask-image:radial-gradient(ellipse 29% 57% at 73% 50%,black 79%,transparent 100%)}
  .swissArt #heroArtwork{mask-image:linear-gradient(to right,transparent 43%,black 50%);width:105%;right:-8%}
- #showcards{display:flex;flex-direction:column;gap:9px}.show-card{display:grid;grid-template-columns:34% minmax(0,1fr);width:100%;min-height:80px}.show-card>.shop-photo{height:100%;aspect-ratio:auto;background-image:none;border-radius:9px 0 0 9px;background-size:initial}.show-card>.shop-photo:before{content:'';display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:168%;aspect-ratio:2.24;background:url(/world-art.png) 5.12% 70.45%/340% auto}
+ #sampleCards,#showcards{display:flex;flex-direction:column;gap:9px}.show-card{display:grid;grid-template-columns:34% minmax(0,1fr);width:100%;min-height:80px}.show-card>.shop-photo{height:100%;aspect-ratio:auto;background-image:none;border-radius:9px 0 0 9px;background-size:initial}.show-card>.shop-photo:before{content:'';display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:168%;aspect-ratio:2.24;background:url(/world-art.png) 5.12% 70.45%/340% auto}
  .show-card>.shop-photo.alpen:before,.show-card>.shop-photo.maison:before,.show-card>.shop-photo.veloch:before{background-image:url(/swiss-art.png)}.show-card>.shop-photo.alpen:before,.show-card>.shop-photo.sora:before{background-position:94.75% 70.5%}.show-card>.shop-photo.casa:before,.show-card>.shop-photo.maison:before{background-size:348% auto;background-position:49.85% 70.5%}
  .shop-meta{padding:9px;gap:2cqw}.shop-no{font-size:5.7cqw;padding-right:2cqw}.shop-title strong{font-size:4.55cqw}.shop-title small{font-size:3.8cqw}.percent{font-size:4.4cqw;padding:1cqw 1.75cqw}.offer-tools{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px;padding:9px 0}.offer-tools [data-open]{display:none}.offer-tools button{font-size:13px;white-space:normal;padding:6px 1px}
  #rankings,#publicOffers,footer.wrap{padding-left:12px;padding-right:12px}#actualOffers{grid-template-columns:1fr}.sample-body{padding:16px;gap:12px}

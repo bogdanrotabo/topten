@@ -21,11 +21,11 @@
    const f=el("span",null,"shop-photo "+(id==="velo"&&board==="CH"?"veloch":id));
    if(demo)f.append(el("span",T("Example","Exemplu"),"demo-mark"),el("span",D(id).code,"code-mark"));return f
  }
- function card(id,i){
+ function card(id){
    const s=D(id),b=btn(null,()=>profile(id),"show-card"),meta=el("span",null,"shop-meta");
    const title=el("span",null,"shop-title");
    title.append(el("strong",s.name),el("small",board!=="GLOBAL"?s.city:countryName(s.market)));
-   meta.append(el("span","0"+(i+1),"shop-no"),title,el("span","−"+s.pct+"%","percent"));
+   meta.append(title,el("span","−"+s.pct+"%","percent"));
    b.append(photo(id,true),meta);b.title=s.code+" · "+txt(s.desc);return b
  }
  function shell(title){
@@ -174,11 +174,6 @@
  function rankedCards(offset=0){
    const box=$("showcards"),pages=$("cardPages");
    pages.hidden=rows.length<=3;
-   if(!rows.length){
-     const ids=board==="GLOBAL"?["velo","casa","alpen"]:["velo","maison","alpen","sora","casa"].filter(id=>D(id).market===board);
-     box.replaceChildren(...ids.map(card));
-     return
-   }
    box.replaceChildren(...rows.slice(offset,offset+3).map((r,i)=>rankedCard(r,i+offset)));
    if(pages.hidden)return;
    const last=Math.floor((rows.length-1)/3)*3;
@@ -196,6 +191,8 @@
  let generation=0;
  async function render(){
    const n=++generation;
+   const ids=board==="GLOBAL"?["velo","casa","alpen"]:["velo","maison","alpen","sora","casa"].filter(id=>D(id).market===board);
+   $("sampleCards").replaceChildren(...ids.map(card));
    rankedCards();
    byDomain.clear();
    attachRankedOffers();
