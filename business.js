@@ -4,7 +4,16 @@
   const rpc = (name, args = {}) => window.ttAuth.rpc(name, args);
   const offers = country => rpc("tt_public_offers", { p_country: country });
   const pendingKey = "tt-requested-offer";
-  const draftKey = "tt-offer-draft";
+  function clearPending(id) {
+    try { if (sessionStorage.getItem(pendingKey) === id) sessionStorage.removeItem(pendingKey); } catch {}
+  }
+  function websiteHost(input) {
+    try {
+      const url = new URL(/^https?:\/\//i.test(input) ? input : "https://" + input);
+      if (!url.username && !url.password && url.hostname.includes(".")) return url.hostname.replace(/^www\./, "");
+    } catch {}
+    return "";
+  }
   const box = el("dialog", null, "tt-panel");
   box.setAttribute("aria-labelledby", "tt-heading");
   document.body.append(box);
@@ -67,15 +76,15 @@
       t("Use a Google account on your company’s website domain, such as lena@alpen.example for alpen.example.",
         "Folosește un cont Google pe domeniul site-ului firmei, de exemplu lena@alpen.example pentru alpen.example.") :
       t("Sign in to save and use your vouchers.", "Conectează-te ca să păstrezi și să folosești voucherele.")));
-    const connect = button(t("Continue with Google", "Continuă cu Google"), () =>
-      run(connect, () => window.ttAuth.login("", view)), "tt-primary");
+    let signIn = () => window.ttAuth.login("", view);
+    const connect = button(t("Continue with Google", "Continuă cu Google"), () => run(connect, signIn), "tt-primary");
     main.append(connect);
     if (business) {
       const contact = el("a", t("No Google account? Contact TopTen.one", "Nu ai un cont Google? Scrie echipei TopTen.one"), "tt-contact");
       contact.href = "mailto:topten.one.ch@gmail.com";
       main.append(contact);
     }
-    if (view === "business") application(main, "", []);
+    if (view === "business") signIn = application(main, "", []);
   }
   function card(item) {
     const status = {
@@ -92,8 +101,16 @@
     if (item.used_at) article.append(el("small", t("Redeemed on ", "Folosit la ") + new Date(item.used_at).toLocaleString(lang)));
     return article;
   }
-  function application(main, email, list) {
+  function application(main, email, list, draft) {
     const domain = email.slice(email.lastIndexOf("@") + 1).toLowerCase().replace(/^www\./, "");
+    const expected = draft && websiteHost(draft.website?.trim() || "");
+    if (expected && expected !== domain) {
+      const retry = button(t("Choose another Google account", "Alege alt cont Google"),
+        () => run(retry, () => window.ttAuth.login("", "business", draft)), "tt-primary");
+      main.append(el("p", message("domain_mismatch"), "tt-error"), retry,
+        button(t("Discard draft", "Renunță la ciornă"), () => open("business")));
+      return;
+    }
     for (const item of list) {
       const article = card(item);
       article.append(el("small", item.issued + " / " + item.cap + t(" vouchers issued", " vouchere emise")));
@@ -134,24 +151,23 @@
     const code = field(form, t("Offer code", "Codul ofertei"), { maxLength: 32, pattern: "[A-Z0-9_\\-]+", placeholder: "ALPEN25", autocomplete: "off" });
     code.oninput = () => { code.value = code.value.toUpperCase(); };
     const fields = { company, website, country, city, desc, percent, cap, code };
+    window.addOfferPreview?.(form, fields);
     if (!email) {
       form.append(el("small", t("Sign in to review and authorize this offer.", "Conectează-te pentru a verifica și autoriza oferta.")));
-      submit(form, t("Continue with Google", "Continuă cu Google"), async () => {
-        const draft = Object.fromEntries(Object.entries(fields).map(([k,v]) => [k,v.value]));
-        try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); } catch {}
-        await window.ttAuth.login("", "business");
-      });
-      return;
+      const signIn = () => {
+        const snapshot = Object.fromEntries(Object.entries(fields).map(([k,v]) => [k,v.value]));
+        const edited = Object.keys(snapshot).some(k => k !== "country" && snapshot[k]);
+        return window.ttAuth.login("", "business", edited || snapshot.country !== (board === "GLOBAL" ? "" : board) ? snapshot : undefined);
+      };
+      submit(form, t("Continue with Google", "Continuă cu Google"), signIn);
+      return signIn;
     }
-    try {
-      const draft = JSON.parse(sessionStorage.getItem(draftKey));
-      if (draft) {
-        for (const [key, input] of Object.entries(fields)) input.value = draft[key] || "";
-        desc.oninput();
-        details.open = true;
-        sessionStorage.removeItem(draftKey);
-      }
-    } catch {}
+    if (draft) {
+      for (const [key, input] of Object.entries(fields)) input.value = draft[key] || "";
+      if (!website.value) website.value = domain;
+      desc.oninput();
+      details.open = true;
+    }
     const label = el("label", null, "tt-consent");
     const consent = Object.assign(el("input"), { type: "checkbox", required: true, autocomplete: "off" });
     const terms = el("span");
@@ -166,11 +182,8 @@
     form.oninput = e => { if (e.target !== consent) updateConsent(); };
     updateConsent();
     submit(form, t("Submit for review", "Trimite pentru verificare"), async () => {
-      const input = website.value.trim();
-      let url;
-      try { url = new URL(/^https?:\/\//i.test(input) ? input : "https://" + input); } catch { throw Error("invalid_domain"); }
-      const host = url.hostname.replace(/^www\./, "");
-      if (url.username || url.password || !host.includes(".")) throw Error("invalid_domain");
+      const host = websiteHost(website.value.trim());
+      if (!host) throw Error("invalid_domain");
       if (host !== domain) throw Error("domain_mismatch");
       const data = { p_company: company.value.trim(), p_domain: host, p_city: city.value.trim(), p_country: country.value,
         p_description: desc.value, p_code: code.value, p_cap: cap.valueAsNumber, p_percent: percent.valueAsNumber, p_consent: consent.checked };
@@ -250,7 +263,7 @@
       finally { picture?.close(); photo.value = ""; }
     });
   }
-  async function show(view, offerId, notice) {
+  async function show(view, offerId, notice, draft) {
     const headings = { business: t("Business offers", "Ofertele firmei"), wallet: t("My vouchers", "Voucherele mele"), scan: t("Check a voucher", "Verifică un voucher") };
     const header = el("div", null, "tt-head");
     const title = el("h2", headings[view]);
@@ -266,6 +279,11 @@
       const demo = button(t("Example vouchers", "Exemple de vouchere"), () => { box.close(); window.ttDemoWallet(); }, "tt-link tt-demo");
       box.append(demo);
     }
+    const loading = el("p", t("Loading…", "Se încarcă…"));
+    main.append(loading);
+    await window.ttAuth.ready;
+    loading.remove();
+    if (!main.isConnected || !box.open) return;
     const email = window.ttAuth.user();
     if (!email) {
       if (offerId) try { sessionStorage.setItem(pendingKey, offerId); } catch {}
@@ -280,38 +298,45 @@
     main.append(account);
     if (notice) main.append(el("p", notice, "tt-success"));
     if (view === "scan") return scan(main);
-    const loading = el("p", t("Loading…", "Se încarcă…"));
     main.append(loading);
     try {
       if (view === "business") {
         const list = await rpc("tt_my_offers");
-        if (main.isConnected) application(main, email, list);
+        if (main.isConnected && window.ttAuth.user() === email) application(main, email, list, draft);
       } else if (offerId) {
         const ticket = await rpc("tt_claim", { p_offer: offerId });
+        clearPending(offerId);
+        // A failed background refresh must not make a successful claim look unsuccessful.
+        Promise.resolve().then(() => window.onTopTenClaim?.(ticket)).catch(() => {});
         if (main.isConnected) wallet(main, [ticket]);
       } else {
         const list = await rpc("tt_wallet");
         if (!main.isConnected) return;
         wallet(main, list);
         let pending;
-        try { pending = sessionStorage.getItem(pendingKey); sessionStorage.removeItem(pendingKey); } catch {}
-        if (pending && !list.some(ticket => ticket.offer_id === pending)) {
+        try { pending = sessionStorage.getItem(pendingKey); } catch {}
+        if (pending && list.some(ticket => ticket.offer_id === pending)) clearPending(pending);
+        else if (pending) {
           const item = (await offers("GLOBAL")).find(o => o.id === pending);
           if (item && main.isConnected) {
             const article = card(item);
             article.append(button(t("Claim voucher", "Obține voucherul"), () => claim(item.id), "tt-primary"));
             account.after(article);
-          } else if (!item && main.isConnected) report(main, "offer_unavailable");
+          } else if (!item && main.isConnected) {
+            clearPending(pending);
+            report(main, "offer_unavailable");
+          }
         }
       }
     } catch (err) {
+      if (offerId && ["offer_unavailable", "sold_out"].includes(err?.message || err)) clearPending(offerId);
       if (main.isConnected) {
         report(main, err);
-        main.append(button(t("Refresh", "Actualizează"), () => open(view)));
+        main.append(button(t("Refresh", "Actualizează"), () => open(view, window.ttAuth.user() === email ? draft : undefined)));
       }
     } finally { loading.remove(); }
   }
-  const open = view => show(view);
+  const open = (view, draft) => show(view, null, null, draft);
   const claim = offerId => show("wallet", offerId);
   window.ttBusiness = { open, offers, claim };
 })();

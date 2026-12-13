@@ -17,6 +17,11 @@ const ro={
  loading:"Se încarcă clasamentul…",retry:"Reîncearcă",problem:"Clasamentul nu a putut fi încărcat.",wait:"Așteptăm confirmarea plății de la Stripe. Te rugăm să nu mai plătești o dată.",paid:"Plata a fost confirmată. Suma a intrat în clasament.",cancelled:"Plata a fost anulată. Poți începe o nouă licitație.",invalid_website:"Introdu site-ul public al firmei, de exemplu velo.ch.",invalid_name:"Introdu un nume de cel mult 80 de caractere.",invalid_amount:"Introdu între 1 și 9.999 USD, cu maximum două zecimale.",not_ready:"Plățile nu sunt încă disponibile. Nu s-a debitat nicio sumă.",failed:"Plata nu a putut fi inițiată. Reîncearcă sau scrie la topten.one.ch@gmail.com.",sending:"Se deschide Stripe…",limited:"Poți consulta clasamentele. Plata prin Stripe este în curs de activare.",countryRank:"Top 10"};
 Object.assign(ro,{business:"Înscrie firma",wallet:"Voucherele mele",examples:"Vezi exemplele de oferte",verify:"Verifică un voucher",available:"Vouchere disponibile",country:"Țară",placeGlobal:"Licitează mondial"});
 Object.assign(english,{country:"Country"});
+Object.assign(ro,{
+ seeOffers:"Vezi ofertele",howFirm:"Publică o ofertă",howVoucher:"Folosește un voucher",
+ howFirmText:"Conectează-te cu un cont Google pe domeniul firmei. Introdu o singură dată procentul, codul, condițiile și numărul de vouchere. Verifică previzualizarea și autorizează emiterea. Înainte de publicare verificăm firma și dreptul tău de reprezentare.",
+ howVoucherText:"Alege o ofertă și conectează-te ca să obții voucherul. Arată la casă codul QR sau seria unică. Magazinul verifică voucherul și confirmă folosirea o singură dată. Ofertele marcate „Exemplu” sunt demonstrative."
+});
 const field=$("form").elements;
 let saved;
 try{saved=localStorage.getItem("tt-lang")}catch{}
@@ -62,12 +67,14 @@ function paint(){
    const r=rows[i];const line=el("div",null,"row"),biz=el("div",null,"biz");
    if(r){
      const title=el("span"),a=el("a",r.domain);a.href="https://"+r.domain;a.target="_blank";a.rel="noopener noreferrer sponsored nofollow";
+     title.dataset.domain=r.domain;
      title.append(el("strong",r.company),a);biz.append(el("span",r.company.slice(0,1).toUpperCase(),"initial"),title);
    }else biz.append(el("span",i===0?tr("empty"):tr("open"),"open"));
    const btn=el("button",tr("bid"));btn.setAttribute("aria-label",tr("bid")+" · "+(r?.company||tr("rank")+" "+(i+1)));
    btn.onclick=()=>start(r);
    line.append(el("span",i+1,"medal"),biz,el("strong",r?money.format(r.cents/100):"—"),btn);body.append(line);
  }
+ window.attachRankedOffers?.();
 }
 async function load(){
  clearTimeout(timer);const current=++sequence;

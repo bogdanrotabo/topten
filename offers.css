@@ -58,11 +58,27 @@ body{padding:20px 0 0}
 .percent{display:inline-block;background:var(--lime);border-radius:999px;font-size:6.1cqw;letter-spacing:-.03em;font-weight:900;padding:1.3cqw 2.6cqw;line-height:1.17;white-space:nowrap}
 .offer-tools{display:flex;justify-content:center;gap:4%;align-items:center;min-height:60px}
 .offer-tools button{color:#4031c6;font-weight:640}
-#rankings,#publicOffers{padding:0 1%}#publicOffers{margin-top:32px}#actualOffers{gap:16px;margin-top:14px}
-.real-offer{display:grid;align-content:start;background:white;padding:20px;border-radius:18px;gap:12px;overflow-wrap:anywhere;border:1px solid #dfdcf6}
-.real-offer h3{font-size:25px}.real-offer strong{justify-self:start;background:var(--lime);padding:4px 12px;font-size:22px;border-radius:9px}
-.real-offer p{white-space:pre-wrap}.real-offer button{background:var(--coral);color:var(--ink)}
+#rankings,#publicOffers{padding:0 1%}#publicOffers{margin:32px 0;scroll-margin-top:20px}#actualOffers{gap:16px;margin-top:14px}
+.switch{flex-wrap:wrap}.switch #voucherLink{font-weight:680;margin-right:8px;padding:12px 0}
+.row .rank-offer{display:block;max-width:100%;padding:7px 10px;min-height:34px;margin-top:5px;background:var(--lime);color:var(--ink);border-radius:8px;line-height:1.15;font-weight:780}
+.rank-offer:hover{text-decoration:underline}
+#offerDetails{width:min(510px,94vw);padding:0;overscroll-behavior:contain}
+#offerContent{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:#f6f5ff}
+#offerContent>p{margin:0 4px;color:var(--muted);font-size:15px}
+.real-offer{display:flex;flex-direction:column;min-width:0;background:white;padding:20px;border-radius:18px;gap:12px;overflow-wrap:anywhere;border:1px solid #dfdcf6}
+.offer-head,.offer-stock{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.offer-head h3{font-size:23px;line-height:1.1;margin:0 0 5px}
+.offer-head strong{background:var(--lime);padding:4px 10px;font-size:22px;border-radius:12px;white-space:nowrap}
+.offer-location{color:var(--muted);font-size:15px}
+.real-offer p{margin:0 0 6px;line-height:1.45;color:var(--ink);white-space:pre-wrap}
+.offer-stock{margin-top:auto;border-top:2px dashed #dad6fb;padding-top:14px;flex-wrap:wrap}
+.offer-stock b{font-size:20px;letter-spacing:.03em;color:var(--v)}.offer-stock small{font-size:14px;color:var(--muted)}
+.real-offer .action{background:var(--coral);color:var(--ink);min-height:46px}
+.real-offer .offer-bid,.offer-preview{min-height:44px;color:var(--v);font-weight:720}
+.offer-preview{background:#efedff;border-radius:12px}
+.real-offer .offer-bid:hover{text-decoration:underline}
 .real-offer button:disabled{opacity:.65;cursor:default}
+@media(max-width:620px){.switch #voucherLink{order:3}.row .rank-offer{font-size:13px;padding:6px;min-height:38px}.real-offer{padding:16px}.offer-head h3{font-size:20px}#offerContent{padding:12px}}
 .switch .rankBid,#pay{background:var(--coral);color:var(--ink);border:0}
 #sample{padding:0;width:min(450px,94vw);color:var(--ink);background:white;overflow-y:auto}
 #sample .x{z-index:2;top:12px;right:14px}

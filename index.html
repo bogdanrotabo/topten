@@ -9,11 +9,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://iezclmijwrtjibgflfqj.supabase.co https://*.stripe.com; frame-src https://*.stripe.com; script-src 'self' https://*.stripe.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="/mark.svg">
 <link rel="preload" href="/outfit.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/offers.css?v=2"><link rel="stylesheet" href="/business.css">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/offers.css?v=3"><link rel="stylesheet" href="/business.css">
 <script defer src="/assets/vendor/supabase-2.57.0.js"></script>
-<script defer src="/auth.js"></script><script defer src="/site.js?v=offers1"></script>
+<script defer src="/auth.js?v=3"></script><script defer src="/site.js?v=3"></script>
 <script defer src="/qr.js"></script><script defer src="/jsQR.js"></script>
-<script defer src="/business.js"></script><script defer src="/offers.js"></script>
+<script defer src="/business.js?v=3"></script><script defer src="/offers.js?v=3"></script>
 </head>
 <body>
 <header class="nav wrap">
@@ -46,11 +46,11 @@
       <button data-open="help" data-t="how">How it works</button>
     </div>
   </section>
-  <section id="publicOffers" hidden><h2 data-t="available">Available vouchers</h2><div id="actualOffers"></div></section>
   <section id="rankings">
     <div class="bar">
       <h2 id="title">Global Top 10</h2>
       <div class="switch">
+        <a href="#publicOffers" id="voucherLink" data-t="seeOffers" hidden>View offers</a>
         <button id="world" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-t="world">Global</span></button>
         <button class="rankBid" data-open="bid" data-t="place">Place a bid</button>
       </div>
@@ -61,8 +61,17 @@
     </div>
     <p class="explain" data-t="explain">Rank reflects paid promotion. Anyone can bid for a business without an account. Bidder names stay private.</p>
   </section>
+  <section id="publicOffers" hidden><h2 data-t="available">Available vouchers</h2><div id="actualOffers"></div></section>
 </main>
 <dialog id="sample" aria-labelledby="sampleHead"></dialog>
+<dialog id="offerDetails" aria-labelledby="offerHeading">
+  <div class="tt-head">
+   <strong>TopTen.one</strong>
+   <h2 id="offerHeading"></h2>
+   <button class="x" aria-label="Close / Închide">×</button>
+  </div>
+  <div id="offerContent"></div>
+</dialog>
 <footer class="wrap">
   <span class="swiss"><i></i><span data-t="swiss">Swiss made · Available worldwide</span></span>
   <button data-open="help" data-t="how">How it works</button>
@@ -92,6 +101,8 @@
  <h3 data-t="step1">1. Choose a leaderboard</h3><p data-t="a"></p>
  <h3 data-t="step2">2. Pick a business</h3><p data-t="b"></p>
  <h3 data-t="step3">3. Bid with Stripe</h3><p data-t="c"></p>
+ <h3 data-t="howFirm">Publish an offer</h3><p data-t="howFirmText">Sign in with a Google account on your business domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.</p>
+ <h3 data-t="howVoucher">Use a voucher</h3><p data-t="howVoucherText">Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.</p>
  <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>
 </dialog>
 </body></html>

@@ -50,7 +50,7 @@
    body.append(photo(id),el("strong",s.city+", "+countryName(s.market)),summary,code);
    body.append(btn(wallet[id]?T("Show voucher","Arată voucherul"):T("Get voucher","Ia voucherul"),()=>{if(!wallet[id])save(id,"ready");ticket(id)}));
    if(id==="alpen")body.append(textButton(T("Try ALPEN25 on a CHF 120 jacket","Aplică ALPEN25 la o jachetă de 120 CHF"),()=>basket(id)));
-   body.append(disclaimer(),textButton(T("Explore examples","Vezi exemplele"),examples));
+   body.append(disclaimer(),textButton(T("Create an offer for your business","Creează o ofertă pentru firma ta"),()=>{dialog.close();window.ttBusiness.open("business")}),textButton(T("Explore examples","Vezi exemplele"),examples));
  }
  function totals(body,s){
    const format=n=>"CHF "+n.toFixed(2).replace(".",lang==="ro"?",":".");
@@ -99,31 +99,100 @@
    owned.forEach(id=>body.append(mini(id,true)));
    body.append(btn(T("Explore sample offers","Vezi exemplele de oferte"),examples),disclaimer());
  }
- function offerCard(offer){
-   const {id,company,description,city,country,percent,domain,issued,cap}=offer;
-   const article=el("article",null,"real-offer"),site=el("a",domain);
-   site.href="https://"+domain;site.rel="noopener noreferrer nofollow";site.target="_blank";
-   const take=btn(issued<cap?T("Get voucher","Ia voucherul"):T("All claimed","Epuizat"),()=>window.ttBusiness.claim(id));
-   take.disabled=issued>=cap;
-   article.append(el("h3",company),el("span",city+", "+countryName(country)),site,el("strong","−"+percent+"%"),el("p",description),el("small",String(cap-issued)+T(" vouchers left"," vouchere disponibile")),take);
+ function remaining(o){
+   const count=Math.max(0,o.cap-o.issued);
+   if(!count)return T("All claimed","Epuizat");
+   if(count===1)return T("1 voucher left","Un voucher disponibil");
+   return count.toLocaleString(lang)+T(" vouchers left",count%100>=20||count%100===0?" de vouchere disponibile":" vouchere disponibile")
+ }
+ function offerCard(offer,preview=false){
+   const {id,company,description,city,country,percent,domain,issued,cap,code}=offer;
+   const article=el("article",null,"real-offer");
+   const head=el("div",null,"offer-head");
+   const name=el("div"),site=el(preview?"span":"a",domain);
+   if(!preview){
+     site.href="https://"+domain;site.rel="noopener noreferrer nofollow";site.target="_blank";
+   }
+   name.append(el("h3",company),site);
+   head.append(name,el("strong","−"+percent+"%"));
+   const terms=el("div",null,"offer-stock");
+   terms.append(el("b",code),el("small",remaining(offer)));
+   article.append(head,el("span",city+" · "+countryName(country),"offer-location"),el("p",description),terms);
+   if(!preview){
+     const take=btn(issued<cap?T("Get voucher","Ia voucherul"):T("All claimed","Epuizat"),()=>{
+       if($("offerDetails").open)$("offerDetails").close();
+       window.ttBusiness.claim(id);
+     });
+     take.disabled=issued>=cap;
+     article.append(take,btn(T("Promote this business","Promovează firma"),()=>{
+       if($("offerDetails").open)$("offerDetails").close();
+       start(offer);
+     },"offer-bid"));
+   }
    return article
+ }
+ function showOffers(list,preview=false){
+   const box=$("offerDetails");
+   $("offerHeading").textContent=preview?T("Offer preview","Previzualizarea ofertei"):T("Business offers","Ofertele firmei");
+   const content=$("offerContent");
+   content.replaceChildren(...list.map(o=>offerCard(o,preview)));
+   if(preview){
+     content.append(el("p",T("Only you can see this preview. No vouchers have been issued.","Doar tu vezi această previzualizare. Nu s-a emis niciun voucher.")),
+       btn(T("Back to editing","Înapoi la formular"),()=>box.close(),"tt-primary"));
+   }
+   box.showModal();
+   box.scrollTop=0;
+ }
+ window.addOfferPreview=(form,fields)=>{
+   const preview=btn(T("Preview offer","Vezi oferta ca un client"),()=>{
+     for(const input of Object.values(fields))if(!input.reportValidity())return;
+     const values=Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value.trim()]));
+     showOffers([{...values,description:values.desc,domain:values.website,cap:Number(values.cap),issued:0}],true);
+   },"offer-preview");
+   form.append(preview);
+ };
+ // The two requests can finish in either order. Only join an approved listing to its exact domain.
+ const byDomain=new Map();
+ function attachRankedOffers(){
+   for(const title of document.querySelectorAll("#rows [data-domain]")){
+     title.querySelector(".rank-offer")?.remove();
+     const matches=byDomain.get(title.dataset.domain);
+     if(!matches)continue;
+     const label=matches.length===1?"−"+matches[0].percent+"%":matches.length+T(" offers"," oferte");
+     const badge=btn(label,()=>showOffers(matches),"rank-offer");
+     badge.setAttribute("aria-label",T("View offers","Vezi ofertele")+" · "+title.dataset.domain+" · "+label);
+     title.append(badge);
+   }
  }
  let generation=0;
  async function render(){
    const n=++generation;
    const ids=board==="GLOBAL"?["velo","casa","alpen"]:["velo","maison","alpen","sora","casa"].filter(id=>D(id).market===board);
    $("showcards").replaceChildren(...ids.map(card));
-   $("publicOffers").hidden=true;$("actualOffers").replaceChildren();
+   byDomain.clear();
+   attachRankedOffers();
+   $("voucherLink").hidden=$("publicOffers").hidden=true;
+   $("actualOffers").replaceChildren();
    try{
     const available=await window.ttBusiness.offers(board);
-    if(n!==generation||!available.length)return;
-    $("actualOffers").replaceChildren(...available.map(offerCard));$("publicOffers").hidden=false;
+    if(n!==generation)return;
+    const current=available.filter(o=>o.status==="approved"&&(board==="GLOBAL"||o.country===board)&&o.issued<o.cap);
+    if(!current.length)return;
+    for(const o of current){
+      if(!byDomain.has(o.domain))byDomain.set(o.domain,[]);
+      byDomain.get(o.domain).push(o);
+    }
+    attachRankedOffers();
+    $("actualOffers").replaceChildren(...current.map(o=>offerCard(o)));
+    $("voucherLink").hidden=$("publicOffers").hidden=false;
    }catch{
     if(n!==generation)return;
     $("publicOffers").hidden=false;
     $("actualOffers").append(el("p",T("Couldn’t load available offers.","Ofertele disponibile nu au putut fi încărcate.")),textButton(T("Retry","Reîncearcă"),render));
    }
  }
+ window.attachRankedOffers=attachRankedOffers;
+ window.onTopTenClaim=render;
  window.renderTopOffers=render;window.ttDemoWallet=demoWallet;
  $("demoList").onclick=examples;
  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>window.ttBusiness.open(b.dataset.view));
