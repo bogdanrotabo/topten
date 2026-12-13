@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Podmienky používania",
+    "Ktokoľvek môže zaplatiť za propagáciu firmy na TopTen.one bez účtu. Vyberte si rebríček, zadajte názov firmy a webovú stránku a pred platbou skontrolujte podrobnosti.",
+    "Čo získate za svoju ponuku",
+    [
+      "Každá ponuka predstavuje jednu platbu Stripe vo výške ",
+      "$1–$9,999 USD",
+      " vrátane príslušnej dane. Limit platí pre každú platbu. Môžete prihadzovať znova a celková suma môže prekročiť $9,999."
+    ],
+    "Každá potvrdená platba pridáva svoju plnú hodnotu k celkovej hodnote firmy vo vybranom rebríčku. Ponuka nezaručuje pevnú pozíciu ani umiestnenie v Top 10.",
+    "Propagujte ma · Mesačné predplatné",
+    "Rolovací reklamný banner zobrazuje názov vašej firmy, vlajku krajiny a logo webovej stránky alebo iniciály, ak logo nie je k dispozícii. Váš záznam odkazuje na váš web a zobrazuje sa vo všetkých hodnoteniach. Nezmení to vaše hodnotenie. Odosielajte iba informácie, na ktoré máte povolenie inzerovať.",
+    [
+      "Poplatky Stripe ",
+      "USD 9.99 každý mesiac",
+      " vrátane príslušných daní počnúc pokladňou. Predplatné sa automaticky obnovuje, kým ho nezrušíte. ",
+      "Spravujte alebo zrušte svoje predplatné",
+      " pomocou e-mailu, ktorý ste použili pri platbe. Ak zrušíte, vaša firma zostane viditeľná až do konca plateného obdobia. Ak obnovenie zlyhá, viditeľnosť sa zastaví po skončení plateného obdobia."
+    ],
+    "Ako fungujú rebríčky",
+    [
+      "Ponuky zoskupujeme podľa domény webových stránok. Napríklad ",
+      "www.velo.ch",
+      " a ",
+      "velo.ch",
+      " sa počítajú spolu. Každá krajina a globálny rebríček majú samostatné súčty. Ponuka $10 vo Švajčiarsku a globálna ponuka $5 sa počítajú ako $10 vo Švajčiarsku a $5 globálne."
+    ],
+    "Podnik s najvyšším súčtom je na prvom mieste. V prípade nerozhodného výsledku sa firma, ktorá dosiahla tento celkový počet skôr, umiestnila vyššie.",
+    "Čo znamená zoznam",
+    "Obchodné meno, doména a súčet sú verejné. Mená uchádzačov ponechávame mimo výsledkovej tabuľky. Stripe spracováva podrobnosti o platbe. Ponuka vám nedáva žiadnu kontrolu nad obchodným profilom ani oprávnenie vydávať poukážky v jeho mene.",
+    "Ponuky a poukážky",
+    "Ponuky označené ako „Príklad“ sú simulácie bez komerčnej hodnoty. Skutočné ponuky si vyžadujú súhlas firmy a kontrolu autority jej zástupcu. Vydávajúci podnik definuje zľavu, podmienky a množstvo. Uplatnite si jeden kupón na účet a ponuku. Pred zaplatením ukážte individuálny QR kód alebo referenciu. Vydávajúci podnik potvrdzuje použitie na prepážke.",
+    "Kontakt a vrátenie peňazí",
+    [
+      "Platobný účet prevádzkuje napríklad Rotabo vo Švajčiarsku. Ak chcete požiadať o odstránenie záznamu alebo vrátenie peňazí, pošlite e-mail na ",
+      "topten.one.ch@gmail.com",
+      ". Zahrňte doménu a tabuľku výsledkov. Ak chcete vrátiť peniaze, pridajte dátum platby a sumu. Uchovávajte údaje o karte mimo vašej správy."
+    ],
+    "Späť k rebríčku",
+    "Ochrana osobných údajov"
+  ],
+  "privacy": [
+    "Ochrana osobných údajov",
+    [
+      "Môžete dražiť bez účtu TopTen.one. Verejná tabuľka zobrazuje ",
+      "názov firmy, doménu webovej lokality a celkové ponuky v USD",
+      ". Nezobrazuje, kto zaplatil."
+    ],
+    "Platby cez Stripe",
+    "Platby pre hostí nie sú pre Stripe anonymné. Stripe zhromažďuje adresu na výpočet daní pre propagáciu a spracováva vaše platobné a kontaktné údaje. Žiadny tovar sa neodosiela. TopTen.one neukladá adresu do rebríčka. Platobný účet prevádzkuje napríklad Rotabo vo Švajčiarsku. TopTen.one neukladá údaje o vašej karte.",
+    "Čo zaznamenávame",
+    "Aby sme spočítali každú platbu raz, vypočítali hodnotenie a vyhľadali platbu, keď nás kontaktujete, používame Supabase na uloženie ID relácie Stripe, ID žiadosti, rebríčka, obchodného názvu, domény, celej sumy v amerických centoch a dátumu.",
+    "Mesačná inzercia",
+    "Stripe spravuje vaše predplatné a fakturačný e-mail. Na zobrazenie platených propagačných akcií ukladáme ID udalosti a predplatného Stripe, platobné obdobia a názov firmy, doménu webových stránok a krajinu v Supabase. Reklamný banner verejne zobrazuje obchodný názov, odkaz na webovú stránku, vlajku krajiny a logo získané z webovej stránky prostredníctvom Cloudflare, ak je k dispozícii.",
+    "Podnikateľské účty a poukážky",
+    "Supabase spracováva prihlásenie cez Google alebo e-mail. Cloudflare poskytuje odkazy na jednorazové prihlásenie na vašu e-mailovú adresu. Ukladáme ID účtu, e-mail, podrobnosti aplikácie, súhlas a záznam o kontrole. Schválené ponuky zobrazujú názov firmy, lokalitu, doménu, zľavu, kód kampane, podmienky a dostupné množstvo. Aby sme zabránili opätovnému použitiu, ukladáme individuálne ID poukážok, prepojenia účtov a dátumy uplatnenia nároku a uplatnenia. Podnik môže skontrolovať poukážku bez toho, aby videl e-mail zákazníka.",
+    "Keď navštívite",
+    "Pre hodnotené firmy vyžaduje služba Cloudflare názov, popis a obrázok verejnej webovej stránky pomocou vybratého hodnotenia a domény. Váš prehliadač načíta ukážku prostredníctvom tejto služby. Výberom karty sa na novej karte otvorí vlastný web firmy.",
+    "GitHub Pages je hostiteľom stránky. Váš prehliadač ukladá váš jazyk, reláciu prihlásenia, príklady kupónov a dočasné koncepty ponúk. QR fotografie sú dekódované vo vašom zariadení. Na kontrolu sa posiela len referencia voucheru. Nesledujeme vás kvôli reklame.",
+    "Otázky a žiadosti",
+    [
+      "Ak máte otázky týkajúce sa ochrany osobných údajov, žiadosti o odstránenie záznamov alebo vrátenie peňazí, pošlite e-mail na ",
+      "topten.one.ch@gmail.com",
+      ". Zahrňte relevantnú doménu a tabuľku výsledkov. Prosím, vynechajte podrobnosti o karte."
+    ],
+    "Späť k rebríčku",
+    "Podmienky používania"
+  ],
+  "language": "Jazyk"
+}

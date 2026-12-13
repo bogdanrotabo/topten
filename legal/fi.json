@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Käyttöehdot",
+    "Kuka tahansa voi maksaa mainostaakseen yritystä TopTen.one-sivustolla ilman tiliä. Valitse tulostaulukko, kirjoita yrityksen nimi ja verkkosivusto ja tarkista tiedot ennen maksamista.",
+    "Mitä saat tarjouksestasi",
+    [
+      "Jokainen tarjous on yksi Stripe-maksu ",
+      "$1–$9,999 USD",
+      ", mukaan lukien sovellettavat verot. Raja koskee jokaista maksua. Voit tehdä tarjouksen uudelleen, ja kokonaissumma voi ylittää $9,999."
+    ],
+    "Jokainen vahvistettu maksu lisää täyden arvon yrityksen kokonaissummaan valitussa tulostaulukossa. Tarjous ei takaa kiinteää paikkaa eikä paikkaa Top 10:ssä.",
+    "Mainosta minua · Kuukausitilaus",
+    "Vierivä mainosbanneri näyttää yrityksesi nimen, maasi lipun ja verkkosivuston logon tai alkukirjaimen, jos logoa ei ole saatavilla. Tietosi linkittävät verkkosivustoosi ja näkyvät kaikissa sijoituksissa. Se ei muuta sijoitustasi. Lähetä vain tiedot, joilla sinulla on lupa mainostaa.",
+    [
+      "Stripe veloittaa ",
+      "USD 9.99 joka kuukausi",
+      ", mukaan lukien sovellettavat verot, alkaen kassalla. Tilaus uusiutuu automaattisesti, kunnes se peruutetaan. ",
+      "Hallinnoi tai peruuta tilaustasi",
+      " sähköpostilla, jota käytit kassalla. Jos peruutat, yrityksesi on näkyvissä maksukauden loppuun asti. Jos uusiminen epäonnistuu, näkyvyys lakkaa, kun maksettu ajanjakso päättyy."
+    ],
+    "Miten ranking toimii",
+    [
+      "Ryhmittelemme tarjoukset verkkosivuston verkkotunnuksen mukaan. Esimerkiksi ",
+      "www.velo.ch",
+      " ja ",
+      "velo.ch",
+      " lasketaan yhteen. Jokaisella maalla ja maailmanlaajuisella tulostaulukolla on erilliset kokonaissummat. $10-hinta Sveitsissä ja $5 maailmanlaajuinen tarjous lasketaan $10:ksi Sveitsissä ja $5:ksi maailmanlaajuisesti."
+    ],
+    "Yritys, jolla on suurin kokonaissumma, on ensimmäisellä sijalla. Tasatilanteessa yritys, joka saavutti tämän kokonaissumman aiemmin, sijoittuu korkeammalle.",
+    "Mitä listaus tarkoittaa",
+    "Yrityksen nimi, verkkotunnus ja kokonaismäärä ovat julkisia. Pidämme tarjoajien nimet poissa tulostaulukosta. Stripe käsittelee maksutiedot. Tarjous ei anna sinulle minkäänlaista hallintaa yritysprofiiliin tai valtuuksiin myöntää tositteita sen puolesta.",
+    "Tarjoukset ja lahjakortit",
+    "\"Esimerkki\"-merkityt tarjoukset ovat simulaatioita, joilla ei ole kaupallista arvoa. Todelliset tarjoukset edellyttävät yrityksen suostumusta ja edustajan valtuuksien tarkistamista. Liikkeeseenlaskija määrittelee alennuksen, ehdot ja määrän. Lunasta yksi kuponki tiliä kohden tarjousta kohden. Näytä henkilökohtainen QR tai viite ennen maksamista. Liikkeeseenlaskija vahvistaa käytön tiskillä.",
+    "Yhteydenotot ja palautukset",
+    [
+      "Rotabo Sveitsissä ylläpitää maksutiliä. Pyydä yritystietojen poistamista tai hyvitystä lähettämällä sähköpostia ",
+      "topten.one.ch@gmail.com",
+      ". Sisällytä verkkotunnus ja tulostaulukko. Jos haluat hyvityksen, lisää maksupäivä ja summa. Pidä korttitiedot poissa viestistäsi."
+    ],
+    "Takaisin sijoituksiin",
+    "Yksityisyys"
+  ],
+  "privacy": [
+    "Yksityisyys",
+    [
+      "Voit tehdä tarjouksen ilman TopTen.one-tiliä. Julkinen tulostaulukko näyttää ",
+      "yrityksen nimi, verkkosivuston verkkotunnus ja hintatarjoukset yhteensä USD",
+      ". Se ei näytä kuka maksoi."
+    ],
+    "Maksut Stripe -palvelun kautta",
+    "Vierasmaksut eivät ole nimettömiä Stripelle. Stripe kerää osoitteen kampanjan verojen laskemista varten ja käsittelee maksusi ja yhteystietosi. Tavaraa ei lähetetä. TopTen.one ei tallenna osoitetta rankingissa. Rotabo Sveitsissä ylläpitää maksutiliä. TopTen.one ei tallenna korttitietojasi.",
+    "Mitä tallennamme",
+    "Laskeaksemme jokaisen maksun kerran, laskeaksemme sijoitukset ja etsiäksemme maksun, kun otat meihin yhteyttä, käytämme Supabase-osoitetta Stripe-istuntotunnuksen, pyyntötunnuksen, tulostaulukon, yrityksen nimen, verkkotunnuksen, koko summan Yhdysvaltain sentteinä ja päivämäärän tallentamiseen.",
+    "Kuukausittainen mainonta",
+    "Stripe hallinnoi tilaus- ja laskutussähköpostiasi. Maksullisten kampanjoiden näyttämiseksi tallennamme Stripe-tapahtuma- ja tilaustunnukset, maksuajat sekä yrityksen nimen, verkkosivuston verkkotunnuksen ja maan Supabase-kansioon. Mainosbanneri näyttää julkisesti yrityksen nimen, verkkosivuston linkin, maan lipun ja logon, joka on haettu verkkosivustolta Cloudflare-palvelun kautta, kun se on saatavilla.",
+    "Yritystilit ja tositteet",
+    "Supabase käsittelee kirjautumisen Google- tai sähköpostin kautta. Cloudflare toimittaa kertakirjautumislinkit sähköpostiosoitteeseesi. Tallennamme tilitunnuksen, sähköpostin, hakemustiedot, suostumus- ja tarkistustietueen. Hyväksytyissä tarjouksissa näkyy yrityksen nimi, sijainti, verkkotunnus, alennus, kampanjakoodi, ehdot ja käytettävissä oleva määrä. Tallennamme yksittäiset kuponkitunnukset, tililinkit sekä vaatimus- ja lunastuspäivät uudelleenkäytön estämiseksi. Yritys voi tarkistaa kupongin näkemättä asiakkaan sähköpostia.",
+    "Kun vierailet",
+    "Sijoitetuille yrityksille Cloudflare-palvelu pyytää julkisen verkkosivuston otsikkoa, kuvausta ja kuvaa käyttämällä valittua sijoitusta ja verkkotunnusta. Selaimesi lataa esikatselun tämän palvelun kautta. Kortin valitseminen avaa yrityksen oman sivuston uudelle välilehdelle.",
+    "GitHub Pages isännöi sivustoa. Selaimesi tallentaa kielen, kirjautumisistunnon, esimerkkisetelit ja väliaikaiset tarjousluonnokset. QR-kuvat puretaan laitteellasi. Vain tositteen viite lähetetään tarkistettavaksi. Emme seuraa sinua mainonnan vuoksi.",
+    "Kysymyksiä ja pyyntöjä",
+    [
+      "Jos sinulla on kysyttävää tietosuojasta, tietojen poistamisesta tai hyvityspyynnöstä, lähetä sähköpostia ",
+      "topten.one.ch@gmail.com",
+      ". Sisällytä asiaankuuluva verkkotunnus ja tulostaulukko. Jätä korttitiedot pois."
+    ],
+    "Takaisin sijoituksiin",
+    "Käyttöehdot"
+  ],
+  "language": "Kieli"
+}

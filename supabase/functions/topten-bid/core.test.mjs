@@ -55,14 +55,19 @@ test("uses the TopTen wallet configuration and Stripe Tax address collection for
   assert.deepEqual(countries,checkout({board:"PW"}).shipping_address_collection.allowed_countries);
 });
 
-test("uses localized Checkout and fixed return destinations", () => {
-  for (const [lang, board] of [["en", "CH"], ["ro", "GLOBAL"]]) {
-    const params = checkout({ lang, board, success_url: "https://elsewhere.ch" });
+test("all 38 languages survive bid returns, including Stripe's browser fallback", () => {
+  const native = "en it ro es fr de pt zh ja ko ru ms vi th id tr bg cs hr da et fi el lv lt hu mt nl pl sk sl sv".split(" ");
+  const fallback = "ar hi sw bn ur ga".split(" ");
+  assert.equal(new Set([...native, ...fallback]).size, 38);
+  for (const lang of [...native, ...fallback]) {
+    const board = lang === "en" ? "CH" : "GLOBAL";
+    const params = checkout({ lang, board, locale: "auto", success_url: "https://elsewhere.ch", cancel_url: "https://elsewhere.ch" });
     const root = "https://topten.one/?lang=" + lang + "&board=" + board + "&payment=";
-    assert.equal(params.locale, lang);
+    assert.equal(params.locale, fallback.includes(lang) ? "auto" : lang);
     assert.equal(params.success_url, root + "success&session_id={CHECKOUT_SESSION_ID}");
     assert.equal(params.cancel_url, root + "cancelled");
-    assert.match(params.custom_text.submit.message, /topten\.one\.ch@gmail\.com/);
+    if (lang === "en" || lang === "ro") assert.match(params.custom_text.submit.message, /topten\.one\.ch@gmail\.com/);
+    else assert.equal(Object.hasOwn(params, "custom_text"), false);
   }
   assert.notEqual(checkout().custom_text.submit.message, checkout({ lang: "ro" }).custom_text.submit.message);
 });
@@ -109,7 +114,8 @@ test("validates name length, request shape, locale, board and UUID v4", () => {
   for (const value of [null, false, [], ""]) assert.throws(() => buildCheckout(value, product), TypeError);
   for (const changes of [
     { name: " " }, { name: "a".repeat(81) }, { name: "x\nY" }, { name: 2 },
-    { lang: "EN" }, { lang: "fr" }, { board: "ch" }, { board: "XX" }, { board: null },
+    { lang: "EN" }, { lang: "auto" }, { lang: "fr&board=GB" }, { lang: ["ro"] }, { lang: null },
+    { board: "ch" }, { board: "XX" }, { board: null },
     { requestId: requestId.replace("4095", "1095") }, { requestId: requestId.replace("b35c", "735c") },
   ]) assert.throws(() => checkout(changes), TypeError);
 });

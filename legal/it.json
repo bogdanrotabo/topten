@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Condizioni d'uso",
+    "Chiunque può pagare per promuovere un'attività su TopTen.one senza un account. Scegli una classifica, inserisci il nome dell'azienda e il sito web e controlla i dettagli prima di pagare.",
+    "Cosa ottieni per la tua offerta",
+    [
+      "Ogni offerta corrisponde a un singolo pagamento Stripe di ",
+      "$1–$9,999 USD",
+      ", inclusa qualsiasi imposta applicabile. Il limite si applica a ciascun pagamento. Puoi fare un'altra offerta e il totale può superare $9,999."
+    ],
+    "Ogni pagamento confermato aggiunge il suo intero valore al totale dell'azienda nella classifica selezionata. Un'offerta non garantisce né una posizione fissa né un posto nella Top 10.",
+    "Promuovimi · Abbonamento mensile",
+    "Il banner pubblicitario scorrevole mostra il nome della tua attività, la bandiera del paese e il logo del sito web o un'iniziale se il logo non è disponibile. La tua inserzione si collega al tuo sito web e appare in tutte le classifiche. Non cambia la tua classifica. Invia solo le informazioni che sei autorizzato a pubblicizzare.",
+    [
+      "Stripe addebita ",
+      "USD 9.99 ogni mese",
+      ", comprese le tasse applicabili, a partire dal momento del pagamento. L'abbonamento si rinnova automaticamente fino alla cancellazione. ",
+      "Gestisci o annulla il tuo abbonamento",
+      " con l'e-mail che hai utilizzato al momento del pagamento. Se annulli, la tua attività rimane visibile fino alla fine del periodo pagato. Se il rinnovo fallisce, la visibilità si interrompe allo scadere del periodo pagato."
+    ],
+    "Come funziona la classifica",
+    [
+      "Raggruppiamo le offerte per dominio del sito web. Ad esempio, ",
+      "www.velo.ch",
+      " e ",
+      "velo.ch",
+      " contano insieme. Ogni paese e la classifica globale hanno totali separati. Un'offerta $10 in Svizzera e un'offerta globale $5 contano come $10 in Svizzera e $5 a livello globale."
+    ],
+    "L'azienda con il totale più alto si classifica per prima. In caso di parità, l'azienda che ha raggiunto prima quel totale si classifica più in alto.",
+    "Cosa significa un elenco",
+    "La ragione sociale, il dominio e il totale sono pubblici. Manteniamo i nomi degli offerenti fuori dalla classifica. Stripe elabora i dettagli di pagamento. Un'offerta non ti dà alcun controllo su un profilo aziendale o l'autorità di emettere voucher per suo conto.",
+    "Offerte e buoni",
+    "Le offerte contrassegnate come \"Esempio\" sono simulazioni senza valore commerciale. Le offerte reali richiedono il consenso dell’azienda e una revisione dell’autorità del suo rappresentante. L'azienda emittente definisce lo sconto, i termini e la quantità. Richiedi un buono per account per offerta. Mostra il QR o il riferimento individuale prima di pagare. L'azienda emittente conferma l'utilizzo allo sportello.",
+    "Contatto e rimborsi",
+    [
+      "Rotabo in Svizzera gestisce il conto di pagamento. Per richiedere la rimozione dell'elenco o un rimborso, inviare un'e-mail a ",
+      "topten.one.ch@gmail.com",
+      ". Includi il dominio e la classifica. Per un rimborso, aggiungi la data e l'importo del pagamento. Mantieni i dettagli della carta fuori dal tuo messaggio."
+    ],
+    "Torna alla classifica",
+    "Privacy"
+  ],
+  "privacy": [
+    "Privacy",
+    [
+      "Puoi fare offerte senza un account TopTen.one. La classifica pubblica mostra ",
+      "nome dell'azienda, dominio del sito web e offerte totali in USD",
+      ". Non viene visualizzato chi ha pagato."
+    ],
+    "Pagamenti tramite Stripe",
+    "I pagamenti degli ospiti non sono anonimi per Stripe. Stripe raccoglie un indirizzo per calcolare le tasse per la promozione ed elabora il pagamento e i dettagli di contatto. Non viene spedita merce. TopTen.one non memorizza l'indirizzo nelle classifiche. Rotabo in Svizzera gestisce il conto di pagamento. TopTen.one non memorizza i dati della tua carta.",
+    "Ciò che registriamo",
+    "Per contare ogni pagamento una volta, calcolare le classifiche e cercare un pagamento quando ci contatti, utilizziamo Supabase per memorizzare l'ID sessione Stripe, l'ID richiesta, la classifica, il nome dell'azienda, il dominio, l'importo completo in centesimi statunitensi e la data.",
+    "Pubblicità mensile",
+    "Stripe gestisce il tuo abbonamento e la tua email di fatturazione. Per visualizzare le promozioni a pagamento, memorizziamo gli ID evento e abbonamento Stripe, i periodi di pagamento, il nome dell'azienda, il dominio del sito web e il Paese in Supabase. Il banner pubblicitario mostra pubblicamente il nome dell'azienda, il collegamento al sito Web, la bandiera del paese e un logo recuperato dal sito Web tramite Cloudflare quando disponibile.",
+    "Conti aziendali e voucher",
+    "Supabase gestisce l'accesso tramite Google o email. Cloudflare fornisce collegamenti di accesso una tantum al tuo indirizzo email. Memorizziamo l'ID dell'account, l'e-mail, i dettagli della domanda, il consenso e il record di revisione. Le offerte approvate mostrano il nome dell'azienda, l'ubicazione, il dominio, lo sconto, il codice della campagna, i termini e la quantità disponibile. Memorizziamo gli ID voucher individuali, i collegamenti agli account e le date di richiesta e riscatto per impedirne il riutilizzo. L'azienda può controllare un voucher senza vedere l'e-mail del cliente.",
+    "Quando visiti",
+    "Per le aziende classificate, un servizio Cloudflare richiede il titolo, la descrizione e l'immagine del sito web pubblico utilizzando la classifica e il dominio selezionati. Il tuo browser carica l'anteprima tramite questo servizio. Selezionando la scheda si apre il sito dell'azienda in una nuova scheda.",
+    "GitHub Pages ospita il sito. Il tuo browser memorizza la tua lingua, la sessione di accesso, i voucher di esempio e le bozze di offerte temporanee. Le foto QR vengono decodificate sul tuo dispositivo. Per il controllo viene inviato solo il riferimento del voucher. Non ti tracciamo per la pubblicità.",
+    "Domande e richieste",
+    [
+      "Per domande sulla privacy, rimozioni di elenchi o richieste di rimborso, inviare un'e-mail a ",
+      "topten.one.ch@gmail.com",
+      ". Includi il dominio e la classifica pertinenti. Si prega di tralasciare i dettagli della carta."
+    ],
+    "Torna alla classifica",
+    "Condizioni d'uso"
+  ],
+  "language": "Lingua"
+}

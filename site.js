@@ -26,22 +26,45 @@ Object.assign(ro,{
  howVoucherText:"Alege o ofertă și conectează-te ca să obții voucherul. Arată la casă codul QR sau seria unică. Magazinul verifică voucherul și confirmă folosirea o singură dată. Ofertele marcate „Exemplu” sunt demonstrative."
 });
 const field=$("form").elements;
-let saved;
-try{saved=localStorage.getItem("tt-lang")}catch{}
-let lang=(params.get("lang")||saved)==="ro"?"ro":"en";
+let lang="en",dictionary={},languageRequest=0,explicitLanguage=TTLocale.valid(params.get("lang"));
+function regionNames(){
+ return dictionary.regions?{of:code=>dictionary.regions[code]}:new Intl.DisplayNames([lang],{type:"region"});
+}
+const options=Object.entries(TTLocale.languages).map(([code,name])=>new Option(name,code));
+$("lang").replaceChildren(new Option("Automatic",""),...options);
+const ui=(en,roText)=>lang==="ro"?(roText??en):(dictionary[en]??en);
+async function setLanguage(selection,remember=false){
+ const n=++languageRequest;
+ const code=await selection;
+ let strings={};
+ if(code!=="en"&&code!=="ro"){
+   try{
+     const resp=await fetch("/locales/"+code+".json?v=1",{signal:AbortSignal.timeout(7000)});
+     if(!resp.ok)throw Error();
+     strings=await resp.json();
+   }catch{
+     if(n!==languageRequest)return false;
+     $("lang").value=lang;
+     return false;
+   }
+ }
+ if(n!==languageRequest)return false;
+ if(remember)TTLocale.save(code);
+ lang=code;dictionary=strings;
+ return true;
+}
 let board=codes.includes(params.get("board"))?params.get("board"):"GLOBAL";
 let result=params.get("payment"),receipt=params.get("session_id"),tries=0,sequence=0;
 let rows=[],ready=null,confirmed=false,timer,requestId;
-const tr=k=>lang==="ro"?ro[k]:english[k];
+const tr=k=>ui(english[k],ro[k]);
 function note(key){$("note").hidden=!key;$("note").textContent=key?tr(key):""}
-function link(){history.replaceState(null,"",shareData().url);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
+function link(){history.replaceState(null,"",new URL(shareData().url).search);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
 const shareBar=$("shareBar"),manual=shareBar.querySelector("[data-share-manual]");
 function shareData(){
  const url=new URL(document.querySelector('meta[property="og:url"]').content);
- if(lang!=="en"||board!=="GLOBAL"){
-   url.searchParams.set("lang",lang);url.searchParams.set("board",board);
- }
- const text=lang==="ro"?"Descoperă firme și vouchere în Top 10.":"Discover businesses and vouchers in the Top 10.";
+ if(explicitLanguage&&(lang!=="en"||board!=="GLOBAL"))url.searchParams.set("lang",lang);
+ if(board!=="GLOBAL"||url.searchParams.has("lang"))url.searchParams.set("board",board);
+ const text=ui("Discover businesses and vouchers in the Top 10.","Descoperă firme și vouchere în Top 10.");
  return {title:document.title,text,url:url.href};
 }
 function shareLinks(){
@@ -76,9 +99,15 @@ const sheet=shareBar.querySelector("[data-share-sheet]");
 sheet.hidden=!navigator.share;
 sheet.onclick=async()=>{try{await navigator.share(shareData())}catch(e){if(e.name!=="AbortError")selectShareUrl()}};
 function translate(){
- document.documentElement.lang=lang;$("lang").value=lang;
+ document.documentElement.lang=lang;document.documentElement.dir=TTLocale.direction(lang);
+ $("lang").value=lang;$("lang").options[0].text=ui("Automatic","Automat");
+ $("lang").title=TTLocale.languages[lang];
+ $("lang").setAttribute("aria-label",ui("Language","Limbă"));
+ $("country").setAttribute("aria-label",tr("country"));
+ $("offers").setAttribute("aria-label",ui("Offers","Oferte"));
+ document.querySelectorAll(".x").forEach(x=>x.setAttribute("aria-label",ui("Close","Închide")));
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));
- const names=new Intl.DisplayNames([lang],{type:"region"});
+ const names=regionNames();
  const list=codes.map(c=>[names.of(c),c]).sort((a,b)=>a[0].localeCompare(b[0],lang));
  $("country").replaceChildren(new Option(tr("country"),""),new Option(tr("world"),"GLOBAL"));$("country").options[0].disabled=true;
  field.board.replaceChildren(new Option(tr("world"),"GLOBAL"));
@@ -91,23 +120,31 @@ function translate(){
  $("title").textContent=global?tr("global"):tr("countryRank")+" · "+names.of(board);
  document.title="TopTen.one · "+$("title").textContent;
  const nation=global?"":names.of(board);
- $("cta").textContent=global?tr("placeGlobal"):board==="CH"?(lang==="ro"?"Licitează în Elveția":"Bid in Switzerland"):tr("local");
- $("heroFirst").textContent=global?(lang==="ro"?"Top 10":"Global"):(lang==="ro"?"Top 10":board==="CH"?"Switzerland’s":nation);
- $("heroLast").textContent=lang==="ro"?(global?"mondial":nation):"Top 10";
+ $("cta").textContent=global?tr("placeGlobal"):board==="CH"?ui("Bid in Switzerland","Licitează în Elveția"):tr("local");
+ $("heroFirst").textContent=global?(lang==="ro"?"Top 10":tr("world")):(lang==="ro"?"Top 10":board==="CH"&&lang==="en"?"Switzerland’s":nation);
+ $("heroLast").textContent=lang==="ro"?(global?"mondial":nation):tr("countryRank");
+ if(global&&lang!=="en"&&lang!=="ro"){
+   const title=tr("global"),top=tr("countryRank");
+   const at=title.toLocaleLowerCase(lang).indexOf(top.toLocaleLowerCase(lang));
+   if(at>=0){
+     $("heroFirst").textContent=at===0?top:title.slice(0,at).trim();
+     $("heroLast").textContent=at===0?title.slice(top.length).trim():top;
+   }
+ }
  const hero=document.querySelector(".hero");
  hero.classList.toggle("swissArt",board==="CH");hero.classList.toggle("national",!global);
  const len=Math.max($("heroFirst").textContent.length,$("heroLast").textContent.length);
  hero.classList.toggle("mediumName",len>=8);hero.classList.toggle("longName",len>13);hero.classList.toggle("longestName",len>20);
  window.renderTopOffers?.();
  window.translatePromotion?.();
- field.amount.placeholder=lang==="ro"?"1 – 9.999":"1 – 9,999";
+ field.amount.placeholder="1 – "+(9999).toLocaleString(lang);
  link();shareLinks();
 }
 function el(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function businessLink(domain){
  const a=el("a",domain);
  a.href="https://"+domain;a.target="_blank";a.rel="noopener noreferrer sponsored nofollow";
- a.setAttribute("aria-label",(lang==="ro"?"Deschide site-ul ":"Visit ")+domain+(lang==="ro"?" într-o filă nouă":" in a new tab"));
+ a.setAttribute("aria-label",ui("Visit","Deschide site-ul")+" "+domain+" "+ui("in a new tab","într-o filă nouă"));
  return a;
 }
 const previews=new Map();
@@ -147,7 +184,7 @@ function sitePreview(r,photo,title){
 }
 function paint(){
  const body=$("rows");body.replaceChildren();
- const money=new Intl.NumberFormat(lang==="ro"?"ro-RO":"en-US",{style:"currency",currency:"USD",currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:2});
+ const money=new Intl.NumberFormat(lang==="en"?"en-US":lang,{style:"currency",currency:"USD",currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:2});
  for(let i=0;i<10;i++){
    const r=rows[i];const line=el("div",null,"row"),biz=el("div",null,"biz");
    if(r){
@@ -186,7 +223,12 @@ async function load(){
 function choose(c){rows=[];previews.clear();board=c;result=null;receipt=null;tries=0;note(null);translate();load()}
 $("world").onclick=()=>choose("GLOBAL");
 $("country").onchange=e=>choose(e.target.value);
-$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("tt-lang",lang)}catch{}translate();load()};
+$("lang").onchange=async e=>{
+ const code=e.target.value;
+ explicitLanguage=!!code;
+ if(!code)TTLocale.save("");
+ if(await setLanguage(code||TTLocale.detect(),!!code)){translate();load()}
+};
 function start(row){
  $("form").reset();field.board.value=board;
  field.company.value=row?.company||"";field.website.value=row?.domain||"";
@@ -214,4 +256,6 @@ $("form").onsubmit=async e=>{
 };
 window.initialTopTenView=location.hash.slice(1);
 const deep=location.hash==="#bid";
-translate();load();if(deep)start();
+window.ttReady=setLanguage(TTLocale.initial()).then(()=>{
+ translate();load();if(deep)start()
+});

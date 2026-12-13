@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Felhasználási feltételek",
+    "Bárki fizethet egy vállalkozás reklámozásáért a TopTen.one-on fiók nélkül. Válasszon egy ranglistát, írja be a vállalkozás nevét és webhelyét, és ellenőrizze a részleteket, mielőtt fizet.",
+    "Amit az ajánlatért kap",
+    [
+      "Minden ajánlat egyetlen Stripe-befizetés ",
+      "$1–$9,999 USD",
+      " összegben, beleértve a vonatkozó adókat. A limit minden fizetésre vonatkozik. Újra licitálhat, és a végösszeg meghaladhatja az $9,999-t."
+    ],
+    "Minden egyes visszaigazolt kifizetés hozzáadja a teljes értékét a vállalkozás teljes értékéhez a kiválasztott ranglistán. A licit nem garantál sem fix pozíciót, sem helyet a Top 10-ben.",
+    "Promotáljon engem · Havi előfizetés",
+    "A görgető reklámszalag megjeleníti a vállalkozás nevét, az ország zászlóját és a webhely logóját, vagy egy kezdőbetűt, ha az embléma nem érhető el. Az adatlap az Ön webhelyére mutat, és minden rangsorban megjelenik. Ez nem változtat a rangsoron. Csak olyan információkat adjon meg, amelyekre jogosult a hirdetésre.",
+    [
+      "Stripe díjak ",
+      "USD 9.99 havonta",
+      ", beleértve a vonatkozó adókat is, a fizetéstől kezdődően. Az előfizetés automatikusan megújul a lemondásig. ",
+      "Előfizetés kezelése vagy lemondása",
+      " a fizetéskor használt e-mail-címmel. Ha lemond, vállalkozása a fizetett időszak végéig látható marad. Ha a megújítás sikertelen, a láthatóság leáll a fizetett időszak végén."
+    ],
+    "Hogyan működik a rangsor",
+    [
+      "Az ajánlatokat webhelydomain szerint csoportosítjuk. Például a ",
+      "www.velo.ch",
+      " és a ",
+      "velo.ch",
+      " együtt számítanak. Minden országnak és a globális ranglistának külön összesítése van. Egy $10 ajánlat Svájcban és egy $5 globális ajánlat $10-nek számít Svájcban és $5 globálisan."
+    ],
+    "Az első helyen a legmagasabb összértéket elérő vállalkozás áll. Döntetlen esetén az a vállalkozás áll előrébb, amelyik korábban elérte ezt a teljes összeget.",
+    "Mit jelent a listázás",
+    "A vállalkozás neve, domainje és végösszege nyilvános. A licitálók nevét a ranglistán nem tüntetjük fel. A Stripe feldolgozza a fizetési részleteket. Az ajánlat nem ad ellenőrzést az üzleti profil felett, és nem ad felhatalmazást utalványok kiállítására a nevében.",
+    "Ajánlatok és utalványok",
+    "A „Példa” megjelölésű ajánlatok kereskedelmi érték nélküli szimulációk. A valódi ajánlatokhoz a vállalkozás beleegyezése és képviselője jogkörének felülvizsgálata szükséges. A kibocsátó vállalkozás határozza meg a kedvezményt, a feltételeket és a mennyiséget. Igényeljen egy utalványt fiókonként ajánlatonként. Fizetés előtt mutassa meg az egyedi QR-kódot vagy referenciát. A kibocsátó vállalkozás a pultnál igazolja a használatot.",
+    "Kapcsolatfelvétel és visszatérítés",
+    [
+      "A svájci Rotabo kezeli a fizetési számlát. Az adatlap eltávolításának vagy visszatérítésének kéréséhez írjon e-mailt a ",
+      "topten.one.ch@gmail.com",
+      " címre. Tartalmazza a domaint és a ranglistát. Visszatérítéshez adja meg a fizetés dátumát és összegét. Tartsa távol a kártyaadatokat az üzenetből."
+    ],
+    "Vissza a rangsorhoz",
+    "Adatvédelem"
+  ],
+  "privacy": [
+    "Adatvédelem",
+    [
+      "TopTen.one fiók nélkül is licitálhat. A nyilvános ranglistán a ",
+      "cégnév, webhelydomain és az összes ajánlat USD-ben",
+      " látható. Nem jelenik meg, hogy ki fizetett."
+    ],
+    "Fizetések a Stripe szolgáltatáson keresztül",
+    "A vendégfizetések nem névtelenek a Stripe számára. A Stripe címet gyűjt a promóciós adók kiszámításához, és feldolgozza az Ön fizetési és elérhetőségi adatait. Nem szállítanak árut. A TopTen.one nem tárolja a címet a rangsorban. A svájci Rotabo kezeli a fizetési számlát. A TopTen.one nem tárolja a kártyaadatait.",
+    "Amit rögzítünk",
+    "Az egyes kifizetések egyszeri megszámlálásához, a rangsorok kiszámításához és a kifizetés megkereséséhez, amikor kapcsolatba lép velünk, a Supabase fájlt használjuk a Stripe munkamenet-azonosító, a kérelem azonosítója, a ranglista, a cégnév, a domain, a teljes összeg amerikai centben és a dátum tárolására.",
+    "Havi reklám",
+    "A Stripe kezeli előfizetési és számlázási e-mailjeit. A fizetett promóciók megjelenítéséhez a Supabase fájlban tároljuk a Stripe esemény- és előfizetés-azonosítókat, fizetési időszakokat, valamint a vállalkozás nevét, a webhely domainjét és az országot. A hirdetési szalaghirdetés nyilvánosan megjeleníti a vállalkozás nevét, a webhely linkjét, az ország zászlóját és a webhelyről a Cloudflare webhelyen keresztül letöltött logót, ha elérhető.",
+    "Üzleti számlák és utalványok",
+    "A Supabase kezeli a Google vagy e-mailen keresztüli bejelentkezést. A Cloudflare egyszeri bejelentkezési linkeket szállít az Ön e-mail címére. Tároljuk a fiókazonosítót, az e-mail-címet, a jelentkezés részleteit, a hozzájárulást és a felülvizsgálati jegyzőkönyvet. A jóváhagyott ajánlatok tartalmazzák a vállalkozás nevét, helyét, domainjét, kedvezményét, kampánykódját, feltételeit és a rendelkezésre álló mennyiséget. Tároljuk az egyedi utalványazonosítókat, fióklinkeket, valamint az igénylési és beváltási dátumokat, hogy megakadályozzuk az újrafelhasználást. A vállalkozás ellenőrizheti az utalványt anélkül, hogy látná az ügyfél e-mail-címét.",
+    "Amikor meglátogatod",
+    "A rangsorolt vállalkozások esetében a Cloudflare szolgáltatás a nyilvános webhely címét, leírását és képét kéri a kiválasztott rangsor és domain használatával. A böngészője ezen a szolgáltatáson keresztül tölti be az előnézetet. A kártya kiválasztása új lapon nyitja meg a vállalkozás saját webhelyét.",
+    "A GitHub Pages tárolja a webhelyet. Böngészője tárolja a nyelvet, a bejelentkezési munkamenetet, a példa utalványokat és az ideiglenes ajánlatvázlatokat. A QR-fotók dekódolása az eszközön történik. Csak az utalvány hivatkozását küldjük el ellenőrzésre. Nem követjük Önt reklámozás miatt.",
+    "Kérdések és kérések",
+    [
+      "Adatvédelmi kérdésekkel, listák eltávolításával vagy visszatérítési kérelmekkel kapcsolatban írjon e-mailt a ",
+      "topten.one.ch@gmail.com",
+      " címre. Tartalmazza a megfelelő domaint és a ranglistát. Kérjük, hagyja ki a kártya adatait."
+    ],
+    "Vissza a rangsorhoz",
+    "Felhasználási feltételek"
+  ],
+  "language": "Nyelv"
+}

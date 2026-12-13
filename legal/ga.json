@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Téarmaí úsáide",
+    "Is féidir le duine ar bith íoc as gnó a chur chun cinn ar TopTen.one gan cuntas. Roghnaigh clár ceannairí, cuir isteach ainm an ghnó agus an suíomh Gréasáin, agus seiceáil na sonraí sula n-íocann tú.",
+    "Cad a fhaigheann tú as do thairiscint",
+    [
+      "Is íocaíocht aonair Stripe de ",
+      "$1–$9,999 USD",
+      " í gach tairiscint, lena n-áirítear aon cháin is infheidhme. Baineann an teorainn le gach íocaíocht. Is féidir leat tairiscint a dhéanamh arís, agus is féidir leis an iomlán dul thar $9,999."
+    ],
+    "Cuireann gach íocaíocht dheimhnithe a luach iomlán le hiomlán an ghnó ar an gclár ceannairí roghnaithe. Ní ráthaíonn tairiscint suíomh seasta ná áit sa 10 Barr.",
+    "Cuir chun cinn mé · Síntiús míosúil",
+    "Taispeánann an bhratach fógraíochta scrollaithe ainm do ghnó, bratach tíre agus lógó do shuíomh Gréasáin, nó ceannlitir mura bhfuil an lógó ar fáil. Nascann do liostú le do shuíomh Gréasáin agus feictear é thar gach rangú. Ní athraíonn sé do rangú. Ná cuir isteach ach faisnéis a bhfuil cead agat a fhógairt.",
+    [
+      "Muirir Stripe ",
+      "USD 9.99 gach mí",
+      ", lena n-áirítear cánacha is infheidhme, ag tosú ag an tseiceáil amach. Déantar an síntiús a athnuachan go huathoibríoch go dtí go gcuirfear ar ceal é. ",
+      "Bainistigh nó cealaigh do shíntiús",
+      " leis an ríomhphost a d'úsáid tú ag an tseiceáil amach. Má chuireann tú ar ceal, fanfaidh do ghnó le feiceáil go dtí deireadh na tréimhse íoctha. Má theipeann ar athnuachan, stopann an infheictheacht nuair a thagann deireadh leis an tréimhse íoctha."
+    ],
+    "Conas a oibríonn na rátálacha",
+    [
+      "Déanaimid tairiscintí a ghrúpáil de réir fearainn an tsuímh Ghréasáin. Mar shampla, déantar ",
+      "www.velo.ch",
+      " agus ",
+      "velo.ch",
+      " a chomhaireamh le chéile. Tá iomláin ar leith ag gach tír agus ag an gclár ceannairí domhanda. Áirítear tairiscint $10 san Eilvéis agus tairiscint dhomhanda $5 mar $10 san Eilvéis agus $5 ar fud an domhain."
+    ],
+    "Is é an gnó a bhfuil an t-iomlán is airde aige ar dtús. I gcás comhionannas vótaí, is airde an gnó a bhain an t-iomlán sin amach níos luaithe.",
+    "Cad a chiallaíonn liostú",
+    "Tá an t-ainm gnó, an fearann agus an t-iomlán poiblí. Coinneoimid ainmneacha tairgeoirí den chlár ceannairí. Próiseálann Stripe sonraí íocaíochta. Ní thugann tairiscint aon smacht duit ar phróifíl ghnó nó údarás chun dearbháin a eisiúint thar a cheann.",
+    "Tairiscintí agus dearbháin",
+    "Insamhaltaí gan luach tráchtála iad tairiscintí marcáilte “Sampla”. Teastaíonn toiliú an ghnólachta agus athbhreithniú ar údarás a ionadaí le haghaidh tairiscintí réadúla. Sainmhíníonn an gnó eisiúna an lascaine, téarmaí agus cainníocht. Éiligh dearbhán amháin in aghaidh an chuntais in aghaidh na tairisceana. Taispeáin an QR aonair nó an tagairt roimh íoc. Deimhníonn an gnó eisiúna úsáid ag an gcuntar.",
+    "Déan teagmháil agus aisíocaíochtaí",
+    [
+      "Feidhmíonn Rotabo san Eilvéis an cuntas íocaíochta. Chun baint liostála nó aisíocaíocht a iarraidh, seol ríomhphost chuig ",
+      "topten.one.ch@gmail.com",
+      ". Cuir an fearann ​​agus an clár ceannairí san áireamh. Le haghaidh aisíocaíocht, cuir an dáta íocaíochta agus méid. Coinnigh sonraí cártaí amach as do theachtaireacht."
+    ],
+    "Ar ais go rátálacha",
+    "Príobháideacht"
+  ],
+  "privacy": [
+    "Príobháideacht",
+    [
+      "Is féidir leat tairiscint a dhéanamh gan cuntas TopTen.one. Taispeánann an clár ceannairí poiblí an ",
+      "ainm gnó, fearann ​​an tsuímh Ghréasáin agus iomlán na dtairiscintí i USD",
+      ". Ní thaispeánann sé cé a d'íoc."
+    ],
+    "Íocaíochtaí trí Stripe",
+    "Níl íocaíochtaí aoi gan ainm do Stripe. Bailíonn Stripe seoladh chun cánacha a ríomh le haghaidh ardú céime agus próiseálann sé d’íocaíocht agus sonraí teagmhála. Ní sheoltar aon earraí. Ní stórálann TopTen.one an seoladh sna rátálacha. Feidhmíonn Rotabo san Eilvéis an cuntas íocaíochta. Ní stórálann TopTen.one sonraí do chárta.",
+    "Cad a thaifeadann muid",
+    "Chun gach íocaíocht a chomhaireamh uair amháin, rátálacha a ríomh agus íocaíocht a lorg nuair a dhéanann tú teagmháil linn, bainimid úsáid as Supabase chun ID an tseisiúin Stripe a stóráil, ID iarratais, clár ceannaire, ainm gnó, fearann, méid iomlán i gcent SAM agus dáta.",
+    "Fógraíocht mhíosúil",
+    "Bainistíonn Stripe do ríomhphost síntiús agus billeála. Chun promóisin íoctha a thaispeáint, stórálaimid aitheantas imeachtaí agus síntiúis Stripe, tréimhsí íocaíochta, agus ainm an ghnó, fearann ​​an tsuímh Ghréasáin agus an tír in Supabase. Taispeánann an bhratach fógraíochta go poiblí ainm an ghnó, nasc an tsuímh Ghréasáin, bratach na tíre agus lógó a fuarthas ón suíomh Gréasáin trí Cloudflare nuair a bhíonn sé ar fáil.",
+    "Cuntais ghnó agus dearbháin",
+    "Láimhseálann Supabase síniú isteach trí Google nó ríomhphost. Soláthraíonn Cloudflare naisc síniú isteach aonuaire chuig do sheoladh ríomhphoist. Stórálaimid ID an chuntais, an ríomhphost, sonraí an iarratais, an taifead toilithe agus athbhreithnithe. Léiríonn tairiscintí ceadaithe ainm an ghnó, an suíomh, an fearann, an lascaine, an cód feachtais, na téarmaí agus an chainníocht atá ar fáil. Stórálaimid aitheantas dearbhán aonair, naisc chuntais agus dátaí éilimh agus fuascailte chun athúsáid a chosc. Is féidir leis an ngnó dearbhán a sheiceáil gan ríomhphost an chustaiméara a fheiceáil.",
+    "Nuair a thugann tú cuairt",
+    "I gcás gnólachtaí rangaithe, iarrann seirbhís Cloudflare teideal, tuairisc agus íomhá an tsuímh Ghréasáin phoiblí ag baint úsáide as an rangú agus an fearann roghnaithe. Lódálann do bhrabhsálaí an réamhamharc tríd an tseirbhís seo. Má roghnaíonn tú an cárta osclaíonn sé suíomh an ghnólachta féin i gcluaisín nua.",
+    "GitHub Pages ina hóstach ar an suíomh. Stórálann do bhrabhsálaí do theanga, seisiún sínithe isteach, dearbháin shamplacha agus dréachtaí tairiscint shealadacha. Díchódaítear grianghraif QR ar do ghléas. Ní sheoltar ach an teistiméireacht dearbhán lena sheiceáil. Ní dhéanaimid tú a rianú le haghaidh fógraíochta.",
+    "Ceisteanna agus iarratais",
+    [
+      "Le haghaidh ceisteanna príobháideachais, liostaí aistrithe nó iarratais ar aisíocaíocht, seol ríomhphost chuig ",
+      "topten.one.ch@gmail.com",
+      ". Cuir an fearann ​​agus an clár ceannairí ábhartha san áireamh. Fág amach sonraí an chárta le do thoil."
+    ],
+    "Ar ais go rátálacha",
+    "Téarmaí úsáide"
+  ],
+  "language": "Teanga"
+}

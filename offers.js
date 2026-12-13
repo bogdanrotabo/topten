@@ -1,6 +1,6 @@
 "use strict";
 (() => {
- const T=(en,ro)=>lang==="ro"?ro:en;
+ const T=ui;
  const dialog=$("sample");
  const stores={
   alpen:{name:"Alpen Studio",market:"CH",city:"Bern",code:"ALPEN25",pct:25,amount:120,id:"615 825",desc:["25% off selected outdoor clothing.","25% reducere la articolele outdoor selectate."],item:["Outdoor jacket","Jachetă outdoor"]},
@@ -14,8 +14,8 @@
  let wallet={};
  try{const stored=JSON.parse(localStorage.getItem(cacheKey));if(stored&&typeof stored==="object")wallet=stored}catch{}
  function save(id,v){if(v)wallet[id]=v;else delete wallet[id];try{localStorage.setItem(cacheKey,JSON.stringify(wallet))}catch{}}
- const countryName=code=>new Intl.DisplayNames([lang],{type:"region"}).of(code);
- const txt=a=>a[lang==="ro"?1:0];
+ const countryName=code=>regionNames().of(code);
+ const txt=a=>T(...a);
  function btn(text,act,cls="action"){const b=el("button",text,cls);b.type="button";b.onclick=act;return b}
  function photo(id,demo=false){
    const f=el("span",null,"shop-photo "+(id==="velo"&&board==="CH"?"veloch":id));
@@ -53,7 +53,7 @@
    body.append(disclaimer(),textButton(T("Create an offer for your business","Creează o ofertă pentru firma ta"),()=>{dialog.close();window.ttBusiness.open("business")}),textButton(T("Explore examples","Vezi exemplele"),examples));
  }
  function totals(body,s){
-   const format=n=>"CHF "+n.toFixed(2).replace(".",lang==="ro"?",":".");
+   const format=n=>"CHF "+n.toLocaleString(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
    const discount=s.amount*s.pct/100;
    body.append(line(txt(s.item),format(s.amount)),line(s.code+" · "+s.pct+"%","−"+format(discount)),line(T("Total after discount","Total cu reducere"),format(s.amount-discount),true));
  }
@@ -225,9 +225,11 @@
  $("demoList").onclick=examples;
  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>window.ttBusiness.open(b.dataset.view));
  const deep=window.initialTopTenView;
- render();
+ window.ttReady.then(()=>{
+ if(!generation)render();
  if(Object.hasOwn(stores,deep))profile(deep);
  else if(["business","wallet","scan"].includes(deep))window.ttBusiness.open(deep);
  else if(deep==="examples")examples();
  window.ttAuth.resume();
+ });
 })();

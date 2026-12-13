@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Syarat penggunaan",
+    "Sesiapa sahaja boleh membayar untuk mempromosikan perniagaan di TopTen.one tanpa akaun. Pilih papan pendahulu, masukkan nama perniagaan dan tapak web, dan semak butiran sebelum anda membayar.",
+    "Apa yang anda dapat untuk bida anda",
+    [
+      "Setiap bida ialah pembayaran Stripe tunggal ",
+      "$1–$9,999 USD",
+      ", termasuk sebarang cukai yang berkenaan. Had dikenakan pada setiap pembayaran. Anda boleh membida sekali lagi dan jumlahnya boleh melebihi $9,999."
+    ],
+    "Setiap pembayaran yang disahkan menambah nilai penuhnya kepada jumlah perniagaan pada papan pendahulu yang dipilih. Tawaran tidak menjamin kedudukan tetap mahupun tempat dalam 10 Teratas.",
+    "Promosikan saya · Langganan bulanan",
+    "Sepanduk pengiklanan menatal memaparkan nama perniagaan anda, bendera negara dan logo tapak web, atau parap jika logo tidak tersedia. Penyenaraian anda memaut ke tapak web anda dan muncul merentas semua kedudukan. Ia tidak mengubah kedudukan anda. Serahkan hanya maklumat yang anda mempunyai kebenaran untuk mengiklankan.",
+    [
+      "Caj Stripe ",
+      "USD 9.99 setiap bulan",
+      ", termasuk cukai yang dikenakan, bermula semasa pembayaran. Langganan diperbaharui secara automatik sehingga dibatalkan. ",
+      "Urus atau batalkan langganan anda",
+      " dengan e-mel yang anda gunakan semasa membuat pembayaran. Jika anda membatalkan, perniagaan anda kekal kelihatan sehingga akhir tempoh berbayar. Jika pembaharuan gagal, keterlihatan berhenti apabila tempoh berbayar tamat."
+    ],
+    "Bagaimana kedudukan berfungsi",
+    [
+      "Kami mengumpulkan bida mengikut domain tapak web. Contohnya, ",
+      "www.velo.ch",
+      " dan ",
+      "velo.ch",
+      " mengira bersama. Setiap negara dan papan pendahulu global mempunyai jumlah yang berasingan. Bida $10 di Switzerland dan bidaan global $5 dikira sebagai $10 di Switzerland dan $5 di peringkat global."
+    ],
+    "Perniagaan dengan jumlah tertinggi menduduki tempat pertama. Sekiranya seri, perniagaan yang mencapai jumlah itu lebih awal mendapat kedudukan lebih tinggi.",
+    "Apakah maksud penyenaraian",
+    "Nama perniagaan, domain dan jumlah adalah awam. Kami menyimpan nama pembida daripada papan pendahulu. Stripe memproses butiran pembayaran. Bidaan tidak memberi anda kawalan ke atas profil perniagaan atau kuasa untuk mengeluarkan baucar bagi pihaknya.",
+    "Tawaran dan baucar",
+    "Tawaran bertanda \"Contoh\" ialah simulasi tanpa nilai komersial. Tawaran sebenar memerlukan persetujuan perniagaan dan semakan kuasa wakilnya. Perniagaan yang mengeluarkan mentakrifkan diskaun, terma dan kuantiti. Tuntut satu baucar bagi setiap akaun bagi setiap tawaran. Tunjukkan QR atau rujukan individu sebelum membayar. Perniagaan yang mengeluarkan mengesahkan penggunaan di kaunter.",
+    "Hubungi dan bayaran balik",
+    [
+      "Rotabo di Switzerland mengendalikan akaun pembayaran. Untuk meminta pengalihan keluar penyenaraian atau bayaran balik, e-mel ",
+      "topten.one.ch@gmail.com",
+      ". Sertakan domain dan papan pendahulu. Untuk bayaran balik, tambah tarikh dan amaun pembayaran. Jauhkan butiran kad daripada mesej anda."
+    ],
+    "Kembali ke ranking",
+    "Privasi"
+  ],
+  "privacy": [
+    "Privasi",
+    [
+      "Anda boleh membida tanpa akaun TopTen.one. Papan pendahulu awam menunjukkan ",
+      "nama perniagaan, domain tapak web dan jumlah bida dalam USD",
+      ". Ia tidak memaparkan siapa yang membayar."
+    ],
+    "Pembayaran melalui Stripe",
+    "Bayaran tetamu bukan awanama kepada Stripe. Stripe mengumpulkan alamat untuk mengira cukai untuk promosi dan memproses butiran pembayaran dan hubungan anda. Tiada barang dihantar. TopTen.one tidak menyimpan alamat dalam kedudukan. Rotabo di Switzerland mengendalikan akaun pembayaran. TopTen.one tidak menyimpan butiran kad anda.",
+    "Apa yang kita rakam",
+    "Untuk mengira setiap pembayaran sekali, kira kedudukan dan cari pembayaran apabila anda menghubungi kami, kami menggunakan Supabase untuk menyimpan ID sesi Stripe, ID permintaan, papan pendahulu, nama perniagaan, domain, jumlah penuh dalam sen dan tarikh AS.",
+    "Pengiklanan bulanan",
+    "Stripe mengurus langganan dan e-mel pengebilan anda. Untuk memaparkan promosi berbayar, kami menyimpan ID acara dan langganan Stripe, tempoh pembayaran dan nama perniagaan, domain tapak web dan negara dalam Supabase. Sepanduk pengiklanan secara terbuka memaparkan nama perniagaan, pautan tapak web, bendera negara dan logo yang diambil daripada tapak web melalui Cloudflare apabila tersedia.",
+    "Akaun perniagaan dan baucar",
+    "Supabase mengendalikan log masuk melalui Google atau e-mel. Cloudflare menghantar pautan log masuk sekali ke alamat e-mel anda. Kami menyimpan ID akaun, e-mel, butiran permohonan, persetujuan dan rekod semakan. Tawaran yang diluluskan memaparkan nama perniagaan, lokasi, domain, diskaun, kod kempen, syarat dan kuantiti yang tersedia. Kami menyimpan ID baucar individu, pautan akaun dan tarikh tuntutan dan penebusan untuk mengelakkan penggunaan semula. Perniagaan boleh menyemak baucar tanpa melihat e-mel pelanggan.",
+    "Apabila anda melawat",
+    "Untuk perniagaan berperingkat, perkhidmatan Cloudflare meminta tajuk, penerangan dan imej tapak web awam menggunakan kedudukan dan domain yang dipilih. Penyemak imbas anda memuatkan pratonton melalui perkhidmatan ini. Memilih kad membuka tapak perniagaan sendiri dalam tab baharu.",
+    "GitHub Pages mengehoskan tapak. Penyemak imbas anda menyimpan bahasa anda, sesi log masuk, baucar contoh dan draf tawaran sementara. Foto QR dinyahkod pada peranti anda. Hanya rujukan baucar dihantar untuk semakan. Kami tidak menjejaki anda untuk pengiklanan.",
+    "Soalan dan permintaan",
+    [
+      "Untuk soalan privasi, penyenaraian pengalihan keluar atau permintaan bayaran balik, e-mel ",
+      "topten.one.ch@gmail.com",
+      ". Sertakan domain dan papan pendahulu yang berkaitan. Sila tinggalkan butiran kad."
+    ],
+    "Kembali ke ranking",
+    "Syarat penggunaan"
+  ],
+  "language": "Bahasa"
+}

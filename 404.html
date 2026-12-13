@@ -1,1 +1,17 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TopTen.one · 404</title><link href="/site.css" rel="stylesheet"><main class="wrap" style="padding:12vh 0"><h1>404</h1><h2>Page unavailable · Pagină indisponibilă</h2><p style="margin-top:2rem"><a href="/?lang=en">Global Top 10</a> · <a href="/?lang=ro">Top 10 mondial</a></p></main></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopTen.one · 404</title>
+<link href="/site.css" rel="stylesheet"><link rel="icon" href="/mark.svg?v=2">
+<main class="wrap" style="padding:12vh 0"><h1>404</h1><h2>Page unavailable</h2>
+<p style="margin-top:2rem"><a href="/">Global Top 10</a></p></main>
+<script src="/locale.js?v=1"></script>
+<script>
+TTLocale.initial().then(async code=>{
+ const strings=code==="ro"?{"Page unavailable":"Pagină indisponibilă","Global Top 10":"Top 10 mondial"}:
+   code==="en"?{}:await fetch("/locales/"+code+".json?v=1").then(r=>r.json());
+ document.documentElement.lang=code;document.documentElement.dir=TTLocale.direction(code);
+ for(const el of document.querySelectorAll("h2,a"))el.textContent=strings[el.textContent]||el.textContent;
+ document.querySelector("a").href="/?lang="+code;
+});
+</script></html>

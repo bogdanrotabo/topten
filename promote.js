@@ -3,7 +3,7 @@
   const API = "https://iezclmijwrtjibgflfqj.supabase.co/functions/v1/topten-promote";
   const LOGO = "https://tt-one-site-preview.bogdan-tanase-ch.workers.dev/logo";
   const bar = $("promotion"), dialog = $("promoteDialog");
-  const t = (en, ro) => lang === "ro" ? ro : en;
+  const t = ui;
   const price = () => t("$9.99/month", "9,99 USD/lună");
   const line = el("div", null, "promo-line");
   const start = el("button"), pause = el("button"), status = el("p");
@@ -120,7 +120,7 @@
   }
   function render() {
     observer.disconnect();
-    const names = new Intl.DisplayNames([lang], { type: "region" });
+    const names = regionNames();
     group.replaceChildren(...(businesses.length ? businesses : [null]).map(b => item(b, names)));
     group.querySelectorAll("[data-logo]").forEach(mark => observer.observe(mark));
     loop();
@@ -185,7 +185,7 @@
     const company = field(t("Business name", "Numele firmei"), "company", { maxLength: 80, autocomplete: "organization" });
     const website = field(t("Business website", "Site-ul firmei"), "website", { maxLength: 300, placeholder: "alpen.ch", inputMode: "url", autocomplete: "url" });
     const country = field(t("Business country", "Țara firmei"), "country", {}, "select");
-    const names = new Intl.DisplayNames([lang], { type: "region" });
+    const names = regionNames();
     country.add(new Option(t("Choose a country", "Alege o țară"), ""));
     for (const c of [...codes].sort((a,b) => names.of(a).localeCompare(names.of(b), lang))) country.add(new Option(names.of(c), c));
     country.value = board === "GLOBAL" ? "" : board;
@@ -256,7 +256,9 @@
   }
   if (payment === "success") payment = /^cs_(live|test)_[a-zA-Z0-9_]+$/.test(receipt) ? "pending" : "delayed";
   else if (payment !== "cancelled") payment = null;
-  window.translatePromotion();
-  if (window.initialTopTenView === "promote") open();
-  load();
+  window.ttReady.then(() => {
+    window.translatePromotion();
+    if (window.initialTopTenView === "promote") open();
+    load();
+  });
 })();

@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Kullanım şartları",
+    "TopTen.one'da herkes hesap olmadan bir işletmenin tanıtımını yapmak için ödeme yapabilir. Bir skor tablosu seçin, işletme adını ve web sitesini girin ve ödeme yapmadan önce ayrıntıları kontrol edin.",
+    "Teklifiniz karşılığında ne elde edersiniz?",
+    [
+      "Her teklif, geçerli vergiler de dahil olmak üzere ",
+      "$1–$9,999 USD",
+      " tutarında tek bir Stripe ödemesidir. Limit her ödeme için geçerlidir. Tekrar teklif verebilirsiniz ve toplam tutar $9,999'yi aşabilir."
+    ],
+    "Onaylanan her ödeme, seçilen skor tablosundaki işletmenin toplamına tam değerini ekler. Bir teklif ne sabit bir konumu ne de İlk 10'daki yeri garanti eder.",
+    "Beni tanıtın · Aylık abonelik",
+    "Kayan reklam banner'ında işletmenizin adı, ülke bayrağı ve web sitesi logosu veya logo mevcut değilse baş harfi görüntülenir. Girişiniz web sitenize bağlanır ve tüm sıralamalarda görünür. Sıralamanızı değiştirmez. Yalnızca reklamını yapma izniniz olan bilgileri gönderin.",
+    [
+      "Stripe, ödeme aşamasından itibaren geçerli vergiler dahil olmak üzere ",
+      "USD 9.99 her ay",
+      " tutarında ücret alır. Abonelik iptal edilene kadar otomatik olarak yenilenir. Ödeme sırasında kullandığınız e-posta adresiyle ",
+      "Aboneliğinizi yönetin veya iptal edin",
+      ". İptal etmeniz durumunda işletmeniz ödeme döneminin sonuna kadar görünür durumda kalır. Yenileme başarısız olursa, ücretli dönem sona erdiğinde görünürlük durur."
+    ],
+    "Sıralamalar nasıl çalışır?",
+    [
+      "Teklifleri web sitesi etki alanına göre gruplandırırız. Örneğin, ",
+      "www.velo.ch",
+      " ve ",
+      "velo.ch",
+      " birlikte sayılır. Her ülkenin ve küresel liderlik tablosunun ayrı toplamları vardır. İsviçre'de bir $10 teklifi ve küresel bir $5 teklifi, İsviçre'de $10 ve küresel olarak $5 olarak sayılır."
+    ],
+    "Toplam toplamı en yüksek olan işletme ilk sırada yer alır. Beraberlik durumunda bu toplama daha önce ulaşan işletme daha üst sıralarda yer alır.",
+    "Listeleme ne anlama gelir?",
+    "İşletme adı, alan adı ve toplamı herkese açıktır. Teklif verenlerin isimlerini skor tablosunun dışında tutuyoruz. Stripe ödeme ayrıntılarını işler. Teklif size bir işletme profili üzerinde kontrol sağlamaz veya onun adına kupon düzenleme yetkisi vermez.",
+    "Teklifler ve kuponlar",
+    "“Örnek” olarak işaretlenen teklifler ticari değeri olmayan simülasyonlardır. Gerçek teklifler işletmenin onayını ve temsilcisinin yetkisinin gözden geçirilmesini gerektirir. Düzenleyen işletme indirimi, şartları ve miktarı tanımlar. Teklif ve hesap başına bir kupon talep edin. Ödeme yapmadan önce bireysel QR'yi veya referansı gösterin. Düzenleyen işletme gişede kullanımı onaylar.",
+    "İletişim ve geri ödemeler",
+    [
+      "Ödeme hesabı İsviçre'deki Rotabo tarafından işletilmektedir. Bir listelemenin kaldırılmasını veya para iadesi talebinde bulunmak için ",
+      "topten.one.ch@gmail.com",
+      " adresine e-posta gönderin. Alanı ve skor tablosunu ekleyin. Geri ödeme için ödeme tarihini ve tutarını ekleyin. Kart ayrıntılarını mesajınızdan uzak tutun."
+    ],
+    "Sıralamaya geri dön",
+    "Gizlilik"
+  ],
+  "privacy": [
+    "Gizlilik",
+    [
+      "TopTen.one hesabı olmadan teklif verebilirsiniz. Herkese açık skor tablosunda ",
+      "işletme adı, web sitesi alanı ve USD cinsinden toplam teklifler",
+      " gösterilir. Kimin ödediğini göstermiyor."
+    ],
+    "Stripe aracılığıyla ödemeler",
+    "Misafir ödemeleri Stripe için anonim değildir. Stripe, promosyona ilişkin vergileri hesaplamak için bir adres toplar ve ödeme ve iletişim bilgilerinizi işler. Hiçbir mal gönderilmez. TopTen.one adresi sıralamada saklamaz. Ödeme hesabı İsviçre'deki Rotabo tarafından işletilmektedir. TopTen.one kart bilgilerinizi saklamaz.",
+    "Ne kaydediyoruz",
+    "Her ödemeyi bir kez saymak, sıralamaları hesaplamak ve bizimle iletişime geçtiğinizde bir ödemeye bakmak için Stripe oturum kimliğini, istek kimliğini, skor tablosunu, işletme adını, etki alanını, ABD senti cinsinden tam tutarı ve tarihi saklamak için Supabase'ı kullanırız.",
+    "Aylık reklam",
+    "Stripe aboneliğinizi ve faturalandırma e-postanızı yönetir. Ücretli promosyonları görüntülemek için Stripe etkinlik ve abonelik kimliklerini, ödeme dönemlerini ve işletme adını, web sitesi alan adını ve ülkeyi Supabase'de saklarız. Reklam banner'ı, mevcut olduğunda Cloudflare aracılığıyla web sitesinden alınan işletme adını, web sitesi bağlantısını, ülke bayrağını ve logoyu herkese açık olarak görüntüler.",
+    "Ticari hesaplar ve kuponlar",
+    "Supabase, Google veya e-posta yoluyla oturum açma işlemini gerçekleştirir. Cloudflare, e-posta adresinize tek seferlik oturum açma bağlantıları sağlar. Hesap kimliğini, e-postayı, başvuru ayrıntılarını, onay ve inceleme kaydını saklıyoruz. Onaylanan tekliflerde işletme adı, konum, alan adı, indirim, kampanya kodu, şartlar ve mevcut miktar görüntülenir. Yeniden kullanımı önlemek için bireysel kupon kimliklerini, hesap bağlantılarını ve talep ve kullanım tarihlerini saklıyoruz. İşletme, müşterinin e-postasını görmeden bir kuponu kontrol edebilir.",
+    "Ziyaret ettiğinizde",
+    "Sıralanan işletmeler için Cloudflare hizmeti, seçilen sıralamayı ve etki alanını kullanarak genel web sitesinin başlığını, açıklamasını ve görselini ister. Tarayıcınız önizlemeyi bu hizmet aracılığıyla yükler. Kartı seçtiğinizde işletmenin kendi sitesi yeni bir sekmede açılır.",
+    "GitHub Pages siteyi barındırır. Tarayıcınız dilinizi, oturum açma oturumunuzu, örnek kuponlarınızı ve geçici teklif taslaklarınızı saklar. QR fotoğraflarının kodu cihazınızda çözülür. Kontrol için yalnızca makbuz referansı gönderilir. Sizi reklam amaçlı takip etmiyoruz.",
+    "Sorular ve istekler",
+    [
+      "Gizlilikle ilgili sorular, kaldırma listeleri veya para iadesi talepleri için ",
+      "topten.one.ch@gmail.com",
+      " adresine e-posta gönderin. İlgili alanı ve sıralama tablosunu ekleyin. Lütfen kart ayrıntılarını dışarıda bırakın."
+    ],
+    "Sıralamaya geri dön",
+    "Kullanım şartları"
+  ],
+  "language": "Dil"
+}

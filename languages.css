@@ -1,0 +1,58 @@
+/* Keep the wordmark and orbit artwork anchored while localizing the controls. */
+.nav #lang{width:100%;min-width:0}
+.nav .pick:not(.country){width:clamp(164px,14vw,215px);flex:none}
+.nav .pick.country{min-width:130px}
+.shortcuts{min-width:0}
+.shortcuts button,.offer-tools button{white-space:normal;line-height:1.16}
+.hero .lime{max-width:100%;white-space:normal;padding-block:.52em}
+.hero h1 span{overflow-wrap:anywhere}
+html:not(:lang(en),:lang(ro)) .hero h1{font-size:9cqw;line-height:.96}
+html:not(:lang(en),:lang(ro)) .hero.mediumName h1{font-size:6.9cqw}
+html:not(:lang(en),:lang(ro)) .hero.longName h1{font-size:4.65cqw}
+html:not(:lang(en),:lang(ro)) .hero.longestName h1{font-size:3.6cqw}
+html:not(:lang(en),:lang(ro)) .hero .lime{font-size:2.35cqw;line-height:1.14}
+.switch button,#promoteButton,dialog button,.row button,#promotePay{white-space:normal;overflow-wrap:anywhere}
+#promoteButton{max-width:47%}
+#promoteButton span{flex:none}
+.promo-track,.promo-window,.logo,.brand .swiss,#heroArtwork,.hero,.promo-code,.qr-pic,.code-mark{direction:ltr}
+#promoteDialog p,.tt-panel,.sample-body,.tt-panel label{overflow-wrap:anywhere}
+#promoteDialog select,.tt-panel input,.tt-panel select,dialog label{min-width:0}
+#shareBar :is(a,button){white-space:normal;gap:4px;overflow-wrap:anywhere}
+[dir=rtl] .brand{margin-right:0;margin-left:auto}
+[dir=rtl] .hero .copy,[dir=rtl] .promo-invite{direction:rtl}
+[dir=rtl] .hero .copy{text-align:center}
+[dir=rtl] .promo-link{direction:ltr}
+[dir=rtl] .nav .pick{direction:ltr}
+[dir=rtl] .row.ranked .initial{right:8px;left:auto}
+[dir=rtl] .row button{justify-self:end}
+[dir=rtl] .row .biz{text-align:right}
+[dir=rtl] .shop-no{border-right:none;border-left:1px solid #b2afd8;padding-right:0;padding-left:2cqw}
+[dir=rtl] .show-card{text-align:right}
+[dir=rtl] .x{right:auto;left:13px}
+[dir=rtl] dialog h2{padding-left:30px;padding-right:0}
+[dir=rtl] input:is([inputmode=url],[type=email],[name=website],[name=amount]),[dir=rtl] .biz a,[dir=rtl] .amount{direction:ltr}
+[dir=rtl] .swiss i{flex:none}
+@media(max-width:1100px){.nav .pick:not(.country){width:144px}}
+@media(max-width:910px){
+ .shortcuts button{justify-content:center}
+ .offer-tools{gap:10px}
+ html:not(:lang(en),:lang(ro)) .shop-title small{font-size:5.2cqw;overflow-wrap:anywhere}
+}
+@media(max-width:740px){#promoteButton{max-width:43%;min-width:0}}
+@media(max-width:640px){
+ .nav .pick:not(.country),.nav .pick.country{min-width:0;width:100%}
+ .nav #lang{padding-left:6px;padding-right:17px;font-size:12px}
+ .shortcuts{gap:10px}
+ .offer-tools button{overflow-wrap:anywhere}
+ html:not(:lang(en),:lang(ro)) .hero:not(.mediumName) h1{font-size:10cqw}
+ html:not(:lang(en),:lang(ro)) .hero .lime{font-size:3.4cqw;min-height:10cqw}
+ html:not(:lang(en),:lang(ro)) .shop-title small{font-size:3.7cqw}
+ .row{overflow-wrap:anywhere}
+ .row button{max-width:100%}
+ .row.cap{min-height:48px}
+}
+@media(max-width:370px){.nav #lang{font-size:11px}.shortcuts button{font-size:12px}#promoteButton{font-size:13px}#promoteButton span{font-size:11px}}
+:is(.percent,.rank-offer,.offer-head strong,.tt-discount){direction:ltr;unicode-bidi:isolate}
+html:is(:lang(hi),:lang(bn),:lang(ur),:lang(ar),:lang(th)) .hero h1{line-height:1.15;letter-spacing:0}
+@media(max-width:640px){html:not(:lang(en),:lang(ro)) .hero.mediumName:not(.longName) h1{font-size:8.2cqw}}
+@media(min-width:641px){html:is(:lang(hi),:lang(bn),:lang(ur),:lang(ar),:lang(th)) .hero:not(.mediumName) h1{font-size:7.8cqw}}

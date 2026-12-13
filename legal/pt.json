@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Termos de uso",
+    "Qualquer pessoa pode pagar para promover um negócio no TopTen.one sem uma conta. Escolha um placar, insira o nome da empresa e o site e verifique os detalhes antes de pagar.",
+    "O que você ganha pelo seu lance",
+    [
+      "Cada lance é um pagamento único de Stripe de ",
+      "$1–$9,999 USD",
+      ", incluindo qualquer imposto aplicável. O limite se aplica a cada pagamento. Você pode dar um lance novamente e o total pode exceder $9,999."
+    ],
+    "Cada pagamento confirmado adiciona seu valor total ao total da empresa na tabela de classificação selecionada. Uma oferta não garante uma posição fixa nem um lugar no Top 10.",
+    "Promova-me · Assinatura mensal",
+    "O banner publicitário de rolagem exibe o nome da sua empresa, a bandeira do país e o logotipo do site, ou uma inicial se o logotipo não estiver disponível. Sua listagem está vinculada ao seu site e aparece em todas as classificações. Isso não altera sua classificação. Envie apenas informações que você tem permissão para anunciar.",
+    [
+      "Stripe cobra ",
+      "USD 9.99 a cada mês",
+      ", incluindo impostos aplicáveis, a partir da finalização da compra. A assinatura é renovada automaticamente até ser cancelada. ",
+      "Gerencie ou cancele sua assinatura",
+      " com o e-mail que você usou na finalização da compra. Se você cancelar, sua empresa permanecerá visível até o final do período pago. Se a renovação falhar, a visibilidade será interrompida quando o período pago terminar."
+    ],
+    "Como funcionam as classificações",
+    [
+      "Agrupamos os lances por domínio do site. Por exemplo, ",
+      "www.velo.ch",
+      " e ",
+      "velo.ch",
+      " contam juntos. Cada país e a tabela de classificação global têm totais separados. Uma oferta $10 na Suíça e uma oferta global $5 contam como $10 na Suíça e $5 globalmente."
+    ],
+    "A empresa com o total mais alto fica em primeiro lugar. Em caso de empate, o negócio que atingiu esse total anteriormente terá uma classificação superior.",
+    "O que significa uma listagem",
+    "O nome da empresa, o domínio e o total são públicos. Mantemos os nomes dos licitantes fora da tabela de classificação. Stripe processa detalhes de pagamento. Uma oferta não lhe dá controle sobre o perfil de uma empresa ou autoridade para emitir vouchers em seu nome.",
+    "Ofertas e vouchers",
+    "As ofertas marcadas como “Exemplo” são simulações sem valor comercial. Ofertas reais requerem o consentimento da empresa e uma revisão da autoridade do seu representante. A empresa emissora define o desconto, prazos e quantidade. Reivindique um voucher por conta por oferta. Mostre o QR ou referência individual antes de pagar. A empresa emissora confirma o uso no balcão.",
+    "Contato e reembolsos",
+    [
+      "Rotabo na Suíça opera a conta de pagamento. Para solicitar a remoção da listagem ou reembolso, envie um e-mail para ",
+      "topten.one.ch@gmail.com",
+      ". Inclua o domínio e a tabela de classificação. Para um reembolso, adicione a data e o valor do pagamento. Mantenha os detalhes do cartão fora da sua mensagem."
+    ],
+    "Voltar às classificações",
+    "Privacidade"
+  ],
+  "privacy": [
+    "Privacidade",
+    [
+      "Você pode licitar sem uma conta TopTen.one. O placar público mostra ",
+      "nome da empresa, domínio do site e lances totais em dólares americanos",
+      ". Não exibe quem pagou."
+    ],
+    "Pagamentos por meio de Stripe",
+    "Os pagamentos dos hóspedes não são anônimos para Stripe. Stripe coleta um endereço para calcular os impostos da promoção e processa seu pagamento e detalhes de contato. Nenhuma mercadoria é enviada. TopTen.one não armazena o endereço nas classificações. Rotabo na Suíça opera a conta de pagamento. TopTen.one não armazena os detalhes do seu cartão.",
+    "O que gravamos",
+    "Para contar cada pagamento uma vez, calcular classificações e procurar um pagamento quando você entrar em contato conosco, usamos Supabase para armazenar o ID da sessão Stripe, ID da solicitação, tabela de classificação, nome comercial, domínio, valor total em centavos dos EUA e data.",
+    "Publicidade mensal",
+    "Stripe gerencia sua assinatura e e-mail de cobrança. Para exibir promoções pagas, armazenamos IDs de evento e assinatura Stripe, períodos de pagamento e o nome da empresa, domínio do site e país em Supabase. O banner publicitário exibe publicamente o nome da empresa, o link do site, a bandeira do país e um logotipo obtido do site por meio do Cloudflare, quando disponível.",
+    "Contas empresariais e vouchers",
+    "Supabase gerencia o login via Google ou e-mail. Cloudflare fornece links de login único para seu endereço de e-mail. Armazenamos o ID da conta, e-mail, detalhes da inscrição, consentimento e registro de revisão. As ofertas aprovadas exibem o nome da empresa, localização, domínio, desconto, código da campanha, termos e quantidade disponível. Armazenamos IDs de vouchers individuais, links de contas e datas de reivindicação e resgate para evitar reutilização. A empresa pode verificar um voucher sem ver o e-mail do cliente.",
+    "Quando você visita",
+    "Para empresas classificadas, um serviço Cloudflare solicita o título, a descrição e a imagem do site público usando a classificação e o domínio selecionados. Seu navegador carrega a visualização por meio deste serviço. Selecionar o cartão abre o site da própria empresa em uma nova guia.",
+    "GitHub Pages hospeda o site. Seu navegador armazena seu idioma, sessão de login, exemplos de vouchers e rascunhos de ofertas temporárias. As fotos QR são decodificadas no seu dispositivo. Apenas a referência do voucher é enviada para verificação. Não rastreamos você para publicidade.",
+    "Perguntas e solicitações",
+    [
+      "Para questões de privacidade, remoções de listagens ou solicitações de reembolso, envie um e-mail para ",
+      "topten.one.ch@gmail.com",
+      ". Inclua o domínio e a tabela de classificação relevantes. Por favor, omita os detalhes do cartão."
+    ],
+    "Voltar às classificações",
+    "Termos de uso"
+  ],
+  "language": "Idioma"
+}

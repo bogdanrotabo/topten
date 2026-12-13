@@ -42,7 +42,7 @@ Deno.serve(async req => {
     if (!stripe) return reply({error:"not_ready"},503);
     const raw = await req.text();
     if (raw.length > 2400) return reply({error:"size"},413);
-    let params;
+    let params: ReturnType<typeof buildPromotion>;
     try { params = buildPromotion(JSON.parse(raw)); }
     catch (err) { return reply({error:err instanceof TypeError ? err.message : "invalid_input"},400); }
     const active: {domain:string}[] = await rpc("tt_promotion_list");

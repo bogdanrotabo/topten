@@ -37,7 +37,7 @@ Deno.serve(async req => {
   if (!req.headers.get("content-type")?.startsWith("application/json")) return reply({error:"type"},415);
   const raw = await req.text();
   if (raw.length > 2400) return reply({error:"size"},413);
-  let params;
+  let params: ReturnType<typeof buildCheckout>;
   try { params=buildCheckout(JSON.parse(raw),product); }
   catch(err) { return reply({error:err instanceof TypeError ? err.message : "invalid_input"},400); }
   if (!key.startsWith("rk_live_")) return reply({error:"not_ready"},503);

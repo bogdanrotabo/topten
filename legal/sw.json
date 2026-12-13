@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Masharti ya matumizi",
+    "Mtu yeyote anaweza kulipa ili kukuza biashara kwenye TopTen.one bila akaunti. Chagua ubao wa wanaoongoza, weka jina la biashara na tovuti, na uangalie maelezo kabla ya kulipa.",
+    "Unachopata kwa zabuni yako",
+    [
+      "Kila zabuni ni malipo ya Stripe ya ",
+      "$1–$9,999 USD",
+      ", ikijumuisha kodi yoyote inayotumika. Kikomo kinatumika kwa kila malipo. Unaweza kutoa zabuni tena, na jumla inaweza kuzidi $9,999."
+    ],
+    "Kila malipo yaliyothibitishwa huongeza thamani yake kamili kwa jumla ya biashara kwenye ubao wa wanaoongoza uliochaguliwa. Zabuni haitoi dhamana ya nafasi isiyobadilika wala nafasi katika 10 Bora.",
+    "Nikuze · Usajili wa kila mwezi",
+    "Bango la utangazaji linalosonga linaonyesha jina la biashara yako, bendera ya nchi na nembo ya tovuti, au herufi ya kwanza ikiwa nembo haipatikani. Viungo vya uorodheshaji wako kwenye tovuti yako na huonekana katika viwango vyote. Haibadilishi cheo chako. Wasilisha maelezo ambayo una ruhusa ya kutangaza pekee.",
+    [
+      "Ada za Stripe ",
+      "USD 9.99 kila mwezi",
+      ", ikijumuisha kodi zinazotumika, kuanzia wakati wa kulipa. Usajili husasishwa kiotomatiki hadi kughairiwa. ",
+      "Dhibiti au ghairi usajili wako",
+      " kwa barua pepe uliyotumia wakati wa kulipa. Ukighairi, biashara yako itaendelea kuonekana hadi mwisho wa kipindi cha malipo. Ikiwa usasishaji utashindwa, mwonekano utaacha kipindi cha malipo kinapoisha."
+    ],
+    "Jinsi viwango vinavyofanya kazi",
+    [
+      "Tunapanga zabuni kulingana na kikoa cha tovuti. Kwa mfano, ",
+      "www.velo.ch",
+      " na ",
+      "velo.ch",
+      " huhesabu pamoja. Kila nchi na ubao wa wanaoongoza duniani una jumla tofauti. Zabuni ya $10 nchini Uswizi na nambari ya zabuni ya kimataifa ya $5 kama $10 nchini Uswizi na $5 kimataifa."
+    ],
+    "Biashara iliyo na viwango vya juu zaidi ya kwanza. Katika kesi ya sare, biashara iliyofikia jumla hiyo ya awali inashika nafasi ya juu zaidi.",
+    "Nini maana ya kuorodhesha",
+    "Jina la biashara, kikoa na jumla ni za umma. Tunaweka majina ya wazabuni nje ya ubao wa wanaoongoza. Stripe huchakata maelezo ya malipo. Zabuni hukupi udhibiti wa wasifu wa biashara au mamlaka ya kutoa vocha kwa niaba yake.",
+    "Matoleo na vocha",
+    "Matoleo yaliyo na alama ya \"Mfano\" ni uigaji bila thamani ya kibiashara. Matoleo halisi yanahitaji idhini ya biashara na ukaguzi wa mamlaka ya mwakilishi wake. Biashara inayotoa inafafanua punguzo, masharti na kiasi. Dai vocha moja kwa kila akaunti kwa kila ofa. Onyesha QR ya kibinafsi au rejeleo kabla ya kulipa. Biashara inayotoa inathibitisha matumizi kwenye kaunta.",
+    "Wasiliana na kurejesha pesa",
+    [
+      "Rotabo nchini Uswizi huendesha akaunti ya malipo. Kuomba kuondolewa kwa tangazo au kurejeshewa pesa, tuma barua pepe ",
+      "topten.one.ch@gmail.com",
+      ". Jumuisha kikoa na ubao wa wanaoongoza. Ili kurejesha pesa, ongeza tarehe na kiasi cha malipo. Weka maelezo ya kadi kwenye ujumbe wako."
+    ],
+    "Rudi kwenye viwango",
+    "Faragha"
+  ],
+  "privacy": [
+    "Faragha",
+    [
+      "Unaweza kutoa zabuni bila akaunti ya TopTen.one. Ubao wa wanaoongoza wa umma unaonyesha ",
+      "jina la biashara, kikoa cha tovuti na jumla ya zabuni katika USD",
+      ". Haionyeshi ni nani aliyelipa."
+    ],
+    "Malipo kupitia Stripe",
+    "Malipo ya wageni si siri kwa Stripe. Stripe hukusanya anwani ili kukokotoa kodi za ofa na kuchakata malipo yako na maelezo ya mawasiliano. Hakuna bidhaa zinazosafirishwa. TopTen.one haihifadhi anwani katika viwango. Rotabo nchini Uswizi huendesha akaunti ya malipo. TopTen.one haihifadhi maelezo ya kadi yako.",
+    "Tunachorekodi",
+    "Ili kuhesabu kila malipo mara moja, kuhesabu viwango na kutafuta malipo unapowasiliana nasi, tunatumia Supabase kuhifadhi Kitambulisho cha kipindi cha Stripe, kitambulisho cha ombi, ubao wa wanaoongoza, jina la biashara, kikoa, kiasi kamili kwa senti na tarehe za Marekani.",
+    "Matangazo ya kila mwezi",
+    "Stripe inadhibiti usajili wako na barua pepe ya malipo. Ili kuonyesha ofa zinazolipishwa, tunahifadhi vitambulisho vya Stripe vya tukio na usajili, vipindi vya malipo na jina la biashara, kikoa cha tovuti na nchi katika Supabase. Bango la utangazaji linaonyesha hadharani jina la biashara, kiungo cha tovuti, bendera ya nchi na nembo iliyopatikana kutoka kwa tovuti kupitia Cloudflare inapopatikana.",
+    "Akaunti za biashara na vocha",
+    "Supabase hushughulikia kuingia kupitia Google au barua pepe. Cloudflare hutoa viungo vya kuingia mara moja kwa anwani yako ya barua pepe. Tunahifadhi kitambulisho cha akaunti, barua pepe, maelezo ya programu, ridhaa na rekodi ya ukaguzi. Matoleo yaliyoidhinishwa yanaonyesha jina la biashara, eneo, kikoa, punguzo, msimbo wa kampeni, sheria na masharti na idadi inayopatikana. Tunahifadhi vitambulisho vya vocha binafsi, viungo vya akaunti na tarehe za madai na utumiaji ili kuzuia matumizi tena. Biashara inaweza kuangalia vocha bila kuona barua pepe ya mteja.",
+    "Unapotembelea",
+    "Kwa biashara zilizoorodheshwa, huduma ya Cloudflare inaomba jina la tovuti ya umma, maelezo na picha kwa kutumia cheo na kikoa kilichochaguliwa. Kivinjari chako hupakia onyesho la kukagua kupitia huduma hii. Kuchagua kadi hufungua tovuti ya biashara katika kichupo kipya.",
+    "GitHub Pages inapangisha tovuti. Kivinjari chako huhifadhi lugha yako, kipindi cha kuingia, mfano vocha na rasimu za ofa za muda. Picha za QR zimesimbuliwa kwenye kifaa chako. Rejeleo la vocha pekee ndilo linalotumwa kwa ukaguzi. Hatukufuatilii kwa utangazaji.",
+    "Maswali na maombi",
+    [
+      "Kwa maswali ya faragha, uondoaji wa orodha au maombi ya kurejeshewa pesa, barua pepe ",
+      "topten.one.ch@gmail.com",
+      ". Jumuisha kikoa husika na ubao wa wanaoongoza. Tafadhali acha maelezo ya kadi."
+    ],
+    "Rudi kwenye viwango",
+    "Masharti ya matumizi"
+  ],
+  "language": "Lugha"
+}

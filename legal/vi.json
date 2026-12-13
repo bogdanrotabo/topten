@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Điều khoản sử dụng",
+    "Bất kỳ ai cũng có thể trả tiền để quảng bá doanh nghiệp trên TopTen.one mà không cần có tài khoản. Chọn bảng xếp hạng, nhập tên doanh nghiệp và trang web, đồng thời kiểm tra thông tin chi tiết trước khi bạn thanh toán.",
+    "Những gì bạn nhận được cho giá thầu của mình",
+    [
+      "Mỗi giá thầu là một khoản thanh toán Stripe duy nhất ",
+      "$1–$9,999 USD",
+      ", bao gồm mọi khoản thuế hiện hành. Giới hạn áp dụng cho mỗi lần thanh toán. Bạn có thể đặt giá thầu lại và tổng số tiền có thể vượt quá $9,999."
+    ],
+    "Mỗi khoản thanh toán được xác nhận sẽ cộng toàn bộ giá trị của nó vào tổng giá trị của doanh nghiệp trên bảng xếp hạng đã chọn. Giá thầu không đảm bảo một vị trí cố định hay một vị trí trong Top 10.",
+    "Quảng cáo cho tôi · Đăng ký hàng tháng",
+    "Biểu ngữ quảng cáo cuộn hiển thị tên doanh nghiệp, cờ quốc gia và biểu tượng trang web của bạn hoặc tên viết tắt nếu không có biểu tượng. Danh sách của bạn liên kết đến trang web của bạn và xuất hiện trên tất cả các bảng xếp hạng. Nó không thay đổi thứ hạng của bạn. Chỉ gửi thông tin bạn có quyền quảng cáo.",
+    [
+      "Stripe tính phí ",
+      "USD 9.99 mỗi tháng",
+      ", bao gồm cả thuế hiện hành, bắt đầu từ lúc thanh toán. Đăng ký sẽ tự động gia hạn cho đến khi bị hủy. ",
+      "Quản lý hoặc hủy đăng ký của bạn",
+      " bằng email bạn đã sử dụng khi thanh toán. Nếu bạn hủy, doanh nghiệp của bạn vẫn hiển thị cho đến cuối thời hạn thanh toán. Nếu gia hạn không thành công, khả năng hiển thị sẽ dừng khi thời hạn thanh toán kết thúc."
+    ],
+    "Cách xếp hạng hoạt động",
+    [
+      "Chúng tôi nhóm giá thầu theo tên miền trang web. Ví dụ: ",
+      "www.velo.ch",
+      " và ",
+      "velo.ch",
+      " được tính cùng nhau. Mỗi quốc gia và bảng xếp hạng toàn cầu có tổng số riêng biệt. Giá thầu $10 ở Thụy Sĩ và giá thầu toàn cầu $5 được tính là $10 ở Thụy Sĩ và $5 trên toàn cầu."
+    ],
+    "Doanh nghiệp có tổng doanh thu cao nhất xếp hạng đầu tiên. Trong trường hợp bằng điểm, doanh nghiệp đạt được tổng điểm đó trước đó sẽ xếp hạng cao hơn.",
+    "Ý nghĩa của một danh sách",
+    "Tên doanh nghiệp, tên miền và tổng số được công khai. Chúng tôi giữ tên người đấu giá khỏi bảng xếp hạng. Stripe xử lý chi tiết thanh toán. Giá thầu không cung cấp cho bạn quyền kiểm soát hồ sơ doanh nghiệp hoặc quyền phát hành chứng từ thay mặt doanh nghiệp đó.",
+    "Ưu đãi và chứng từ",
+    "Ưu đãi được đánh dấu là “Ví dụ” là mô phỏng không có giá trị thương mại. Các đề nghị thực sự cần có sự đồng ý của doanh nghiệp và sự xem xét quyền hạn của người đại diện. Doanh nghiệp phát hành xác định chiết khấu, điều khoản và số lượng. Yêu cầu một phiếu thưởng cho mỗi tài khoản cho mỗi ưu đãi. Hiển thị mã QR hoặc tài liệu tham khảo riêng lẻ trước khi thanh toán. Doanh nghiệp phát hành xác nhận sử dụng tại quầy.",
+    "Liên hệ và hoàn tiền",
+    [
+      "Rotabo ở Thụy Sĩ vận hành tài khoản thanh toán. Để yêu cầu xóa danh sách hoặc hoàn lại tiền, hãy gửi email đến ",
+      "topten.one.ch@gmail.com",
+      ". Bao gồm tên miền và bảng xếp hạng. Để hoàn lại tiền, hãy thêm ngày thanh toán và số tiền. Giữ chi tiết thẻ ra khỏi tin nhắn của bạn."
+    ],
+    "Quay lại bảng xếp hạng",
+    "Quyền riêng tư"
+  ],
+  "privacy": [
+    "Quyền riêng tư",
+    [
+      "Bạn có thể đặt giá thầu mà không cần có tài khoản TopTen.one. Bảng xếp hạng công khai hiển thị ",
+      "tên doanh nghiệp, tên miền trang web và tổng giá thầu bằng USD",
+      ". Nó không hiển thị ai đã trả tiền."
+    ],
+    "Thanh toán qua Stripe",
+    "Các khoản thanh toán của khách không ẩn danh đối với Stripe. Stripe thu thập địa chỉ để tính thuế cho chương trình khuyến mãi và xử lý thông tin liên hệ cũng như thanh toán của bạn. Không có hàng hóa được vận chuyển. TopTen.one không lưu trữ địa chỉ trong bảng xếp hạng. Rotabo ở Thụy Sĩ vận hành tài khoản thanh toán. TopTen.one không lưu trữ thông tin thẻ của bạn.",
+    "Những gì chúng tôi ghi lại",
+    "Để đếm từng khoản thanh toán một lần, tính thứ hạng và tra cứu khoản thanh toán khi bạn liên hệ với chúng tôi, chúng tôi sử dụng Supabase để lưu trữ ID phiên Stripe, ID yêu cầu, bảng xếp hạng, tên doanh nghiệp, tên miền, toàn bộ số tiền bằng xu Mỹ và ngày.",
+    "Quảng cáo hàng tháng",
+    "Stripe quản lý email đăng ký và thanh toán của bạn. Để hiển thị các chương trình khuyến mãi trả phí, chúng tôi lưu trữ ID đăng ký và sự kiện Stripe, thời hạn thanh toán cũng như tên doanh nghiệp, miền trang web và quốc gia trong Supabase. Biểu ngữ quảng cáo hiển thị công khai tên doanh nghiệp, liên kết trang web, cờ quốc gia và logo được lấy từ trang web thông qua Cloudflare khi có sẵn.",
+    "Tài khoản doanh nghiệp và chứng từ",
+    "Supabase xử lý việc đăng nhập qua Google hoặc email. Cloudflare cung cấp liên kết đăng nhập một lần tới địa chỉ email của bạn. Chúng tôi lưu trữ ID tài khoản, email, chi tiết ứng dụng, hồ sơ chấp thuận và đánh giá. Các ưu đãi được phê duyệt hiển thị tên doanh nghiệp, địa điểm, tên miền, mức giảm giá, mã chiến dịch, điều khoản và số lượng có sẵn. Chúng tôi lưu trữ ID chứng từ riêng lẻ, liên kết tài khoản cũng như ngày yêu cầu và quy đổi để ngăn chặn việc sử dụng lại. Doanh nghiệp có thể kiểm tra voucher mà không cần xem email của khách hàng.",
+    "Khi bạn ghé thăm",
+    "Đối với các doanh nghiệp được xếp hạng, dịch vụ Cloudflare yêu cầu tiêu đề, mô tả và hình ảnh của trang web công cộng bằng cách sử dụng xếp hạng và miền đã chọn. Trình duyệt của bạn tải bản xem trước thông qua dịch vụ này. Việc chọn thẻ sẽ mở trang web riêng của doanh nghiệp trong tab mới.",
+    "GitHub Pages lưu trữ trang web. Trình duyệt của bạn lưu trữ ngôn ngữ, phiên đăng nhập, chứng từ mẫu và bản nháp ưu đãi tạm thời. Ảnh QR được giải mã trên thiết bị của bạn. Chỉ có tài liệu tham khảo chứng từ được gửi để kiểm tra. Chúng tôi không theo dõi bạn để quảng cáo.",
+    "Câu hỏi và yêu cầu",
+    [
+      "Đối với các câu hỏi về quyền riêng tư, xóa danh sách hoặc yêu cầu hoàn lại tiền, hãy gửi email ",
+      "topten.one.ch@gmail.com",
+      ". Bao gồm tên miền và bảng xếp hạng có liên quan. Vui lòng bỏ qua chi tiết thẻ."
+    ],
+    "Quay lại bảng xếp hạng",
+    "Điều khoản sử dụng"
+  ],
+  "language": "Ngôn ngữ"
+}

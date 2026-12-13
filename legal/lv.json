@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Lietošanas noteikumi",
+    "Ikviens var maksāt, lai reklamētu uzņēmumu TopTen.one bez konta. Izvēlieties uzvarētāju sarakstu, ievadiet uzņēmuma nosaukumu un vietni un pārbaudiet informāciju pirms maksāšanas.",
+    "Ko jūs saņemat par savu cenu",
+    [
+      "Katra cena ir viens Stripe maksājums ",
+      "$1–$9,999 USD",
+      ", ieskaitot visus piemērojamos nodokļus. Ierobežojums attiecas uz katru maksājumu. Varat solīt vēlreiz, un kopējā summa var pārsniegt $9,999."
+    ],
+    "Katrs apstiprinātais maksājums pievieno pilnu vērtību uzņēmuma kopsummai atlasītajā līderu sarakstā. Piedāvājums negarantē ne fiksētu pozīciju, ne vietu Top 10.",
+    "Reklamējiet mani · Mēneša abonements",
+    "Ritināmajā reklāmas reklāmkarogā tiek rādīts jūsu uzņēmuma nosaukums, valsts karogs un vietnes logotips vai iniciālis, ja logotips nav pieejams. Jūsu ieraksts ir saistīts ar jūsu vietni un tiek rādīts visos rangos. Tas nemaina jūsu rangu. Iesniedziet tikai informāciju, kurai ir atļauja reklamēt.",
+    [
+      "Stripe iekasē maksu ",
+      "USD 9.99 katru mēnesi",
+      ", ieskaitot piemērojamos nodokļus, sākot no norēķināšanās. Abonements tiek automātiski atjaunots, līdz tas tiek atcelts. ",
+      "Pārvaldiet vai atceliet savu abonementu",
+      " ar e-pasta adresi, ko izmantojāt norēķināšanās laikā. Ja atcelsiet abonementu, jūsu uzņēmums būs redzams līdz apmaksātā perioda beigām. Ja atjaunošana neizdodas, redzamība tiek pārtraukta, kad beidzas apmaksātais periods."
+    ],
+    "Kā darbojas reitingi",
+    [
+      "Mēs grupējam cenas pēc vietnes domēna. Piemēram, ",
+      "www.velo.ch",
+      " un ",
+      "velo.ch",
+      " skaitās kopā. Katrai valstij un pasaules līderu sarakstam ir atsevišķas kopsummas. $10 cena Šveicē un $5 globālā cena tiek uzskatīta par $10 Šveicē un $5 visā pasaulē."
+    ],
+    "Pirmajā vietā ierindojas uzņēmums ar augstāko kopējo summu. Neizšķirta gadījumā uzņēmums, kas iepriekš sasniedza šo kopējo summu, ir augstāks.",
+    "Ko nozīmē saraksts",
+    "Uzņēmuma nosaukums, domēns un kopsumma ir publiski pieejami. Mēs neturam pretendentu vārdus uz līderu saraksta. Stripe apstrādā maksājuma informāciju. Piedāvājums nedod jums kontroli pār uzņēmuma profilu vai pilnvaras izsniegt kuponus tā vārdā.",
+    "Piedāvājumi un kuponi",
+    "Piedāvājumi ar atzīmi “Piemērs” ir simulācijas bez komerciālas vērtības. Īstiem piedāvājumiem ir nepieciešama uzņēmuma piekrišana un tā pārstāvja pilnvaru pārskatīšana. Izdevēja uzņēmums nosaka atlaidi, noteikumus un daudzumu. Pieprasiet vienu kuponu katrā kontā vienā piedāvājumā. Pirms maksājuma parādiet individuālo QR vai atsauci. Izdevēja uzņēmums apstiprina izmantošanu pie kases.",
+    "Sazināšanās un naudas atgriešana",
+    [
+      "Rotabo Šveicē pārvalda maksājumu kontu. Lai pieprasītu ieraksta noņemšanu vai naudas atmaksu, rakstiet uz ",
+      "topten.one.ch@gmail.com",
+      ". Iekļaujiet domēnu un līderu sarakstu. Lai saņemtu atmaksu, pievienojiet maksājuma datumu un summu. Nepieļaujiet kartes informāciju savā ziņojumā."
+    ],
+    "Atgriezties uz klasifikāciju",
+    "Privātums"
+  ],
+  "privacy": [
+    "Privātums",
+    [
+      "Jūs varat solīt bez TopTen.one konta. Publiskajā līderu sarakstā ir redzams ",
+      "uzņēmuma nosaukums, vietnes domēns un kopējās cenas USD",
+      ". Tas nerāda, kurš maksāja."
+    ],
+    "Maksājumi, izmantojot Stripe",
+    "Viesu maksājumi nav anonīmi Stripe. Stripe apkopo adresi, lai aprēķinātu nodokļus akcijai, un apstrādā jūsu maksājumu un kontaktinformāciju. Preces netiek nosūtītas. TopTen.one nesaglabā adresi reitingā. Rotabo Šveicē pārvalda maksājumu kontu. TopTen.one nesaglabā jūsu kartes datus.",
+    "Ko mēs ierakstām",
+    "Lai vienu reizi uzskaitītu katru maksājumu, aprēķinātu klasifikāciju un meklētu maksājumu, kad sazināties ar mums, mēs izmantojam Supabase, lai saglabātu Stripe sesijas ID, pieprasījuma ID, līderu sarakstu, uzņēmuma nosaukumu, domēnu, pilnu summu ASV centos un datumu.",
+    "Ikmēneša reklāma",
+    "Stripe pārvalda jūsu abonementu un norēķinu e-pastu. Lai rādītu maksas reklāmas, mēs glabājam Stripe notikumu un abonementu ID, maksājumu periodus un uzņēmuma nosaukumu, vietnes domēnu un valsti Supabase. Reklāmas reklāmkarogs publiski parāda uzņēmuma nosaukumu, vietnes saiti, valsts karogu un logotipu, kas iegūts no vietnes, izmantojot Cloudflare, ja tas ir pieejams.",
+    "Biznesa konti un kuponi",
+    "Supabase nodrošina pierakstīšanos, izmantojot Google vai e-pastu. Cloudflare nodrošina vienreizējas pierakstīšanās saites uz jūsu e-pasta adresi. Mēs saglabājam konta ID, e-pastu, pieteikuma informāciju, piekrišanu un pārskatīšanas ierakstu. Apstiprinātos piedāvājumos ir norādīts uzņēmuma nosaukums, atrašanās vieta, domēns, atlaide, kampaņas kods, noteikumi un pieejamais daudzums. Mēs glabājam individuālos kuponu ID, kontu saites un pretenziju un izpirkšanas datumus, lai novērstu atkārtotu izmantošanu. Uzņēmums var pārbaudīt kuponu, neredzot klienta e-pastu.",
+    "Kad jūs apmeklējat",
+    "Rangotiem uzņēmumiem pakalpojums Cloudflare pieprasa publiskās vietnes nosaukumu, aprakstu un attēlu, izmantojot atlasīto rangu un domēnu. Jūsu pārlūkprogramma ielādē priekšskatījumu, izmantojot šo pakalpojumu. Atlasot karti, jaunā cilnē tiek atvērta paša uzņēmuma vietne.",
+    "GitHub Pages mitina vietni. Jūsu pārlūkprogramma saglabā jūsu valodu, pierakstīšanās sesiju, kuponu piemērus un pagaidu piedāvājumu melnrakstus. QR fotoattēli tiek atšifrēti jūsu ierīcē. Pārbaudei tiek nosūtīta tikai kupona atsauce. Mēs neizsekojam jūs reklāmas dēļ.",
+    "Jautājumi un lūgumi",
+    [
+      "Ja jums ir jautājumi par konfidencialitāti, ierakstu noņemšana vai atmaksas pieprasījumi, rakstiet uz ",
+      "topten.one.ch@gmail.com",
+      ". Iekļaujiet attiecīgo domēnu un līderu sarakstu. Lūdzu, atstājiet kartes datus."
+    ],
+    "Atgriezties uz klasifikāciju",
+    "Lietošanas noteikumi"
+  ],
+  "language": "Valoda"
+}

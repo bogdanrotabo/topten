@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Uvjeti korištenja",
+    "Svatko može platiti za promoviranje tvrtke na TopTen.one bez računa. Odaberite ljestvicu s najboljim rezultatima, unesite naziv tvrtke i web stranicu te provjerite detalje prije plaćanja.",
+    "Što dobivate za svoju ponudu",
+    [
+      "Svaka ponuda je jedna Stripe uplata od ",
+      "$1–$9,999 USD",
+      ", uključujući sve primjenjive poreze. Ograničenje se odnosi na svako plaćanje. Možete licitirati ponovno, a ukupni iznos može premašiti $9,999."
+    ],
+    "Svako potvrđeno plaćanje dodaje svoju punu vrijednost ukupnom iznosu poslovanja na odabranoj ploči s najboljim rezultatima. Ponuda ne jamči niti fiksnu poziciju niti mjesto u Top 10.",
+    "Promoviraj me · Mjesečna pretplata",
+    "Pomični reklamni banner prikazuje naziv vaše tvrtke, zastavu zemlje i logo web stranice ili inicijale ako logotip nije dostupan. Vaš popis vodi do vaše web stranice i pojavljuje se na svim ljestvici. To ne mijenja vaš poredak. Šaljite samo informacije za čije oglašavanje imate dopuštenje.",
+    [
+      "Stripe naplaćuje ",
+      "USD 9.99 svaki mjesec",
+      ", uključujući primjenjive poreze, počevši od naplate. Pretplata se automatski obnavlja do otkazivanja. ",
+      "Upravljajte ili otkažite svoju pretplatu",
+      " s e-poštom koju ste koristili prilikom naplate. Ako odustanete, Vaše poslovanje ostaje vidljivo do kraja plaćenog razdoblja. Ako obnova ne uspije, vidljivost prestaje kada završi plaćeno razdoblje."
+    ],
+    "Kako funkcionira rangiranje",
+    [
+      "Grupiramo ponude prema domeni web stranice. Na primjer, ",
+      "www.velo.ch",
+      " i ",
+      "velo.ch",
+      " računaju se zajedno. Svaka zemlja i globalna ploča s najboljim rezultatima imaju zasebne ukupne rezultate. Ponuda $10 u Švicarskoj i globalna ponuda $5 računaju se kao $10 u Švicarskoj i $5 globalno."
+    ],
+    "Posao s najvećim ukupnim iznosom zauzima prvo mjesto. U slučaju neriješenog rezultata, tvrtka koja je ranije dosegla taj ukupni broj zauzima viši rang.",
+    "Što popis znači",
+    "Naziv tvrtke, domena i ukupni iznos su javni. Imena ponuditelja ne nalazimo na ploči s najboljim rezultatima. Stripe obrađuje podatke o plaćanju. Ponuda vam ne daje kontrolu nad poslovnim profilom niti ovlaštenje za izdavanje vaučera u njegovo ime.",
+    "Ponude i bonovi",
+    "Ponude označene kao \"Primjer\" su simulacije bez komercijalne vrijednosti. Prave ponude zahtijevaju suglasnost tvrtke i reviziju ovlasti njezina predstavnika. Izdavač definira popust, rokove i količinu. Zatražite jedan vaučer po računu po ponudi. Pokažite pojedinačni QR ili referencu prije plaćanja. Izdavač potvrđuje upotrebu na šalteru.",
+    "Kontakt i povrat novca",
+    [
+      "Rotabo u Švicarskoj vodi račun za plaćanje. Da biste zatražili uklanjanje unosa ili povrat novca, pošaljite e-poruku ",
+      "topten.one.ch@gmail.com",
+      ". Uključite domenu i ploču s najboljim rezultatima. Za povrat dodajte datum plaćanja i iznos. Držite podatke o kartici dalje od svoje poruke."
+    ],
+    "Povratak na ljestvicu",
+    "Privatnost"
+  ],
+  "privacy": [
+    "Privatnost",
+    [
+      "Možete licitirati bez TopTen.one računa. Javna ploča s najboljim rezultatima prikazuje ",
+      "naziv tvrtke, domenu web stranice i ukupne ponude u USD",
+      ". Ne prikazuje tko je platio."
+    ],
+    "Plaćanja putem Stripe",
+    "Plaćanja gostiju nisu anonimna za Stripe. Stripe prikuplja adresu za izračun poreza za promociju i obrađuje vaše podatke o plaćanju i kontakt. Roba se ne šalje. TopTen.one ne pohranjuje adresu na ljestvici. Rotabo u Švicarskoj vodi račun za plaćanje. TopTen.one ne pohranjuje podatke vaše kartice.",
+    "Ono što snimamo",
+    "Da bismo računali svaku uplatu jednom, izračunali rangiranje i tražili uplatu kada nas kontaktirate, koristimo Supabase za pohranu ID-a sesije Stripe, ID-a zahtjeva, ploče s najboljim rezultatima, naziva tvrtke, domene, punog iznosa u američkim centima i datuma.",
+    "Mjesečno oglašavanje",
+    "Stripe upravlja vašom pretplatom i e-poštom za naplatu. Kako bismo prikazali plaćene promocije, pohranjujemo Stripe ID-ove događaja i pretplate, razdoblja plaćanja i naziv tvrtke, domenu web stranice i državu u Supabase. Reklamni banner javno prikazuje naziv tvrtke, poveznicu na web mjesto, zastavu zemlje i logotip preuzet s web mjesta putem Cloudflare kada je dostupan.",
+    "Poslovni računi i bonovi",
+    "Supabase upravlja prijavom putem Google ili e-pošte. Cloudflare isporučuje veze za jednokratnu prijavu na vašu adresu e-pošte. Pohranjujemo ID računa, e-poštu, pojedinosti o prijavi, privolu i zapis pregleda. Odobrene ponude prikazuju naziv tvrtke, lokaciju, domenu, popust, kôd kampanje, uvjete i dostupnu količinu. Pohranjujemo pojedinačne ID-ove vaučera, veze računa i datume zahtjeva i otkupa kako bismo spriječili ponovnu upotrebu. Tvrtka može provjeriti vaučer bez da vidi e-poštu kupca.",
+    "Kad posjećujete",
+    "Za rangirane tvrtke, usluga Cloudflare zahtijeva naslov, opis i sliku javne web stranice koristeći odabrano rangiranje i domenu. Vaš preglednik učitava pregled putem ove usluge. Odabirom kartice otvara se vlastita web stranica tvrtke u novoj kartici.",
+    "GitHub Pages ugošćuje web mjesto. Vaš preglednik pohranjuje vaš jezik, sesiju prijave, primjere vaučera i privremene nacrte ponuda. QR fotografije se dekodiraju na vašem uređaju. Na provjeru se šalje samo referenca vaučera. Ne pratimo vas zbog oglašavanja.",
+    "Pitanja i zahtjevi",
+    [
+      "Za pitanja o privatnosti, uklanjanje unosa ili zahtjeve za povratom novca, pošaljite e-poštu ",
+      "topten.one.ch@gmail.com",
+      ". Uključite relevantnu domenu i ploču s najboljim rezultatima. Molimo izostavite podatke o kartici."
+    ],
+    "Povratak na ljestvicu",
+    "Uvjeti korištenja"
+  ],
+  "language": "Jezik"
+}

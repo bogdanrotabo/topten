@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Vilkår for brug",
+    "Alle kan betale for at promovere en virksomhed på TopTen.one uden en konto. Vælg en rangliste, indtast virksomhedsnavnet og webstedet, og tjek detaljerne, før du betaler.",
+    "Hvad du får for dit bud",
+    [
+      "Hvert bud er en enkelt Stripe-betaling på ",
+      "$1–$9,999 USD",
+      ", inklusive eventuelle gældende afgifter. Grænsen gælder for hver betaling. Du kan byde igen, og totalen kan overstige $9,999."
+    ],
+    "Hver bekræftet betaling tilføjer sin fulde værdi til virksomhedens total på den valgte rangliste. Et bud garanterer hverken en fast position eller en plads i Top 10.",
+    "Fremme mig · Månedligt abonnement",
+    "Det rullende reklamebanner viser dit firmanavn, landsflag og webstedslogo, eller et initial, hvis logoet ikke er tilgængeligt. Din fortegnelse linker til dit websted og vises på tværs af alle placeringer. Det ændrer ikke på din placering. Indsend kun oplysninger, du har tilladelse til at annoncere.",
+    [
+      "Stripe opkræver ",
+      "USD 9.99 hver måned",
+      ", inklusive gældende afgifter, startende ved kassen. Abonnementet fornyes automatisk, indtil det opsiges. ",
+      "Administrer eller annuller dit abonnement",
+      " med den e-mail, du brugte ved kassen. Hvis du annullerer, forbliver din virksomhed synlig indtil udgangen af ​​den betalte periode. Hvis fornyelsen mislykkes, stopper synligheden, når den betalte periode slutter."
+    ],
+    "Sådan fungerer ranglisten",
+    [
+      "Vi grupperer bud efter webstedsdomæne. For eksempel tæller ",
+      "www.velo.ch",
+      " og ",
+      "velo.ch",
+      " sammen. Hvert land og den globale rangliste har separate totaler. Et $10-bud i Schweiz og et $5 globalt bud tæller som $10 i Schweiz og $5 globalt."
+    ],
+    "Forretningen med det højeste samlede antal rangerer først. I tilfælde af uafgjort, rangerer den virksomhed, der nåede det samlede antal tidligere, højere.",
+    "Hvad en liste betyder",
+    "Virksomhedens navn, domæne og total er offentlige. Vi holder budgivernavne væk fra ranglisten. Stripe behandler betalingsoplysninger. Et bud giver dig ingen kontrol over en virksomhedsprofil eller bemyndigelse til at udstede værdikuponer på dens vegne.",
+    "Tilbud og værdibeviser",
+    "Tilbud mærket \"Eksempel\" er simuleringer uden kommerciel værdi. Reelle tilbud kræver virksomhedens samtykke og en gennemgang af dens repræsentants autoritet. Den udstedende virksomhed definerer rabatten, vilkårene og mængden. Gør krav på én voucher pr. konto pr. tilbud. Vis den enkelte QR eller reference inden betaling. Den udstedende virksomhed bekræfter brug ved skranken.",
+    "Kontakt og refusion",
+    [
+      "Rotabo i Schweiz driver betalingskontoen. Send en e-mail til ",
+      "topten.one.ch@gmail.com",
+      " for at anmode om en fjernelse af fortegnelsen eller en refusion. Inkluder domænet og leaderboardet. For at få en refusion skal du tilføje betalingsdato og beløb. Hold kortoplysninger ude af din besked."
+    ],
+    "Tilbage til ranglisten",
+    "Privatliv"
+  ],
+  "privacy": [
+    "Privatliv",
+    [
+      "Du kan byde uden en TopTen.one-konto. Den offentlige rangliste viser ",
+      "virksomhedens navn, webstedsdomæne og samlede bud i USD",
+      ". Den viser ikke, hvem der har betalt."
+    ],
+    "Betalinger gennem Stripe",
+    "Gæstebetalinger er ikke anonyme for Stripe. Stripe indsamler en adresse for at beregne skatter for kampagnen og behandler dine betalings- og kontaktoplysninger. Der sendes ingen varer. TopTen.one gemmer ikke adressen i ranglisten. Rotabo i Schweiz driver betalingskontoen. TopTen.one gemmer ikke dine kortoplysninger.",
+    "Hvad vi optager",
+    "For at tælle hver betaling én gang, beregne placeringer og slå en betaling op, når du kontakter os, bruger vi Supabase til at gemme Stripe sessions-id, anmodnings-id, leaderboard, virksomhedsnavn, domæne, det fulde beløb i amerikanske cents og dato.",
+    "Månedlig annoncering",
+    "Stripe administrerer dit abonnement og din faktureringsmail. For at vise betalte kampagner gemmer vi Stripe begivenheds- og abonnements-id'er, betalingsperioder og virksomhedsnavnet, webstedets domæne og land i Supabase. Annoncebanneret viser offentligt virksomhedens navn, webstedslink, landsflag og et logo hentet fra webstedet via Cloudflare, når det er tilgængeligt.",
+    "Virksomhedskonti og værdikuponer",
+    "Supabase håndterer login via Google eller e-mail. Cloudflare leverer engangslogonlinks til din e-mailadresse. Vi gemmer konto-id, e-mail, ansøgningsoplysninger, samtykke og gennemgang. Godkendte tilbud viser virksomhedens navn, lokation, domæne, rabat, kampagnekode, vilkår og tilgængelig mængde. Vi gemmer individuelle voucher-id'er, kontolinks og krav- og indløsningsdatoer for at forhindre genbrug. Virksomheden kan tjekke en voucher uden at se kundens e-mail.",
+    "Når du besøger",
+    "For rangerede virksomheder anmoder en Cloudflare-tjeneste om det offentlige websteds titel, beskrivelse og billede ved hjælp af den valgte rangering og domæne. Din browser indlæser forhåndsvisningen gennem denne tjeneste. Valg af kortet åbner virksomhedens eget websted i en ny fane.",
+    "GitHub Pages er vært for webstedet. Din browser gemmer dit sprog, login-session, eksempelkuponer og midlertidige tilbudsudkast. QR-billeder afkodes på din enhed. Kun bilagsreferencen sendes til kontrol. Vi sporer dig ikke til annoncering.",
+    "Spørgsmål og ønsker",
+    [
+      "For spørgsmål om beskyttelse af personlige oplysninger, fjernelse af fortegnelser eller anmodninger om refusion, send en e-mail til ",
+      "topten.one.ch@gmail.com",
+      ". Inkluder det relevante domæne og leaderboard. Venligst udelad kortoplysninger."
+    ],
+    "Tilbage til ranglisten",
+    "Vilkår for brug"
+  ],
+  "language": "Sprog"
+}

@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Termini ta' użu",
+    "Kulħadd jista' jħallas biex jippromwovi negozju fuq TopTen.one mingħajr kont. Agħżel leaderboard, daħħal l-isem tan-negozju u l-websajt, u ċċekkja d-dettalji qabel ma tħallas.",
+    "Dak li tikseb għall-offerta tiegħek",
+    [
+      "Kull offerta hija Stripe ħlas wieħed ta' ",
+      "$1–$9,999 USD",
+      ", inkluża kwalunkwe taxxa applikabbli. Il-limitu japplika għal kull ħlas. Tista 'terġa' tagħmel offerta, u t-total jista 'jaqbeż $9,999."
+    ],
+    "Kull ħlas ikkonfermat iżid il-valur sħiħ tiegħu mat-total tan-negozju fuq il-leaderboard magħżula. Offerta la tiggarantixxi pożizzjoni fissa u lanqas post fil-Top 10.",
+    "Ippromwovini · Abbonament ta' kull xahar",
+    "Il-banner ta' reklamar li skrollja juri l-isem tan-negozju tiegħek, il-bandiera tal-pajjiż u l-logo tal-websajt, jew inizjali jekk il-logo ma jkunx disponibbli. Il-lista tiegħek torbot mal-websajt tiegħek u tidher fil-klassifiki kollha. Ma tbiddilx il-klassifikazzjoni tiegħek. Ibgħat biss informazzjoni li għandek permess biex tirreklama.",
+    [
+      "Stripe iħallas ",
+      "USD 9.99 kull xahar",
+      ", inklużi t-taxxi applikabbli, li jibdew waqt iċ-checkout. L-abbonament jiġġedded awtomatikament sakemm jiġi kkanċellat. ",
+      "Immaniġġja jew tikkanċella l-abbonament tiegħek",
+      " bl-email li użajt waqt iċ-checkout. Jekk tikkanċella, in-negozju tiegħek jibqa' viżibbli sa tmiem il-perjodu imħallas. Jekk it-tiġdid ifalli, il-viżibilità tieqaf meta jintemm il-perjodu imħallas."
+    ],
+    "Kif jaħdmu l-klassifiki",
+    [
+      "Aħna niġbru l-offerti skont id-dominju tal-websajt. Pereżempju, ",
+      "www.velo.ch",
+      " u ",
+      "velo.ch",
+      " jgħoddu flimkien. Kull pajjiż u l-leaderboard globali għandhom totali separati. Offerta $10 fl-Isvizzera u offerta globali $5 jgħoddu bħala $10 fl-Isvizzera u $5 globalment."
+    ],
+    "In-negozju bl-ogħla totali jikklassifika l-ewwel. F'każ ta' rabta, in-negozju li laħaq dak it-total qabel jikklassifika ogħla.",
+    "Xi tfisser lista",
+    "L-isem tan-negozju, id-dominju u t-total huma pubbliċi. Aħna nżommu l-ismijiet tal-offerenti barra mil-leaderboard. Stripe jipproċessa d-dettalji tal-ħlas. Offerta ma tagħtik l-ebda kontroll fuq profil tan-negozju jew awtorità biex toħroġ vawċers f'isimha.",
+    "Offerti u vawċers",
+    "L-offerti mmarkati “Eżempju” huma simulazzjonijiet mingħajr valur kummerċjali. L-offerti reali jeħtieġu l-kunsens tan-negozju u reviżjoni tal-awtorità tar-rappreżentant tiegħu. In-negozju tal-ħruġ jiddefinixxi l-iskont, it-termini u l-kwantità. Itlob vawċer wieħed għal kull kont għal kull offerta. Uri l-QR jew referenza individwali qabel ma tħallas. In-negozju tal-ħruġ jikkonferma l-użu fil-bank.",
+    "Kuntatt u rifużjonijiet",
+    [
+      "Rotabo fl-Isvizzera topera l-kont tal-ħlas. Biex titlob tneħħija tal-lista jew rifużjoni, ibgħat email lil ",
+      "topten.one.ch@gmail.com",
+      ". Inkludi d-dominju u l-leaderboard. Għal rifużjoni, żid id-data tal-ħlas u l-ammont. Żomm id-dettalji tal-karta barra mill-messaġġ tiegħek."
+    ],
+    "Lura għall-klassifiki",
+    "Privatezza"
+  ],
+  "privacy": [
+    "Privatezza",
+    [
+      "Tista' tagħmel offerta mingħajr kont TopTen.one. It-tmexxija pubblika turi l-",
+      "isem tan-negozju, id-dominju tal-websajt u l-offerti totali f'USD",
+      ". Ma jurix min ħallas."
+    ],
+    "Ħlasijiet permezz ta' Stripe",
+    "Il-pagamenti tal-mistednin mhumiex anonimi għal Stripe. Stripe jiġbor indirizz biex jikkalkula t-taxxi għall-promozzjoni u jipproċessa l-ħlas tiegħek u d-dettalji ta' kuntatt. L-ebda merkanzija ma tintbagħat. TopTen.one ma jaħżenx l-indirizz fil-klassifiki. Rotabo fl-Isvizzera topera l-kont tal-ħlas. TopTen.one ma jaħżenx id-dettalji tal-kard tiegħek.",
+    "Dak li nirreġistraw",
+    "Biex tgħodd kull ħlas darba, tikkalkula klassifiki u tfittex ħlas meta tikkuntattjana, nużaw Supabase biex naħżnu l-ID tas-sessjoni Stripe, ID talba, leaderboard, isem tan-negozju, dominju, ammont sħiħ f'ċenteżmi Amerikani u data.",
+    "Reklamar ta' kull xahar",
+    "Stripe jimmaniġġja l-abbonament u l-email tal-kontijiet tiegħek. Biex nuru promozzjonijiet imħallsa, aħna naħżnu l-IDs tal-avvenimenti u l-abbonamenti ta’ Stripe, il-perjodi ta’ ħlas, u l-isem tan-negozju, id-dominju tal-websajt u l-pajjiż f’Supabase. Il-banner tar-reklamar juri pubblikament l-isem tan-negozju, il-link tal-websajt, il-bandiera tal-pajjiż u logo miġbura mill-websajt permezz ta' Cloudflare meta disponibbli.",
+    "Kontijiet tan-negozju u vawċers",
+    "Supabase jimmaniġġja s-sign-in permezz ta' Google jew email. Cloudflare jagħti links ta' dħul ta' darba għall-indirizz elettroniku tiegħek. Aħna naħżnu l-ID tal-kont, l-email, id-dettalji tal-applikazzjoni, il-kunsens u r-rekord tar-reviżjoni. L-offerti approvati juru l-isem tan-negozju, il-post, id-dominju, l-iskont, il-kodiċi tal-kampanja, it-termini u l-kwantità disponibbli. Aħna naħżnu l-IDs tal-vawċers individwali, il-links tal-kontijiet u d-dati tat-talba u l-fidwa biex nevitaw l-użu mill-ġdid. In-negozju jista 'jiċċekkja vawċer mingħajr ma jara l-email tal-klijent.",
+    "Meta żżur",
+    "Għal negozji kklassifikati, servizz Cloudflare jitlob it-titlu, id-deskrizzjoni u l-immaġni tal-websajt pubblika billi juża l-klassifikazzjoni u d-dominju magħżula. Il-browser tiegħek jgħabbi l-previżjoni permezz ta' dan is-servizz. L-għażla tal-karta tiftaħ is-sit tan-negozju stess f'tab ġdida.",
+    "GitHub Pages jospita s-sit. Il-browser tiegħek jaħżen il-lingwa tiegħek, is-sessjoni ta' dħul, vawċers ta' eżempju u abbozzi temporanji ta' offerta. Ir-ritratti QR huma dekodifikati fuq it-tagħmir tiegħek. Ir-referenza tal-vawċer biss tintbagħat għall-iċċekkjar. Aħna ma ntraċċakx għar-reklamar.",
+    "Mistoqsijiet u talbiet",
+    [
+      "Għal mistoqsijiet dwar il-privatezza, tneħħija tal-elenkar jew talbiet għal rifużjoni, ibgħat email ",
+      "topten.one.ch@gmail.com",
+      ". Inkludi d-dominju u l-leaderboard rilevanti. Jekk jogħġbok ħalli barra d-dettalji tal-kard."
+    ],
+    "Lura għall-klassifiki",
+    "Termini ta' użu"
+  ],
+  "language": "Lingwa"
+}

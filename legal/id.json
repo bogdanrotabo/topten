@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Ketentuan penggunaan",
+    "Siapa pun dapat membayar untuk mempromosikan bisnis di TopTen.one tanpa akun. Pilih papan peringkat, masukkan nama bisnis dan situs web, dan periksa detailnya sebelum Anda membayar.",
+    "Apa yang Anda dapatkan untuk tawaran Anda",
+    [
+      "Setiap tawaran adalah pembayaran Stripe tunggal sebesar ",
+      "$1–$9,999 USD",
+      ", termasuk pajak yang berlaku. Batasan tersebut berlaku untuk setiap pembayaran. Anda dapat menawar lagi, dan totalnya dapat melebihi $9,999."
+    ],
+    "Setiap pembayaran yang dikonfirmasi menambahkan nilai penuhnya ke total bisnis di papan peringkat yang dipilih. Tawaran tidak menjamin posisi tetap atau tempat di 10 Besar.",
+    "Promosikan saya · Langganan bulanan",
+    "Spanduk iklan bergulir menampilkan nama bisnis Anda, bendera negara dan logo situs web, atau inisial jika logo tidak tersedia. Daftar Anda tertaut ke situs web Anda dan muncul di semua peringkat. Itu tidak mengubah peringkat Anda. Kirimkan hanya informasi yang Anda punya izin untuk beriklan.",
+    [
+      "Biaya Stripe ",
+      "USD 9.99 setiap bulan",
+      ", termasuk pajak yang berlaku, dimulai saat pembayaran. Langganan diperpanjang secara otomatis hingga dibatalkan. ",
+      "Kelola atau batalkan langganan Anda",
+      " dengan email yang Anda gunakan saat checkout. Jika Anda membatalkan, bisnis Anda tetap terlihat hingga akhir periode pembayaran. Jika perpanjangan gagal, visibilitas berhenti ketika periode pembayaran berakhir."
+    ],
+    "Cara kerja pemeringkatan",
+    [
+      "Kami mengelompokkan tawaran berdasarkan domain situs web. Misalnya, ",
+      "www.velo.ch",
+      " dan ",
+      "velo.ch",
+      " dihitung bersama. Setiap negara dan papan peringkat global memiliki total yang berbeda. Tawaran $10 di Swiss dan tawaran global $5 dihitung sebagai $10 di Swiss dan $5 secara global."
+    ],
+    "Bisnis dengan total tertinggi menduduki peringkat pertama. Jika terjadi seri, bisnis yang mencapai jumlah tersebut sebelumnya memiliki peringkat lebih tinggi.",
+    "Apa arti sebuah daftar",
+    "Nama bisnis, domain, dan total bersifat publik. Kami tidak mencantumkan nama penawar di papan peringkat. Stripe memproses detail pembayaran. Tawaran tidak memberi Anda kendali atas profil bisnis atau wewenang untuk menerbitkan voucher atas namanya.",
+    "Penawaran dan voucher",
+    "Penawaran bertanda “Contoh” adalah simulasi tanpa nilai komersial. Penawaran nyata memerlukan persetujuan bisnis dan peninjauan otoritas perwakilannya. Bisnis penerbit menentukan diskon, syarat dan kuantitas. Klaim satu voucher per akun per penawaran. Tunjukkan QR atau referensi individu sebelum membayar. Perusahaan penerbit mengonfirmasi penggunaan di konter.",
+    "Kontak dan pengembalian uang",
+    [
+      "Rotabo di Swiss mengoperasikan akun pembayaran. Untuk meminta penghapusan daftar atau pengembalian dana, kirim email ke ",
+      "topten.one.ch@gmail.com",
+      ". Sertakan domain dan papan peringkat. Untuk pengembalian dana, tambahkan tanggal dan jumlah pembayaran. Jauhkan detail kartu dari pesan Anda."
+    ],
+    "Kembali ke peringkat",
+    "Privasi"
+  ],
+  "privacy": [
+    "Privasi",
+    [
+      "Anda dapat menawar tanpa akun TopTen.one. Papan peringkat publik menunjukkan ",
+      "nama bisnis, domain situs web, dan total tawaran dalam USD",
+      ". Itu tidak menampilkan siapa yang membayar."
+    ],
+    "Pembayaran melalui Stripe",
+    "Pembayaran tamu tidak bersifat anonim bagi Stripe. Stripe mengumpulkan alamat untuk menghitung pajak untuk promosi dan memproses pembayaran serta detail kontak Anda. Tidak ada barang yang dikirim. TopTen.one tidak menyimpan alamat di peringkat. Rotabo di Swiss mengoperasikan akun pembayaran. TopTen.one tidak menyimpan detail kartu Anda.",
+    "Apa yang kami rekam",
+    "Untuk menghitung setiap pembayaran satu kali, menghitung peringkat, dan mencari pembayaran saat Anda menghubungi kami, kami menggunakan Supabase untuk menyimpan ID sesi Stripe, ID permintaan, papan peringkat, nama bisnis, domain, jumlah penuh dalam sen AS, dan tanggal.",
+    "Iklan bulanan",
+    "Stripe mengelola email langganan dan penagihan Anda. Untuk menampilkan promosi berbayar, kami menyimpan ID peristiwa dan langganan Stripe, periode pembayaran, dan nama bisnis, domain situs web, dan negara di Supabase. Spanduk iklan secara publik menampilkan nama bisnis, tautan situs web, bendera negara, dan logo yang diambil dari situs web melalui Cloudflare bila tersedia.",
+    "Akun bisnis dan voucher",
+    "Supabase menangani proses masuk melalui Google atau email. Cloudflare mengirimkan tautan masuk satu kali ke alamat email Anda. Kami menyimpan ID akun, email, detail aplikasi, persetujuan, dan catatan ulasan. Penawaran yang disetujui menampilkan nama bisnis, lokasi, domain, diskon, kode kampanye, persyaratan, dan kuantitas yang tersedia. Kami menyimpan ID voucher individual, tautan akun, serta tanggal klaim dan penukaran untuk mencegah penggunaan kembali. Bisnis dapat memeriksa voucher tanpa melihat email pelanggan.",
+    "Saat Anda berkunjung",
+    "Untuk bisnis yang diperingkat, layanan Cloudflare meminta judul, deskripsi, dan gambar situs web publik menggunakan peringkat dan domain yang dipilih. Browser Anda memuat pratinjau melalui layanan ini. Memilih kartu akan membuka situs bisnis itu sendiri di tab baru.",
+    "GitHub Pages menghosting situs tersebut. Browser Anda menyimpan bahasa Anda, sesi masuk, contoh voucher, dan draf penawaran sementara. Foto QR diterjemahkan pada perangkat Anda. Hanya referensi voucher yang dikirim untuk diperiksa. Kami tidak melacak Anda untuk iklan.",
+    "Pertanyaan dan permintaan",
+    [
+      "Untuk pertanyaan privasi, penghapusan daftar, atau permintaan pengembalian dana, kirim email ke ",
+      "topten.one.ch@gmail.com",
+      ". Sertakan domain dan papan peringkat yang relevan. Harap tinggalkan detail kartu."
+    ],
+    "Kembali ke peringkat",
+    "Ketentuan penggunaan"
+  ],
+  "language": "Bahasa"
+}

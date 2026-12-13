@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Warunki użytkowania",
+    "Każdy może zapłacić za promowanie swojej firmy na TopTen.one bez posiadania konta. Wybierz tabelę wyników, wprowadź nazwę firmy i witrynę internetową oraz sprawdź szczegóły, zanim zapłacisz.",
+    "Co otrzymasz za swoją ofertę",
+    [
+      "Każda oferta stanowi pojedynczą płatność Stripe w wysokości ",
+      "$1–$9,999 USD",
+      ", w tym wszelki należny podatek. Limit dotyczy każdej płatności. Możesz licytować ponownie, a łączna kwota może przekroczyć $9,999."
+    ],
+    "Każda potwierdzona płatność dodaje swoją pełną wartość do sumy firmy w wybranej tabeli liderów. Złożenie oferty nie gwarantuje ani stałej pozycji, ani miejsca w pierwszej dziesiątce.",
+    "Promuj mnie · Miesięczna subskrypcja",
+    "Przewijany baner reklamowy wyświetla nazwę Twojej firmy, flagę kraju i logo witryny lub inicjał, jeśli logo jest niedostępne. Twój wpis prowadzi do Twojej witryny i pojawia się we wszystkich rankingach. Nie zmienia to Twojego rankingu. Przesyłaj tylko te informacje, na których reklamowanie masz pozwolenie.",
+    [
+      "Stripe opłaty ",
+      "USD 9.99 co miesiąc",
+      ", w tym obowiązujące podatki, począwszy od momentu płatności. Subskrypcja odnawia się automatycznie do momentu jej anulowania. ",
+      "Zarządzaj subskrypcją lub anuluj ją",
+      " za pomocą adresu e-mail użytego przy kasie. Jeśli anulujesz, Twoja firma pozostanie widoczna do końca opłaconego okresu. Jeśli odnowienie się nie powiedzie, widoczność zostanie zatrzymana po zakończeniu płatnego okresu."
+    ],
+    "Jak działają rankingi",
+    [
+      "Oferty grupujemy według domeny serwisu. Na przykład ",
+      "www.velo.ch",
+      " i ",
+      "velo.ch",
+      " liczą się razem. Każdy kraj i globalna tabela liderów mają osobne sumy. Oferta $10 w Szwajcarii i globalna oferta $5 liczą się jako $10 w Szwajcarii i $5 na całym świecie."
+    ],
+    "Firma z największą sumą zajmuje pierwsze miejsce. W przypadku remisu firma, która wcześniej osiągnęła tę sumę, zajmuje wyższą pozycję.",
+    "Co oznacza wpis",
+    "Nazwa firmy, domena i suma są publiczne. Nie umieszczamy nazw oferentów w tabeli liderów. Stripe przetwarza szczegóły płatności. Oferta nie daje Ci żadnej kontroli nad profilem firmy ani uprawnień do wystawiania kuponów w jej imieniu.",
+    "Oferty i kupony",
+    "Oferty oznaczone „Przykład” są symulacjami bez wartości komercyjnej. Prawdziwe oferty wymagają zgody przedsiębiorcy i sprawdzenia uprawnień jego przedstawiciela. Firma wydająca określa rabat, warunki i ilość. Odbierz jeden kupon na konto na każdą ofertę. Przed dokonaniem płatności pokaż indywidualny kod QR lub numer referencyjny. Firma wydająca potwierdza użycie przy kasie.",
+    "Kontakt i zwrot pieniędzy",
+    [
+      "Rotabo w Szwajcarii obsługuje rachunek płatniczy. Aby poprosić o usunięcie aukcji lub zwrot pieniędzy, wyślij e-mail na adres ",
+      "topten.one.ch@gmail.com",
+      ". Uwzględnij domenę i tabelę wyników. Aby otrzymać zwrot pieniędzy, dodaj datę i kwotę płatności. Nie umieszczaj danych karty w wiadomości."
+    ],
+    "Wróć do rankingów",
+    "Prywatność"
+  ],
+  "privacy": [
+    "Prywatność",
+    [
+      "Możesz licytować bez konta TopTen.one. Publiczny ranking pokazuje ",
+      "nazwa firmy, domena witryny i łączne stawki w USD",
+      ". Nie wyświetla, kto zapłacił."
+    ],
+    "Płatności poprzez Stripe",
+    "Płatności gości nie są anonimowe dla Stripe. Stripe zbiera adres w celu obliczenia podatków w ramach promocji oraz przetwarza Twoje dane dotyczące płatności i dane kontaktowe. Żaden towar nie jest wysyłany. TopTen.one nie przechowuje adresu w rankingach. Rotabo w Szwajcarii obsługuje rachunek płatniczy. TopTen.one nie przechowuje danych Twojej karty.",
+    "Co nagrywamy",
+    "Aby zliczyć każdą płatność raz, obliczyć rankingi i sprawdzić płatność, gdy się z nami skontaktujesz, używamy Supabase do przechowywania identyfikatora sesji Stripe, identyfikatora żądania, tabeli wyników, nazwy firmy, domeny, pełnej kwoty w centach amerykańskich i daty.",
+    "Reklama miesięczna",
+    "Stripe zarządza Twoją subskrypcją i pocztą e-mail dotyczącą rozliczeń. Aby wyświetlać płatne promocje, przechowujemy w Supabase identyfikatory wydarzeń i subskrypcji Stripe, okresy płatności oraz nazwę firmy, domenę witryny i kraj. Baner reklamowy wyświetla publicznie nazwę firmy, link do strony internetowej, flagę kraju i logo pobrane z witryny za pośrednictwem Cloudflare, jeśli jest dostępne.",
+    "Konta firmowe i vouchery",
+    "Supabase obsługuje logowanie poprzez Google lub e-mail. Cloudflare dostarcza jednorazowe linki do logowania na Twój adres e-mail. Przechowujemy identyfikator konta, adres e-mail, dane aplikacji, zgodę i zapis recenzji. Zatwierdzone oferty wyświetlają nazwę firmy, lokalizację, domenę, rabat, kod kampanii, warunki i dostępną ilość. Przechowujemy indywidualne identyfikatory kuponów, linki do kont oraz daty roszczeń i realizacji, aby zapobiec ponownemu wykorzystaniu. Firma może sprawdzić kupon bez sprawdzania adresu e-mail klienta.",
+    "Kiedy odwiedzasz",
+    "W przypadku firm rankingowych usługa Cloudflare żąda tytułu, opisu i obrazu publicznej witryny internetowej przy użyciu wybranego rankingu i domeny. Twoja przeglądarka ładuje podgląd za pośrednictwem tej usługi. Wybranie karty otwiera stronę internetową firmy w nowej karcie.",
+    "GitHub Pages hostuje witrynę. Twoja przeglądarka przechowuje Twój język, sesję logowania, przykładowe kupony i tymczasowe wersje robocze ofert. Zdjęcia QR są dekodowane na Twoim urządzeniu. Do sprawdzenia wysyłany jest wyłącznie numer kuponu. Nie śledzimy Cię w celach reklamowych.",
+    "Pytania i prośby",
+    [
+      "W przypadku pytań dotyczących prywatności, usunięcia wpisów lub próśb o zwrot pieniędzy, wyślij e-mail na adres ",
+      "topten.one.ch@gmail.com",
+      ". Dołącz odpowiednią domenę i tabelę wyników. Proszę pominąć dane karty."
+    ],
+    "Wróć do rankingów",
+    "Warunki użytkowania"
+  ],
+  "language": "Język"
+}

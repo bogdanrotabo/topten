@@ -1,4 +1,5 @@
 import { BOARDS } from "./boards.ts";
+import { checkoutLanguage } from "./locales.ts";
 
 const FLOW = "topten_bid_v1";
 export const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -45,7 +46,7 @@ function bidCents(value: unknown) {
 
 export function buildCheckout(input: unknown, productId: string) {
   if (!isRecord(input)) throw new TypeError("invalid_input");
-  const { board, lang, requestId } = input;
+  const { board, requestId } = input;
   const company = companyName(input.name);
   const domain = websiteDomain(input.website);
   const cents = bidCents(input.amount);
@@ -53,16 +54,16 @@ export function buildCheckout(input: unknown, productId: string) {
   if (!domain) throw new TypeError("invalid_website");
   if (!cents) throw new TypeError("invalid_amount");
   if (typeof board !== "string" || !BOARDS.includes(board)) throw new TypeError("invalid_board");
-  if (lang !== "en" && lang !== "ro") throw new TypeError("invalid_lang");
+  const { lang, locale } = checkoutLanguage(input.lang);
   if (typeof requestId !== "string" || !UUID_V4.test(requestId)) throw new TypeError("invalid_requestId");
 
   const returnUrl = "https://topten.one/?lang=" + lang + "&board=" + board + "&payment=";
   const message = lang === "ro"
     ? "Promovare în clasamentul " + board + ". Asistență la topten.one.ch@gmail.com"
-    : "Promotion in the " + board + " ranking. Contact topten.one.ch@gmail.com for help.";
+    : lang === "en" ? "Promotion in the " + board + " ranking. Contact topten.one.ch@gmail.com for help." : null;
   return {
     mode: "payment" as const,
-    locale: lang,
+    locale,
     customer_creation: "if_required" as const,
     client_reference_id: requestId,
     integration_identifier: "topten_bid_rgsmjjyk",
@@ -80,7 +81,7 @@ export function buildCheckout(input: unknown, productId: string) {
     }],
     metadata: { flow: FLOW, board, company, domain, cents: String(cents), request_id: requestId },
     payment_intent_data: { description: "TopTen.one " + board + " · " + company + " (" + domain + ")" },
-    custom_text: { submit: { message } },
+    ...(message ? { custom_text: { submit: { message } } } : {}),
     success_url: returnUrl + "success&session_id={CHECKOUT_SESSION_ID}",
     cancel_url: returnUrl + "cancelled",
   };

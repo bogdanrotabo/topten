@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Pogoji uporabe",
+    "Vsakdo lahko plača za promocijo podjetja na TopTen.one brez računa. Izberite lestvico najboljših, vnesite ime podjetja in spletno mesto ter preverite podrobnosti, preden plačate.",
+    "Kaj dobite za svojo ponudbo",
+    [
+      "Vsaka ponudba je eno samo plačilo Stripe v višini ",
+      "$1–$9,999 USD",
+      ", vključno z vsemi veljavnimi davki. Omejitev velja za vsako plačilo. Ponovno lahko ponudite in skupni znesek lahko preseže $9,999."
+    ],
+    "Vsako potrjeno plačilo doda svojo polno vrednost vsoti podjetja na izbrani lestvici najboljših. Ponudba ne zagotavlja niti fiksnega položaja niti mesta med 10 najboljših.",
+    "Promoviraj me · Mesečna naročnina",
+    "Drseča oglasna pasica prikazuje ime vašega podjetja, zastavo države in logotip spletnega mesta ali začetnico, če logotip ni na voljo. Vaš seznam je povezan z vašim spletnim mestom in je prikazan na vseh lestvicah. To ne spremeni vaše uvrstitve. Pošljite le informacije, za katere imate dovoljenje za oglaševanje.",
+    [
+      "Stripe zaračuna ",
+      "USD 9.99 vsak mesec",
+      ", vključno z veljavnimi davki, od blagajne. Naročnina se samodejno obnavlja do preklica. ",
+      "Upravljajte ali prekličite svojo naročnino",
+      " z e-poštnim naslovom, ki ste ga uporabili na blagajni. Če prekličete, ostane vaše podjetje vidno do konca plačanega obdobja. Če obnova ne uspe, se vidnost ustavi, ko se plačano obdobje konča."
+    ],
+    "Kako deluje lestvica",
+    [
+      "Ponudbe združujemo glede na domeno spletne strani. Na primer, ",
+      "www.velo.ch",
+      " in ",
+      "velo.ch",
+      " štejeta skupaj. Vsaka država in svetovna lestvica najboljših imata ločene skupne vrednosti. Ponudba $10 v Švici in globalna ponudba $5 štejeta kot $10 v Švici in $5 globalno."
+    ],
+    "Podjetje z najvišjo vsoto je na prvem mestu. V primeru izenačenja se podjetje, ki je prej doseglo to skupno vrednost, uvrsti višje.",
+    "Kaj pomeni seznam",
+    "Ime podjetja, domena in vsota so javni. Imena ponudnikov ne puščamo na lestvici najboljših. Stripe obdeluje podatke o plačilu. Ponudba vam ne daje nadzora nad poslovnim profilom ali pooblastila za izdajanje bonov v njegovem imenu.",
+    "Ponudbe in boni",
+    "Ponudbe z oznako »Primer« so simulacije brez komercialne vrednosti. Za prave ponudbe sta potrebna soglasje podjetja in pregled pooblastil njegovega zastopnika. Popust, pogoje in količino določi izdajatelj. Zahtevajte en kupon na račun na ponudbo. Pred plačilom pokažite posamezni QR ali referenco. Izdajatelj potrdi uporabo na okencu.",
+    "Kontakt in vračila",
+    [
+      "Rotabo v Švici vodi plačilni račun. Če želite zahtevati odstranitev seznama ali vračilo denarja, pošljite e-pošto ",
+      "topten.one.ch@gmail.com",
+      ". Vključite domeno in lestvico najboljših. Za vračilo dodajte datum plačila in znesek. Naj podrobnosti o kartici niso v sporočilu."
+    ],
+    "Nazaj na lestvice",
+    "Zasebnost"
+  ],
+  "privacy": [
+    "Zasebnost",
+    [
+      "Dražite lahko brez računa TopTen.one. Javna lestvica najboljših prikazuje ",
+      "ime podjetja, domeno spletnega mesta in skupne ponudbe v USD",
+      ". Ne prikazuje kdo je plačal."
+    ],
+    "Plačila prek Stripe",
+    "Plačila gostov za Stripe niso anonimna. Stripe zbere naslov za izračun davkov za promocijo ter obdela vaše plačilne in kontaktne podatke. Blago se ne pošilja. TopTen.one ne shranjuje naslova na lestvici. Rotabo v Švici vodi plačilni račun. TopTen.one ne shranjuje podatkov o vaši kartici.",
+    "Kar posnamemo",
+    "Za enkratno štetje vsakega plačila, izračun uvrstitve in iskanje plačila, ko stopite v stik z nami, uporabljamo Supabase za shranjevanje ID-ja seje Stripe, ID-ja zahteve, lestvice najboljših, imena podjetja, domene, celotnega zneska v ameriških centih in datuma.",
+    "Mesečno oglaševanje",
+    "Stripe upravlja vašo naročnino in e-pošto za obračunavanje. Za prikaz plačanih promocij hranimo ID-je dogodkov in naročnin Stripe, plačilna obdobja ter ime podjetja, domeno spletnega mesta in državo v Supabase. Oglasna pasica javno prikazuje ime podjetja, povezavo do spletnega mesta, zastavo države in logotip, pridobljen s spletnega mesta prek Cloudflare, ko je na voljo.",
+    "Poslovni računi in boni",
+    "Supabase obravnava prijavo prek Google ali e-pošte. Cloudflare dostavi povezave za enkratno prijavo na vaš e-poštni naslov. Shranjujemo ID računa, e-pošto, podatke o prijavi, soglasje in zapis pregleda. Odobrene ponudbe prikazujejo ime podjetja, lokacijo, domeno, popust, kodo akcije, pogoje in razpoložljivo količino. Shranjujemo posamezne ID-je kuponov, povezave do računov ter datume zahtevkov in unovčitev, da preprečimo ponovno uporabo. Podjetje lahko preveri kupon, ne da bi videlo e-pošto stranke.",
+    "Ko obiščete",
+    "Za razvrščena podjetja storitev Cloudflare zahteva naslov, opis in sliko javnega spletnega mesta z uporabo izbrane uvrstitve in domene. Vaš brskalnik naloži predogled prek te storitve. Če izberete kartico, se na novem zavihku odpre spletno mesto podjetja.",
+    "GitHub Pages gosti spletno mesto. Vaš brskalnik shranjuje vaš jezik, prijavno sejo, primere kuponov in začasne osnutke ponudb. Fotografije QR so dekodirane v vaši napravi. V preverjanje se pošlje le referenca kupona. Ne sledimo vam zaradi oglaševanja.",
+    "Vprašanja in prošnje",
+    [
+      "Za vprašanja glede zasebnosti, odstranitve seznama ali zahteve za vračilo denarja pošljite e-pošto ",
+      "topten.one.ch@gmail.com",
+      ". Vključite ustrezno domeno in lestvico najboljših. Prosimo, izpustite podatke o kartici."
+    ],
+    "Nazaj na lestvice",
+    "Pogoji uporabe"
+  ],
+  "language": "Jezik"
+}

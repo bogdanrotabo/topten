@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Kasutustingimused",
+    "Igaüks saab maksta ettevõtte TopTen.one reklaamimise eest ilma kontota. Valige edetabel, sisestage ettevõtte nimi ja veebisait ning kontrollige enne maksmist üksikasju.",
+    "Mida saate oma pakkumise eest",
+    [
+      "Iga pakkumine on üks Stripe makse summas ",
+      "$1–$9,999 USD",
+      ", sealhulgas kõik kohaldatavad maksud. Limiit kehtib iga makse kohta. Saate uuesti pakkumise teha ja kogusumma võib ületada $9,999."
+    ],
+    "Iga kinnitatud makse lisab kogu väärtuse valitud edetabeli ettevõtte kogusummale. Pakkumine ei garanteeri kindlat positsiooni ega kohta Top 10 hulgas.",
+    "Reklaamige mind · Kuu tellimus",
+    "Kerival reklaambänneril kuvatakse teie ettevõtte nimi, riigi lipp ja veebisaidi logo või initsiaalid, kui logo pole saadaval. Teie kirje lingib teie veebisaidile ja kuvatakse kõigis pingereas. See ei muuda teie edetabelit. Esitage ainult teave, mille reklaamimiseks teil on luba.",
+    [
+      "Stripe tasud ",
+      "USD 9.99 iga kuu",
+      ", sealhulgas kohaldatavad maksud, alates kassast. Tellimus uueneb automaatselt kuni tühistamiseni. ",
+      "Hallake või tühistage oma tellimus",
+      " e-posti aadressiga, mida kassas kasutasite. Kui tühistate, jääb teie ettevõte nähtavaks kuni tasulise perioodi lõpuni. Kui uuendamine ebaõnnestub, peatub nähtavus tasulise perioodi lõppedes."
+    ],
+    "Kuidas edetabel töötab",
+    [
+      "Rühmitame pakkumised veebisaidi domeeni järgi. Näiteks ",
+      "www.velo.ch",
+      " ja ",
+      "velo.ch",
+      " lähevad arvesse. Igal riigil ja ülemaailmsel edetabelil on eraldi kogusummad. $10 pakkumine Šveitsis ja $5 ülemaailmne pakkumine loetakse Šveitsis $10-ks ja kogu maailmas $5-ks."
+    ],
+    "Esikohal on kõige suurema kogusummaga ettevõte. Võrdse tulemuse korral on varem selle kogusumma saavutanud ettevõte kõrgemal kohal.",
+    "Mida loetlemine tähendab",
+    "Ettevõtte nimi, domeen ja kogusumma on avalikud. Jätame pakkujate nimed edetabelist välja. Stripe töötleb makse üksikasju. Pakkumine ei anna teile kontrolli ettevõtte profiili üle ega volitusi selle nimel vautšereid väljastada.",
+    "Pakkumised ja vautšerid",
+    "Näidismärgiga pakkumised on simulatsioonid, millel puudub kaubanduslik väärtus. Tõeliste pakkumiste jaoks on vaja ettevõtte nõusolekut ja tema esindaja volituste ülevaatamist. Väljastav ettevõte määrab allahindluse, tingimused ja koguse. Saate ühe vautšeri konto kohta ühe pakkumise kohta. Enne maksmist näidake individuaalset QR-koodi või viidet. Väljastav ettevõte kinnitab kassas kasutamist.",
+    "Kontakt ja raha tagastamine",
+    [
+      "Rotabo Šveitsis haldab maksekontot. Kirje eemaldamise või raha tagasimaksmise taotlemiseks saatke e-kiri ",
+      "topten.one.ch@gmail.com",
+      ". Kaasake domeen ja edetabel. Tagasimakse saamiseks lisage maksekuupäev ja summa. Hoidke kaardi andmed oma sõnumist eemal."
+    ],
+    "Tagasi edetabeli juurde",
+    "Privaatsus"
+  ],
+  "privacy": [
+    "Privaatsus",
+    [
+      "Saate teha pakkumisi ilma TopTen.one kontota. Avalikul edetabelil kuvatakse ",
+      "ettevõtte nimi, veebisaidi domeen ja pakkumiste kogusumma USD",
+      ". See ei näita, kes maksis."
+    ],
+    "Maksed läbi Stripe",
+    "Külaliste maksed ei ole Stripe jaoks anonüümsed. Stripe kogub kampaania maksude arvutamiseks aadressi ning töötleb teie makse- ja kontaktandmeid. Kaupa ei saadeta. TopTen.one ei salvesta aadressi pingereas. Rotabo Šveitsis haldab maksekontot. TopTen.one ei salvesta teie kaardi andmeid.",
+    "Mida me salvestame",
+    "Iga makse ühekordseks loendamiseks, pingerea arvutamiseks ja makse otsimiseks, kui võtate meiega ühendust, kasutame faili Supabase, et salvestada Stripe seansi ID, taotluse ID, edetabel, ettevõtte nimi, domeen, kogu summa USA sentides ja kuupäev.",
+    "Igakuine reklaam",
+    "Stripe haldab teie tellimust ja arveldusmeili. Tasuliste reklaamide kuvamiseks salvestame Supabase'i sündmuste ja tellimuste ID-d, makseperioodid ning ettevõtte nime, veebisaidi domeeni ja riigi Stripe. Reklaamibänneril kuvatakse avalikult ettevõtte nimi, veebisaidi link, riigi lipp ja veebisaidilt Cloudflare kaudu hangitud logo, kui see on saadaval.",
+    "Ärikontod ja vautšerid",
+    "Supabase haldab sisselogimist Google või meili kaudu. Cloudflare edastab teie e-posti aadressile ühekordsed sisselogimislingid. Salvestame konto ID, e-posti aadressi, taotluse üksikasjad, nõusoleku ja ülevaatuse kirje. Kinnitatud pakkumistes kuvatakse ettevõtte nimi, asukoht, domeen, allahindlus, kampaaniakood, tingimused ja saadaolev kogus. Taaskasutamise vältimiseks salvestame individuaalsed vautšeri ID-d, kontolingid ning nõude- ja lunastamiskuupäevad. Ettevõte saab vautšerit kontrollida ilma kliendi meili nägemata.",
+    "Kui külastate",
+    "Edetatavate ettevõtete puhul küsib teenus Cloudflare avaliku veebisaidi pealkirja, kirjeldust ja pilti, kasutades valitud asetust ja domeeni. Teie brauser laadib eelvaate selle teenuse kaudu. Kaardi valimine avab ettevõtte enda saidi uuel vahekaardil.",
+    "GitHub Pages majutab saiti. Teie brauser salvestab teie keele, sisselogimisseansi, näidisvautšerid ja ajutiste pakkumiste mustandid. QR-fotod dekodeeritakse teie seadmes. Kontrollimiseks saadetakse ainult vautšeri viide. Me ei jälgi teid reklaamimise pärast.",
+    "Küsimused ja palved",
+    [
+      "Privaatsusega seotud küsimuste, kirjete eemaldamise või tagasimaksetaotluste korral saatke e-kiri ",
+      "topten.one.ch@gmail.com",
+      ". Kaasake asjakohane domeen ja edetabel. Palun jätke kaardi andmed välja."
+    ],
+    "Tagasi edetabeli juurde",
+    "Kasutustingimused"
+  ],
+  "language": "Keel"
+}

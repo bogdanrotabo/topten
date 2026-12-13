@@ -26,14 +26,20 @@ test("Checkout fixes one recurring price and copies only validated metadata to t
   assert.deepEqual(params, checkout());
 });
 
-test("language and company location are independent, return URLs stay on TopTen.one", () => {
-  for (const [lang, country] of [["en", "RO"], ["ro", "CH"]]) {
-    const params = checkout({ lang, country, success_url: "https://other.ch", cancel_url: "https://other.ch" });
-    assert.equal(params.locale, lang);
+test("all 38 promotion languages preserve selection on both return paths independent of country", () => {
+  const languages = "en it ro es fr de pt zh ar ja ko ru ms hi sw vi th id tr bn ur bg cs hr da et fi el ga lv lt hu mt nl pl sk sl sv".split(" ");
+  assert.equal(new Set(languages).size, 38);
+  for (const lang of languages) {
+    const country = lang === "en" ? "RO" : "CH";
+    const params = checkout({ lang, country, locale: "en", success_url: "https://other.ch", cancel_url: "https://other.ch" });
+    const root = "https://topten.one/?lang=" + lang + "&promotion=";
+    assert.equal(params.locale, ["ar", "hi", "sw", "bn", "ur", "ga"].includes(lang) ? "auto" : lang);
     assert.equal(params.metadata.country, country);
-    assert.equal(new URL(params.success_url).origin, "https://topten.one");
-    assert.equal(new URL(params.cancel_url).origin, "https://topten.one");
-    assert.match(params.success_url, /\{CHECKOUT_SESSION_ID\}/);
+    assert.equal(params.success_url, root + "success&promo_session={CHECKOUT_SESSION_ID}");
+    assert.equal(params.cancel_url, root + "cancelled");
+    if (lang === "en") assert.match(params.custom_text.submit.message, /USD 9\.99 each month/);
+    else if (lang === "ro") assert.match(params.custom_text.submit.message, /9,99 USD/);
+    else assert.equal(Object.hasOwn(params, "custom_text"), false);
   }
 });
 
@@ -42,7 +48,8 @@ test("requires explicit consent, a country, valid company details and a request 
   for (const changes of [
     { consent: false }, { consent: undefined }, { consent: "true" }, { consent: 1 },
     { country: "GLOBAL" }, { country: "ch" }, { country: "XX" }, { country: null },
-    { lang: "de" }, { requestId: "invalid" }, { company: " " }, { company: "x".repeat(81) },
+    { lang: "de-DE" }, { lang: "auto" }, { lang: "ar&promotion=success" }, { lang: ["en"] }, { lang: null },
+    { requestId: "invalid" }, { company: " " }, { company: "x".repeat(81) },
     { website: "localhost" }, { website: "https://owner@velo.ch" }, { website: "127.0.0.1" },
     { website: "javascript:alert(1)" }, { website: "https://velo.ch:8080" },
   ]) assert.throws(() => checkout(changes), TypeError, JSON.stringify(changes));

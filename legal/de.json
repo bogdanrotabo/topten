@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Nutzungsbedingungen",
+    "Jeder kann ohne Konto bezahlen, um ein Unternehmen auf TopTen.one zu bewerben. Wählen Sie eine Bestenliste, geben Sie den Firmennamen und die Website ein und überprüfen Sie die Details, bevor Sie bezahlen.",
+    "Was Sie für Ihr Gebot erhalten",
+    [
+      "Bei jedem Gebot handelt es sich um eine einzelne Stripe-Zahlung von ",
+      "$1–$9,999 USD",
+      ", einschließlich aller anfallenden Steuern. Das Limit gilt für jede Zahlung. Sie können erneut bieten und die Gesamtsumme kann $9,999 überschreiten."
+    ],
+    "Jede bestätigte Zahlung addiert ihren vollen Wert zur Gesamtsumme des Unternehmens in der ausgewählten Bestenliste. Ein Gebot garantiert weder eine feste Platzierung noch einen Platz in den Top 10.",
+    "Unternehmen bewerben · Monatsabonnement",
+    "Das scrollende Werbebanner zeigt Ihren Firmennamen, Ihre Landesflagge und Ihr Website-Logo oder einen Initialen, wenn das Logo nicht verfügbar ist. Ihr Eintrag verlinkt auf Ihre Website und erscheint in allen Rankings. Es ändert nichts an Ihrem Ranking. Senden Sie nur Informationen, für deren Werbung Sie berechtigt sind.",
+    [
+      "Stripe berechnet ab dem ersten Zahlungsvorgang ",
+      "monatlich USD 9.99",
+      " einschließlich aller anfallenden Steuern. Das Abonnement verlängert sich automatisch, bis Sie es kündigen. Mit der beim Bezahlen verwendeten E-Mail-Adresse können Sie ",
+      "Ihr Abonnement verwalten oder kündigen",
+      ". Nach einer Kündigung bleibt Ihr Unternehmen bis zum Ende des bezahlten Zeitraums sichtbar. Schlägt die Verlängerung fehl, endet die Anzeige mit Ablauf des bezahlten Zeitraums."
+    ],
+    "So funktionieren die Rankings",
+    [
+      "Wir gruppieren Gebote nach Website-Domain. Beispielsweise zählen ",
+      "www.velo.ch",
+      " und ",
+      "velo.ch",
+      " zusammen. Jedes Land und die globale Bestenliste haben separate Gesamtwerte. Ein $10-Gebot in der Schweiz und ein $5-Globalgebot gelten als $10 in der Schweiz und als $5 weltweit."
+    ],
+    "Das Unternehmen mit der höchsten Gesamtsumme steht an erster Stelle. Bei einem Gleichstand erhält das Unternehmen, das diese Summe früher erreicht hat, einen höheren Rang.",
+    "Was ein Eintrag bedeutet",
+    "Der Firmenname, die Domain und die Gesamtsumme sind öffentlich. Wir halten die Namen der Bieter aus der Bestenliste fern. Stripe verarbeitet Zahlungsdetails. Ein Gebot gibt Ihnen keine Kontrolle über ein Unternehmensprofil oder die Befugnis, in seinem Namen Gutscheine auszustellen.",
+    "Angebote und Gutscheine",
+    "Bei den mit „Beispiel“ gekennzeichneten Angeboten handelt es sich um Simulationen ohne kommerziellen Wert. Echte Angebote erfordern die Zustimmung des Unternehmens und eine Überprüfung der Befugnisse seines Vertreters. Das ausgebende Unternehmen legt den Rabatt, die Konditionen und die Menge fest. Fordern Sie einen Gutschein pro Konto und Angebot an. Zeigen Sie vor dem Bezahlen den individuellen QR oder die Referenz vor. Das ausgebende Unternehmen bestätigt die Nutzung am Schalter.",
+    "Kontakt und Rückerstattungen",
+    [
+      "Rotabo in der Schweiz betreibt das Zahlungskonto. Um eine Entfernung des Eintrags oder eine Rückerstattung zu beantragen, senden Sie eine E-Mail an ",
+      "topten.one.ch@gmail.com",
+      ". Fügen Sie die Domain und die Bestenliste hinzu. Fügen Sie für eine Rückerstattung das Zahlungsdatum und den Betrag hinzu. Halten Sie Kartendetails aus Ihrer Nachricht fern."
+    ],
+    "Zurück zur Rangliste",
+    "Datenschutz"
+  ],
+  "privacy": [
+    "Datenschutz",
+    [
+      "Sie können ohne ein TopTen.one-Konto bieten. Die öffentliche Bestenliste zeigt den ",
+      "Firmennamen, die Website-Domain und die Gesamtgebote in USD",
+      ". Es wird nicht angezeigt, wer bezahlt hat."
+    ],
+    "Zahlungen über Stripe",
+    "Gastzahlungen sind für Stripe nicht anonym. Stripe erfasst eine Adresse, um die Steuern für die Aktion zu berechnen, und verarbeitet Ihre Zahlungs- und Kontaktdaten. Es werden keine Waren versendet. TopTen.one speichert die Adresse nicht im Ranking. Rotabo in der Schweiz betreibt das Zahlungskonto. TopTen.one speichert Ihre Kartendaten nicht.",
+    "Was wir aufzeichnen",
+    "Um jede Zahlung einmal zu zählen, Rankings zu berechnen und eine Zahlung nachzuschlagen, wenn Sie uns kontaktieren, verwenden wir Supabase, um die Stripe-Sitzungs-ID, die Anforderungs-ID, die Rangliste, den Firmennamen, die Domain, den Gesamtbetrag in US-Cent und das Datum zu speichern.",
+    "Monatliche Werbung",
+    "Stripe verwaltet Ihre Abonnement- und Rechnungs-E-Mails. Um bezahlte Werbeaktionen anzuzeigen, speichern wir Stripe-Ereignis- und Abonnement-IDs, Zahlungszeiträume sowie den Firmennamen, die Website-Domain und das Land in Supabase. Das Werbebanner zeigt öffentlich den Firmennamen, den Website-Link, die Landesflagge und ein Logo an, das über Cloudflare von der Website abgerufen wurde, sofern verfügbar.",
+    "Geschäftskonten und Gutscheine",
+    "Supabase übernimmt die Anmeldung über Google oder E-Mail. Cloudflare liefert einmalige Anmeldelinks an Ihre E-Mail-Adresse. Wir speichern die Konto-ID, E-Mail, Bewerbungsdetails, Einwilligung und Bewertungsprotokoll. Bei genehmigten Angeboten werden der Firmenname, der Standort, die Domain, der Rabatt, der Kampagnencode, die Bedingungen und die verfügbare Menge angezeigt. Wir speichern individuelle Gutschein-IDs, Kontoverknüpfungen sowie Anspruchs- und Einlösungsdaten, um eine Wiederverwendung zu verhindern. Das Unternehmen kann einen Gutschein prüfen, ohne die E-Mail-Adresse des Kunden zu sehen.",
+    "Bei Ihrem Besuch",
+    "Für bewertete Unternehmen fordert ein Cloudflare-Dienst den Titel, die Beschreibung und das Bild der öffentlichen Website unter Verwendung des ausgewählten Rankings und der ausgewählten Domain an. Ihr Browser lädt die Vorschau über diesen Dienst. Durch Auswählen der Karte wird die eigene Website des Unternehmens in einem neuen Tab geöffnet.",
+    "GitHub Pages hostet die Site. Ihr Browser speichert Ihre Sprache, Anmeldesitzung, Beispielgutscheine und temporäre Angebotsentwürfe. QR-Fotos werden auf Ihrem Gerät dekodiert. Zur Prüfung wird lediglich die Gutscheinreferenz übermittelt. Wir verfolgen Sie nicht zu Werbezwecken.",
+    "Fragen und Wünsche",
+    [
+      "Bei Fragen zum Datenschutz, zum Entfernen von Einträgen oder Rückerstattungsanträgen senden Sie eine E-Mail an ",
+      "topten.one.ch@gmail.com",
+      ". Geben Sie die relevante Domain und die Bestenliste an. Bitte lassen Sie die Kartendetails weg."
+    ],
+    "Zurück zur Rangliste",
+    "Nutzungsbedingungen"
+  ],
+  "language": "Sprache"
+}

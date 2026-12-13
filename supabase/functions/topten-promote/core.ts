@@ -1,4 +1,5 @@
 import { BOARDS } from "../topten-bid/boards.ts";
+import { checkoutLanguage } from "../topten-bid/locales.ts";
 import { ADDRESS_COUNTRIES, UUID_V4, companyName, isRecord, websiteDomain } from "../topten-bid/core.ts";
 
 export const FLOW = "topten_promote_v1";
@@ -11,23 +12,23 @@ function countryCode(value: unknown): value is string {
 
 export function buildPromotion(input: unknown) {
   if (!isRecord(input) || input.consent !== true) throw new TypeError("invalid_consent");
-  const { country, lang, requestId } = input;
+  const { country, requestId } = input;
   const domain = websiteDomain(input.website);
   const company = companyName(input.company);
   if (!domain) throw new TypeError("invalid_website");
   if (!company) throw new TypeError("invalid_name");
   if (!countryCode(country)) throw new TypeError("invalid_country");
-  if (lang !== "en" && lang !== "ro") throw new TypeError("invalid_lang");
+  const { lang, locale } = checkoutLanguage(input.lang);
   if (typeof requestId !== "string" || !UUID_V4.test(requestId)) throw new TypeError("invalid_requestId");
 
   const metadata = { flow: FLOW, company, country, domain, request_id: requestId };
   const base = "https://topten.one/?lang=" + lang + "&promotion=";
   const message = lang === "ro"
     ? "Promovare pentru " + domain + ". Abonament lunar de 9,99 USD până la anulare. Fără livrare fizică."
-    : "Advertising for " + domain + ". USD 9.99 each month until cancelled. No physical delivery.";
+    : lang === "en" ? "Advertising for " + domain + ". USD 9.99 each month until cancelled. No physical delivery." : null;
   return {
     mode: "subscription" as const,
-    locale: lang,
+    locale,
     client_reference_id: "tt_promo_" + requestId,
     integration_identifier: "hosted_web_0002_qapxznvb",
     line_items: [{ price: PRICE, quantity: 1 }],
@@ -38,7 +39,7 @@ export function buildPromotion(input: unknown) {
     managed_payments: { enabled: false },
     payment_method_configuration: "pmc_1UmLA82eIfG2oegbKADatM4P",
     shipping_address_collection: { allowed_countries: [...ADDRESS_COUNTRIES] },
-    custom_text: { submit: { message } },
+    ...(message ? { custom_text: { submit: { message } } } : {}),
     success_url: base + "success&promo_session={CHECKOUT_SESSION_ID}",
     cancel_url: base + "cancelled",
   };

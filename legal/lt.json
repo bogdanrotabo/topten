@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Naudojimo sąlygos",
+    "Kiekvienas gali mokėti reklamuoti verslą TopTen.one be paskyros. Pasirinkite pirmaujančiųjų sąrašą, įveskite įmonės pavadinimą, svetainę ir prieš mokėdami patikrinkite išsamią informaciją.",
+    "Ką gausite už savo pasiūlymą",
+    [
+      "Kiekvienas pasiūlymas yra vienas Stripe mokėjimas ",
+      "$1–$9,999 USD",
+      ", įskaitant visus taikomus mokesčius. Limitas taikomas kiekvienam mokėjimui. Galite siūlyti dar kartą, o bendra suma gali viršyti $9,999."
+    ],
+    "Kiekvienas patvirtintas mokėjimas prideda visą vertę prie bendros įmonės sumos pasirinktoje pirmaujančiųjų sąraše. Pasiūlymas negarantuoja nei fiksuotos pozicijos, nei vietos Top 10.",
+    "Reklamuokite mane · Mėnesio prenumerata",
+    "Slenkančioje reklaminėje juostoje rodomas jūsų įmonės pavadinimas, šalies vėliava ir svetainės logotipas arba inicialas, jei logotipas nepasiekiamas. Jūsų įrašas nukreipia į jūsų svetainę ir rodomas visuose reitinguose. Tai nekeičia jūsų reitingo. Pateikite tik informaciją, kurią turite leidimą reklamuoti.",
+    [
+      "Stripe mokesčiai ",
+      "USD 9.99 kiekvieną mėnesį",
+      ", įskaitant taikomus mokesčius, pradedant nuo atsiskaitymo. Prenumerata atnaujinama automatiškai, kol bus atšaukta. ",
+      "Tvarkykite arba atšaukite prenumeratą",
+      " naudodami el. pašto adresą, kurį naudojote atsiskaitydami. Jei atšauksite, jūsų verslas bus matomas iki apmokamo laikotarpio pabaigos. Jei atnaujinti nepavyksta, matomumas sustoja, kai baigiasi mokamas laikotarpis."
+    ],
+    "Kaip veikia reitingai",
+    [
+      "Grupuojame pasiūlymus pagal svetainės domeną. Pavyzdžiui, ",
+      "www.velo.ch",
+      " ir ",
+      "velo.ch",
+      " skaičiuojami kartu. Kiekviena šalis ir pasaulinė lyderių lentelė turi atskiras sumas. $10 kainos pasiūlymas Šveicarijoje ir $5 pasaulinis pasiūlymas skaičiuojamas kaip $10 Šveicarijoje ir $5 visame pasaulyje."
+    ],
+    "Pirmoje vietoje yra verslas, kurio bendra suma yra didžiausia. Jei rezultatas yra lygus, anksčiau tą sumą pasiekęs verslas yra aukščiau.",
+    "Ką reiškia sąrašas",
+    "Įmonės pavadinimas, domenas ir bendra informacija yra vieši. Mes išlaikome konkurso dalyvių vardus pirmaujančiųjų sąraše. Stripe apdoroja mokėjimo informaciją. Kainos pasiūlymas nesuteikia jums jokios verslo profilio kontrolės ar teisės išduoti kuponus jos vardu.",
+    "Pasiūlymai ir kuponai",
+    "Pasiūlymai, pažymėti „Pavyzdžiu“, yra modeliavimas be komercinės vertės. Realiems pasiūlymams reikalingas įmonės sutikimas ir jos atstovo įgaliojimų peržiūra. Išduodanti įmonė nustato nuolaidą, sąlygas ir kiekį. Vieno pasiūlymo paskyroje gaukite vieną kuponą. Prieš mokėdami parodykite individualų QR kodą arba nuorodą. Išduodanti įmonė patvirtina naudojimą prie kasos.",
+    "Susisiekti ir grąžinti pinigus",
+    [
+      "Rotabo Šveicarijoje valdo mokėjimo sąskaitą. Norėdami pateikti užklausą dėl įrašo pašalinimo arba grąžinimo, atsiųskite el. laišką ",
+      "topten.one.ch@gmail.com",
+      ". Įtraukite domeną ir lyderių lentelę. Norėdami grąžinti pinigus, pridėkite mokėjimo datą ir sumą. Išsaugokite kortelės duomenis savo žinutėje."
+    ],
+    "Grįžti į reitingus",
+    "Privatumas"
+  ],
+  "privacy": [
+    "Privatumas",
+    [
+      "Galite siūlyti kainą be TopTen.one paskyros. Viešoje pirmaujančiųjų sąraše rodomas ",
+      "verslo pavadinimas, svetainės domenas ir bendras kainos pasiūlymas USD",
+      ". Nerodoma, kas sumokėjo."
+    ],
+    "Mokėjimai per Stripe",
+    "Svečių mokėjimai Stripe nėra anonimiški. Stripe renka adresą, kad būtų galima apskaičiuoti reklamos mokesčius ir apdoroja jūsų mokėjimą bei kontaktinę informaciją. Prekės nesiunčiamos. TopTen.one adreso reitinguose nesaugo. Rotabo Šveicarijoje valdo mokėjimo sąskaitą. TopTen.one nesaugo jūsų kortelės duomenų.",
+    "Ką įrašome",
+    "Norėdami vieną kartą suskaičiuoti kiekvieną mokėjimą, apskaičiuoti reitingus ir ieškoti mokėjimo, kai susisiekiate su mumis, naudojame Supabase, kad išsaugotume Stripe seanso ID, užklausos ID, pirmaujančiųjų sąrašą, įmonės pavadinimą, domeną, visą sumą JAV centais ir datą.",
+    "Mėnesio reklama",
+    "Stripe tvarko jūsų prenumeratos ir atsiskaitymo el. paštą. Norėdami rodyti mokamas reklamas, Supabase saugome Stripe įvykių ir prenumeratos ID, mokėjimo laikotarpius ir įmonės pavadinimą, svetainės domeną ir šalį. Reklaminėje reklamjuostėje viešai rodomas įmonės pavadinimas, svetainės nuoroda, šalies vėliavėlė ir logotipas, gautas iš svetainės per Cloudflare, kai yra.",
+    "Verslo sąskaitos ir kuponai",
+    "Supabase tvarko prisijungimą per Google arba el. paštą. Cloudflare pateikia vienkartines prisijungimo nuorodas į jūsų el. pašto adresą. Saugome paskyros ID, el. pašto adresą, išsamią paraiškos informaciją, sutikimą ir peržiūros įrašą. Patvirtintuose pasiūlymuose nurodomas įmonės pavadinimas, vieta, domenas, nuolaida, kampanijos kodas, sąlygos ir galimas kiekis. Saugome individualius kuponų ID, paskyros nuorodas ir pretenzijų bei išpirkimo datas, kad būtų išvengta pakartotinio naudojimo. Įmonė gali patikrinti kuponą nematydama kliento el.",
+    "Kai lankysitės",
+    "Reitinguotoms įmonėms Cloudflare paslauga prašo viešosios svetainės pavadinimo, aprašo ir vaizdo, naudodama pasirinktą reitingą ir domeną. Jūsų naršyklė įkelia peržiūrą per šią paslaugą. Pasirinkus kortelę naujame skirtuke atidaroma įmonės svetainė.",
+    "GitHub Pages priglobia svetainę. Jūsų naršyklėje saugoma jūsų kalba, prisijungimo sesija, kuponų pavyzdžiai ir laikinų pasiūlymų juodraščiai. QR nuotraukos iššifruojamos jūsų įrenginyje. Tikrinti siunčiama tik kupono nuoroda. Mes nesekame jūsų dėl reklamos.",
+    "Klausimai ir prašymai",
+    [
+      "Jei turite klausimų dėl privatumo, įrašų pašalinimo ar prašymų grąžinti lėšas, rašykite el. paštu ",
+      "topten.one.ch@gmail.com",
+      ". Įtraukite atitinkamą domeną ir pirmaujančiųjų sąrašą. Prašome palikti kortelės duomenis."
+    ],
+    "Grįžti į reitingus",
+    "Naudojimo sąlygos"
+  ],
+  "language": "Kalba"
+}

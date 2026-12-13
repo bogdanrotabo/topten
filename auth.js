@@ -77,7 +77,7 @@
        const parsed=JSON.parse(saved);
        if(parsed?.expires>Date.now())state=parsed;
      }catch{}
-     if(["ro","en"].includes(state.lang))lang=state.lang;
+     if(TTLocale.valid(state.lang))await setLanguage(state.lang);
      choose(codes.includes(state.board)?state.board:"GLOBAL");
      if(code&&ok&&email){
        if(state.view==="wallet"&&state.offer)sessionStorage.setItem("tt-requested-offer",state.offer);
@@ -85,11 +85,11 @@
      }else{
        const notice=document.getElementById("loginNote");
        notice.hidden=false;
-       notice.textContent=lang==="ro"?"Autentificarea nu s-a încheiat. Încearcă din nou în același browser.":"Sign-in was not completed. Try again in the same browser.";
+       notice.textContent=ui("Sign-in was not completed. Try again in the same browser.","Autentificarea nu s-a încheiat. Încearcă din nou în același browser.");
        if(views.includes(state.view)){
          const retry=document.createElement("button");
          retry.type="button";
-         retry.textContent=lang==="ro"?"Alege metoda de conectare":"Choose sign-in method";
+         retry.textContent=ui("Choose sign-in method","Alege metoda de conectare");
          retry.onclick=()=>window.ttBusiness.open(state.view,state.draft);
          notice.append(" ",retry);
        }

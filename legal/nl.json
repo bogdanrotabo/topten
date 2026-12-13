@@ -1,0 +1,71 @@
+{
+  "terms": [
+    "Gebruiksvoorwaarden",
+    "Iedereen kan zonder account betalen om een bedrijf op TopTen.one te promoten. Kies een scorebord, voer de bedrijfsnaam en website in en controleer de details voordat u betaalt.",
+    "Wat u krijgt voor uw bod",
+    [
+      "Elk bod is een enkele Stripe-betaling van ",
+      "$1–$9,999 USD",
+      ", inclusief eventuele toepasselijke belastingen. De limiet geldt voor elke betaling. U kunt opnieuw bieden en het totaal kan hoger zijn dan $9,999."
+    ],
+    "Elke bevestigde betaling voegt zijn volledige waarde toe aan het totaal van het bedrijf op het geselecteerde scorebord. Een bod garandeert noch een vaste positie, noch een plaats in de Top 10.",
+    "Promoot mij · Maandabonnement",
+    "Op de scrollende reclamebanner worden uw bedrijfsnaam, de landvlag en het websitelogo weergegeven, of een initiaal als het logo niet beschikbaar is. Uw vermelding linkt naar uw website en verschijnt in alle ranglijsten. Het verandert niets aan je ranking. Dien alleen informatie in waarvoor u toestemming heeft om te adverteren.",
+    [
+      "Stripe brengt ",
+      "USD 9.99 elke maand",
+      " in rekening, inclusief toepasselijke belastingen, vanaf het afrekenen. Het abonnement wordt automatisch verlengd totdat het wordt opgezegd. ",
+      "Beheer of annuleer uw abonnement",
+      " met het e-mailadres dat u bij het afrekenen heeft gebruikt. Als u opzegt, blijft uw bedrijf zichtbaar tot het einde van de betaalde periode. Als de verlenging mislukt, stopt de zichtbaarheid wanneer de betaalde periode afloopt."
+    ],
+    "Hoe de ranglijsten werken",
+    [
+      "We groeperen biedingen per websitedomein. ",
+      "www.velo.ch",
+      " en ",
+      "velo.ch",
+      " tellen bijvoorbeeld samen. Elk land en het mondiale klassement hebben afzonderlijke totalen. Een $10-bod in Zwitserland en een $5-globaal bod tellen als $10 in Zwitserland en als $5 wereldwijd."
+    ],
+    "Het bedrijf met het hoogste totaal staat op de eerste plaats. Bij een gelijke stand komt het bedrijf dat dat totaal eerder heeft bereikt hoger in de ranglijst.",
+    "Wat een vermelding betekent",
+    "De bedrijfsnaam, het domein en het totaal zijn openbaar. We houden de namen van bieders buiten het klassement. Stripe verwerkt betalingsgegevens. Een bod geeft u geen controle over een bedrijfsprofiel of de bevoegdheid om namens het bedrijf vouchers uit te geven.",
+    "Aanbiedingen en vouchers",
+    "Aanbiedingen gemarkeerd met “Voorbeeld” zijn simulaties zonder commerciële waarde. Echte aanbiedingen vereisen de toestemming van het bedrijf en een beoordeling van de bevoegdheid van zijn vertegenwoordiger. Het uitgevende bedrijf bepaalt de korting, voorwaarden en hoeveelheid. Claim één voucher per account per aanbieding. Toon de individuele QR of referentie voordat u betaalt. Het uitgevende bedrijf bevestigt het gebruik aan de balie.",
+    "Contact en terugbetalingen",
+    [
+      "Rotabo in Zwitserland beheert de betaalrekening. Om een ​​verwijdering van de advertentie of een terugbetaling aan te vragen, kunt u een e-mail sturen naar ",
+      "topten.one.ch@gmail.com",
+      ". Voeg het domein en het scorebord toe. Voor een terugbetaling voegt u de betaaldatum en het bedrag toe. Houd kaartgegevens buiten uw bericht."
+    ],
+    "Terug naar ranglijsten",
+    "Privacy"
+  ],
+  "privacy": [
+    "Privacy",
+    [
+      "U kunt bieden zonder een TopTen.one-account. Het openbare scorebord toont de ",
+      "bedrijfsnaam, websitedomein en totale biedingen in USD",
+      ". Er wordt niet weergegeven wie heeft betaald."
+    ],
+    "Betalingen via Stripe",
+    "Gastbetalingen zijn niet anoniem voor Stripe. Stripe verzamelt een adres om de belastingen voor de promotie te berekenen en verwerkt uw betalings- en contactgegevens. Er worden geen goederen verzonden. TopTen.one slaat het adres niet op in de ranglijst. Rotabo in Zwitserland beheert de betaalrekening. TopTen.one bewaart uw kaartgegevens niet.",
+    "Wat we vastleggen",
+    "Om elke betaling één keer te tellen, de ranking te berekenen en een betaling op te zoeken wanneer u contact met ons opneemt, gebruiken we Supabase om de Stripe sessie-ID, verzoek-ID, leaderboard, bedrijfsnaam, domein, volledig bedrag in Amerikaanse centen en datum op te slaan.",
+    "Maandelijkse reclame",
+    "Stripe beheert uw abonnement en facturerings-e-mail. Om betaalde promoties weer te geven, slaan we Stripe-gebeurtenis- en abonnements-ID's, betalingstermijnen en de bedrijfsnaam, het websitedomein en het land op in Supabase. De reclamebanner toont publiekelijk de bedrijfsnaam, websitelink, landvlag en een logo dat via Cloudflare van de website is opgehaald, indien beschikbaar.",
+    "Zakelijke rekeningen en vouchers",
+    "Supabase verzorgt de aanmelding via Google of e-mail. Cloudflare levert eenmalige aanmeldingslinks naar uw e-mailadres. We slaan de account-ID, e-mail, sollicitatiegegevens, toestemming en beoordelingsrecord op. Bij goedgekeurde aanbiedingen worden de bedrijfsnaam, locatie, domein, korting, campagnecode, voorwaarden en beschikbare hoeveelheid weergegeven. We slaan individuele voucher-ID's, accountlinks en claim- en inwisselingsdata op om hergebruik te voorkomen. Het bedrijf kan een voucher controleren zonder de e-mail van de klant te zien.",
+    "Wanneer u op bezoek komt",
+    "Voor gerangschikte bedrijven vraagt een Cloudflare-service de titel, beschrijving en afbeelding van de openbare website op met behulp van de geselecteerde rangschikking en het geselecteerde domein. Uw browser laadt het voorbeeld via deze service. Als u de kaart selecteert, wordt de eigen site van het bedrijf op een nieuw tabblad geopend.",
+    "GitHub Pages host de site. Uw browser slaat uw taal, inlogsessie, voorbeeldvouchers en tijdelijke aanbiedingsconcepten op. QR-foto's worden op uw apparaat gedecodeerd. Alleen de voucherreferentie wordt ter controle verzonden. Wij volgen u niet voor advertenties.",
+    "Vragen en verzoeken",
+    [
+      "Voor privacyvragen, verwijderingen van vermeldingen of restitutieverzoeken kunt u een e-mail sturen naar ",
+      "topten.one.ch@gmail.com",
+      ". Voeg het relevante domein en het scorebord toe. Laat de kaartgegevens achter."
+    ],
+    "Terug naar ranglijsten",
+    "Gebruiksvoorwaarden"
+  ],
+  "language": "Taal"
+}

@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const t = (en, ro) => lang === "ro" ? ro : en;
+  const t = ui;
   const rpc = (name, args = {}) => window.ttAuth.rpc(name, args);
   const offers = country => rpc("tt_public_offers", { p_country: country });
   const sharedDomains = new Set(["privaterelay.appleid.com","icloud.com","me.com","mac.com","gmail.com","googlemail.com","outlook.com","hotmail.com","live.com","yahoo.com","msn.com","ymail.com","aol.com","proton.me","protonmail.com","pm.me","mail.com","gmx.com","gmx.de","web.de"]);
@@ -175,7 +175,7 @@
     const location = pair();
     const country = field(location, t("Country", "Țara"), {}, "select");
     country.add(new Option(t("Select country", "Alege țara"), ""));
-    const names = new Intl.DisplayNames([lang], { type: "region" });
+    const names = regionNames();
     for (const iso of [...codes].sort((a,b) => names.of(a).localeCompare(names.of(b), lang))) country.add(new Option(names.of(iso), iso));
     country.value = board === "GLOBAL" ? "" : board;
     const city = field(location, t("City", "Oraș"), { maxLength: 80, placeholder: "Bern", autocomplete: "address-level2" });
