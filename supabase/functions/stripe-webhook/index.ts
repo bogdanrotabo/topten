@@ -1,3 +1,4 @@
+import { paidBid } from "../topten-bid/core.ts";
 // TopTen.one — Stripe webhook.
 //
 // The only path that can move money into a ranking. Nothing the browser sends
@@ -170,6 +171,22 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const session = (event.data?.object ?? {}) as Record<string, unknown>;
+  const meta = session.metadata as Record<string, unknown> | undefined;
+  if (meta?.flow === "topten_bid_v1") {
+    if (session.livemode !== true || session.payment_status !== "paid")
+      return new Response("No credit due");
+    const bid = paidBid(session);
+    if (!bid || !bid.session_id.startsWith("cs_live_"))
+      return new Response("Invalid bid", {status: 400});
+    const res = await fetch(SUPABASE_URL + "/rest/v1/topten_bid_payments?on_conflict=session_id", {
+      method: "POST",
+      headers: { apikey: SERVICE_ROLE_KEY, Authorization: "Bearer " + SERVICE_ROLE_KEY,
+        "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal" },
+      body: JSON.stringify(bid),
+    });
+    if (!res.ok) return new Response("Could not record bid", {status: 503});
+    return new Response("Recorded");
+  }
   const sessionId = String(session.id ?? "");
   const amount = Number(session.amount_total ?? 0);
   const currency = String(session.currency ?? "usd").toLowerCase();
@@ -222,6 +239,39 @@ Deno.serve(async (req: Request): Promise<Response> => {
       headers: { "Content-Type": "application/json" },
     });
   };
+
+  if (reference.startsWith("topten_")) {
+    const arenaRes = await rpc("credit_arena_payment", {
+      p_reference: reference,
+      p_session_id: sessionId,
+      p_amount_cents: cents,
+      p_currency: currency,
+    });
+    if (!arenaRes.ok) {
+      console.error(`credit_arena_payment failed (${arenaRes.status}): ${await arenaRes.text()}`);
+      return new Response("arena crediting failed", { status: 500 });
+    }
+    const arenaResult = await arenaRes.json() as Record<string, unknown>;
+    if (arenaResult?.reason) return await orphan(String(arenaResult.reason));
+    const arenaListingId = String(arenaResult?.listing_id ?? "");
+    if (UUID_RE.test(arenaListingId)) {
+      try {
+        const ref = await rpc("record_payment_ref", {
+          p_session_id: sessionId,
+          p_listing_id: arenaListingId,
+          p_visit: visit || null,
+          p_reference: reference || null,
+        });
+        if (!ref.ok) console.error(`record_payment_ref failed (${ref.status}): ${await ref.text()}`);
+      } catch (e) {
+        console.error("record_payment_ref threw", e);
+      }
+    }
+    return new Response(JSON.stringify(arenaResult), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
 
   if (!UUID_RE.test(listingId)) {
     return await orphan(reference ? "bad_reference" : "no_reference");

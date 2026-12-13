@@ -2,113 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; https://www.googletagmanager.com; style-src &#39;self&#39; https://fonts.googleapis.com; style-src-attr &#39;unsafe-inline&#39;; font-src https://fonts.gstatic.com; img-src &#39;self&#39; data: blob: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.ch; frame-src https://www.youtube-nocookie.com; connect-src &#39;self&#39; https://iezclmijwrtjibgflfqj.supabase.co https://www.youtube.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net; base-uri &#39;self&#39;; form-action &#39;self&#39;; object-src &#39;none&#39;; manifest-src &#39;self&#39;">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacy | TOPTEN.ONE</title>
-<meta name="description" content="What TOPTEN.ONE stores about accounts, entries, votes and visits, and how to have it removed.">
-<link rel="canonical" href="https://topten.one/privacy.html">
-<meta name="theme-color" content="#100D1E">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TOPTEN.ONE">
-<meta property="og:title" content="Privacy | TOPTEN.ONE">
-<meta property="og:description" content="What TOPTEN.ONE stores about accounts, entries, votes and visits, and how to have it removed.">
-<meta property="og:url" content="https://topten.one/privacy.html">
-<meta property="og:image" content="https://topten.one/assets/cover/landing-og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy | TOPTEN.ONE">
-<meta name="twitter:description" content="What TOPTEN.ONE stores about accounts, entries, votes and visits, and how to have it removed.">
-<meta name="twitter:image" content="https://topten.one/assets/cover/landing-og.jpg">
-<link rel="icon" href="/assets/c/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
-<link rel="manifest" href="/manifest.json">
-<script src="/pwa.js" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=DM+Sans:opsz,wght@9..40,400..700&amp;display=swap">
-<link rel="stylesheet" href="/assets/c/competition.css?v=5631dc810f">
-<script src="/config.js?v=983e94c9ea"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NYF4ZEZPZ9"></script>
-<script src="/ga.js"></script>
-<script type="module" src="/assets/c/app.js?v=0d13161b77"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Privacy · TopTen.one</title>
+<link rel="icon" href="/mark.svg">
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+nav a{padding:.42rem .75rem;font-size:.875rem;text-decoration:none;border-radius:2rem}
+nav a[aria-current]{color:white;background:#432cef}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
 </head>
-<body data-view="page">
-<a class="skip" href="#main">Skip to content</a>
-<nav class="nav nav--solid" aria-label="Main">
-  <a class="brand" href="/" aria-label="TOPTEN.ONE, front page">TOPTEN<b>.ONE</b></a>
-  <span class="origin"><span class="ch-flag" role="img" aria-label="Swiss flag"></span>Swiss made · Available worldwide</span>
-  <div class="nav-links">
-    <a href="/">Competition</a>
-    <a href="/archive/">Archive</a>
-    <button type="button" class="nav-me" id="nav-me" hidden>Sign in</button>
-  </div>
-</nav>
-<main id="main"><div class="wrap section prose" style="padding-top:0">
-<div class="page-head"><h1>Privacy</h1><p>Last updated 28 November 2026.</p></div>
-
-<p>We collect as little as a public competition can work with.</p>
-
-<h2>Accounts</h2>
-<p>Watching needs no account. To enter a clip or to vote you sign in with Google, and we then
-hold the <b>email address</b> Google gives us, so that each person enters and votes once. It is
-never shown on the site and is not used for marketing.</p>
-
-<h2>Entries, votes and reports</h2>
-<p>If you enter, we store and publish the <b>player name</b>, <b>platform</b>, <b>clip title</b>
-and <b>YouTube link</b> you send, with the state of the entry. If you vote, we store <b>which
-clips you voted for</b>; the public sees totals only. A report you send about a clip is stored
-with your account so that it can be followed up.</p>
-
-<h2>Video</h2>
-<p>A clip plays through YouTube's privacy-enhanced player, loaded only when you press play;
-until then no request about you goes to YouTube beyond the clip's thumbnail image.</p>
-
-<h2>Visits</h2>
-<p>For each visit we keep a random identifier stored in your browser, the address you landed
-on, the site that sent you, your browser's language and description, whether it is a phone or
-a computer, and any campaign tags in the link. No IP address is stored and none of it is shown
-publicly.</p>
-<p>We use Google Analytics 4 to count page views. It sets its own cookies and processes an
-abbreviated IP address; see <a href="https://policies.google.com/privacy" target="_blank"
-rel="noopener">Google's privacy policy</a>. Content blockers are respected: the site works
-without it.</p>
-
-<h2>Payments</h2>
-<p>A contribution through "Support TOPTEN.ONE" is processed entirely by
-<a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe</a>, which acts as
-its own controller for the payment data you give it. We receive the amount and a session
-identifier, never a card number. Records of payments to the earlier paid rankings are kept as
-accounting records.</p>
-
-<h2>Where it is kept, and removal</h2>
-<p>Accounts and data are kept at Supabase (Frankfurt, EU). To have your entry, your votes or
-your account deleted, write to <a href="mailto:hello@topten.one">hello@topten.one</a> from the
-address you signed in with.</p>
-</div></main>
-<div class="sharebar" data-share-url="https://topten.one/" data-share-text="The Cleanest Landing: this week&#39;s GTA VI clip challenge on TOPTEN.ONE. Enter your clip or vote."><div class="wrap">
-  <span class="sb-k">Share TOPTEN.ONE</span>
-  <button class="sb-btn" type="button" data-share-copy>Copy link</button>
-  <a class="sb-btn" href="https://x.com/intent/post?text=The%20Cleanest%20Landing%3A%20this%20week&#39;s%20GTA%20VI%20clip%20challenge%20on%20TOPTEN.ONE.%20Enter%20your%20clip%20or%20vote.&amp;url=https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">X</a>
-  <a class="sb-btn" href="https://wa.me/?text=The%20Cleanest%20Landing%3A%20this%20week&#39;s%20GTA%20VI%20clip%20challenge%20on%20TOPTEN.ONE.%20Enter%20your%20clip%20or%20vote.%20https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="sb-btn" href="https://t.me/share/url?url=https%3A%2F%2Ftopten.one%2F&amp;text=The%20Cleanest%20Landing%3A%20this%20week&#39;s%20GTA%20VI%20clip%20challenge%20on%20TOPTEN.ONE.%20Enter%20your%20clip%20or%20vote." target="_blank" rel="noopener">Telegram</a>
-  <a class="sb-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">Facebook</a>
-  <a class="sb-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">LinkedIn</a>
-  <a class="sb-btn" href="https://www.threads.net/intent/post?text=The%20Cleanest%20Landing%3A%20this%20week&#39;s%20GTA%20VI%20clip%20challenge%20on%20TOPTEN.ONE.%20Enter%20your%20clip%20or%20vote.%20https%3A%2F%2Ftopten.one%2F" target="_blank" rel="noopener">Threads</a>
-  <a class="sb-btn" href="https://www.reddit.com/submit?url=https%3A%2F%2Ftopten.one%2F&amp;title=The%20Cleanest%20Landing%3A%20this%20week&#39;s%20GTA%20VI%20clip%20challenge%20on%20TOPTEN.ONE.%20Enter%20your%20clip%20or%20vote." target="_blank" rel="noopener">Reddit</a>
-  <a class="sb-btn" href="mailto:?subject=The%20Cleanest%20Landing%20on%20TOPTEN.ONE&amp;body=The%20Cleanest%20Landing%3A%20this%20week&#39;s%20GTA%20VI%20clip%20challenge%20on%20TOPTEN.ONE.%20Enter%20your%20clip%20or%20vote.%0A%0Ahttps%3A%2F%2Ftopten.one%2F">Email</a>
-  <button class="sb-btn" type="button" data-share-tiktok>TikTok</button>
-  <button class="sb-btn" type="button" data-share-sheet hidden>More</button>
-</div></div>
-<footer class="foot"><div class="wrap">
-  <p class="foot-origin"><span class="origin"><span class="ch-flag" role="img" aria-label="Swiss flag"></span>Swiss made · Available worldwide</span></p>
-  <span>Weekly clip challenges by the TOPTEN.ONE community · © 2026 TopTen.one</span>
-  <a href="https://kissmyass.online/" aria-label="Kiss My Ass" title="Kiss My Ass"><img src="/icons/kissmyass.png" width="36" height="36" alt="" loading="lazy"></a>
-  <nav aria-label="Footer"><a href="/vote/">Vote</a><a href="/enter/">Enter</a><a href="/archive/">Archive</a><a href="/#rules">Rules</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="https://donate.stripe.com/eVqfZa3gG2oB3mm6Sg0co0w" rel="noopener">Support TOPTEN.ONE</a><a href="#" id="foot-account">Sign in</a></nav>
-  <p class="disclaimer">Independent fan community. Unaffiliated with Rockstar Games.</p>
-  <div class="family-visit-meter" data-footer-visits="">
-  <span><bdi data-foot-total="">—</bdi> <span data-foot-total-label="">Total visitors</span></span>
-  <span><i aria-hidden="true"></i><bdi data-foot-online="">—</bdi> <span data-foot-online-label="">Online now</span></span>
-</div>
-  <script src="/assets/c/footer-visits.js?v=f59547960d" defer></script>
-</div></footer>
+<body>
+<header>
+  <a id="home" class="logo" href="/?lang=en"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Language / Limbă">
+    <a lang="en" hreflang="en" href="?lang=en" aria-label="English" aria-current="page">EN</a>
+    <a lang="ro" hreflang="ro" href="?lang=ro" aria-label="Română">RO</a>
+  </nav>
+</header>
+<main>
+  <article lang="en">
+    <h1>Privacy</h1>
+    <p>You can bid without a TopTen.one account. The public leaderboard shows the <strong>business name, website domain and total bids in USD</strong>. It does not display who paid.</p>
+    <h2>Payments through Stripe</h2>
+    <p>Guest payments are not anonymous to Stripe. Stripe processes your payment details and may ask for contact or billing information. Rotabo in Switzerland operates the payment account. TopTen.one does not store your card details.</p>
+    <h2>What we record</h2>
+    <p>To count each payment once, calculate rankings and look up a payment when you contact us, we use Supabase to store the Stripe session ID, request ID, leaderboard, business name, domain, full amount in US cents and date.</p>
+    <h2>When you visit</h2>
+    <p>GitHub Pages hosts the site. TopTen.one uses your browser’s local storage only to remember your language. We do not track you for advertising.</p>
+    <h2>Questions and requests</h2>
+    <p>For privacy questions, listing removals or refund requests, email <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Include the relevant domain and leaderboard. Please leave out card details.</p>
+    <footer><a href="/?lang=en">← Back to rankings</a><a href="/terms.html?lang=en">Terms of use</a></footer>
+  </article>
+  <article lang="ro" hidden>
+    <h1>Confidențialitate</h1>
+    <p>Poți licita fără cont pe TopTen.one. În clasament apar public <strong>numele firmei, domeniul site-ului și suma totală în USD</strong>. Nu afișăm numele celor care au plătit.</p>
+    <h2>Plăți prin Stripe</h2>
+    <p>Chiar dacă plătești fără cont, plata nu este anonimă pentru Stripe. Stripe procesează datele de plată și îți poate cere date de contact sau de facturare. Rotabo din Elveția administrează contul de plăți. TopTen.one nu stochează datele cardului.</p>
+    <h2>Ce date păstrăm</h2>
+    <p>În Supabase păstrăm identificatorul sesiunii Stripe, identificatorul cererii, clasamentul, numele firmei, domeniul, suma integrală în cenți americani și data. Folosim aceste date pentru a număra fiecare plată o singură dată, a calcula clasamentele și a găsi plata când ne contactezi.</p>
+    <h2>Când vizitezi site-ul</h2>
+    <p>GitHub Pages găzduiește site-ul. TopTen.one folosește stocarea locală a browserului doar pentru a reține limba aleasă. Nu îți urmărim activitatea în scopuri publicitare.</p>
+    <h2>Întrebări și solicitări</h2>
+    <p>Pentru întrebări despre datele tale, eliminarea unei firme din clasament sau rambursarea unei plăți, scrie la <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Indică domeniul și clasamentul. Nu trimite datele cardului.</p>
+    <footer><a href="/?lang=ro">← Înapoi la clasamente</a><a href="/terms.html?lang=ro">Termeni de utilizare</a></footer>
+  </article>
+</main>
+<script>
+if (new URLSearchParams(location.search).get('lang') === 'ro') {
+  document.documentElement.lang = 'ro';
+  document.querySelector('#home').href = '/?lang=ro';
+  document.querySelector('nav a[lang=en]').removeAttribute('aria-current');
+  document.querySelector('nav a[lang=ro]').setAttribute('aria-current','page');
+  document.querySelector('article[lang=en]').hidden = true;
+  document.querySelector('article[lang=ro]').hidden = false;
+  document.title = document.querySelector('article[lang=ro] h1').textContent + ' · TopTen.one';
+}
+</script>
 </body>
 </html>

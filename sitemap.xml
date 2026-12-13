@@ -1,11 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://topten.one/</loc></url>
-  <url><loc>https://topten.one/vote/</loc></url>
-  <url><loc>https://topten.one/enter/</loc></url>
-  <url><loc>https://topten.one/archive/</loc></url>
-  <url><loc>https://topten.one/terms.html</loc></url>
-  <url><loc>https://topten.one/privacy.html</loc></url>
-  <url><loc>https://topten.one/edition/the-cleanest-landing-02/</loc></url>
-  <url><loc>https://topten.one/edition/the-cleanest-landing/</loc><lastmod>2026-12-06</lastmod></url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://topten.one/</loc></url><url><loc>https://topten.one/?lang=ro</loc></url><url><loc>https://topten.one/terms.html</loc></url><url><loc>https://topten.one/privacy.html</loc></url></urlset>

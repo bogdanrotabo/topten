@@ -1,0 +1,110 @@
+"use strict";
+const api="https://iezclmijwrtjibgflfqj.supabase.co/functions/v1/topten-bid";
+const codes=["AL","DZ","AD","AG","AR","AM","AU","AT","AZ","BS","BH","BB","BE","BZ","BA","BW","BR","BN","BG","CV","CA","CL","CN","CO","CR","HR","CY","CZ","DK","DO","EC","EE","FI","FR","GE","DE","GR","GD","GY","HU","IS","ID","IE","IL","IT","JM","JP","KZ","KW","LV","LI","LT","LU","MY","MV","MT","MU","MX","MD","MC","ME","NR","NL","NZ","MK","NO","OM","PW","PA","PY","PE","PH","PL","PT","QA","RO","SM","SA","RS","SC","SG","SK","SI","ZA","KR","ES","KN","LC","VC","SE","CH","TH","TT","TR","UA","AE","GB","US","UY","VN"];
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const english={
+ a:"Global and each of the 100 countries have separate totals. The language you choose does not change the ranking.",
+ b:"Enter its public name and website. Bids for the same domain are added together on the chosen board. Anyone can promote a company. This does not mean the company endorses the listing.",
+ c:"Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.",
+ global:"Global Top 10",country:"Choose a country",local:"Bid for a Spot",placeGlobal:"Bid for a Global Spot",bid:"Bid",open:"Spot available",empty:"Be the first to bid",loading:"Loading rankings…",retry:"Retry",problem:"We couldn’t load the rankings.",wait:"Waiting for Stripe to confirm the payment. Please do not pay again.",paid:"Payment confirmed. Your bid has been counted.",cancelled:"Checkout cancelled. You can start a new bid.",invalid_website:"Enter the public website of a business, such as velo.ch.",invalid_name:"Enter a business name of up to 80 characters.",invalid_amount:"Enter $1 to $9,999 with at most two decimal places.",not_ready:"Payments are not yet available. No charge has been made.",failed:"Couldn’t start Checkout. Please try again or contact topten.one.ch@gmail.com.",sending:"Opening Stripe…",limited:"Rankings are open for preview. Stripe checkout is awaiting activation.", countryRank:"Top 10",rank:"Rank"};
+document.querySelectorAll("[data-t]").forEach(el=>{if(el.textContent) english[el.dataset.t]=el.textContent});
+const ro={
+ how:"Cum funcționează",promo:"Clasament cu promovare plătită",headline:"Adu o firmă",em:"în Top 10.",lead:"Licitează între 1 și 9.999 USD în clasamentul global sau într-o țară. Fiecare plată confirmată se adună la total.",global:"Top 10 mondial",world:"Global",country:"Alege o țară",local:"Licitează în clasament",placeGlobal:"Licitează în topul global",rank:"Loc",firm:"Firmă",sum:"Total · USD",bid:"Licitează",open:"Loc disponibil",empty:"Licitează primul",explain:"Poziția reflectă promovarea plătită. Oricine poate licita fără cont pentru o firmă. Numele plătitorilor nu sunt publice.",terms:"Condiții",privacy:"Confidențialitate",swiss:"Creat în Elveția · Disponibil în întreaga lume",place:"Promovează o firmă",guest:"O singură plată. Nu ai nevoie de cont TopTen.one.",market:"Clasament",name:"Numele firmei",web:"Site-ul firmei",value:"Suma licitată · USD",tax:"Între 1 și 9.999 USD pe plată, cu taxele aplicabile incluse. Din adresă afișăm doar domeniul. Licitația nu îți dă controlul profilului firmei.",agreement:"Continuând, accepți",pay:"Continuă la Stripe",step1:"1. Alege clasamentul",step2:"2. Alege o firmă",step3:"3. Licitează prin Stripe",
+ a:"Clasamentul global și cele 100 de clasamente naționale au totaluri separate. Poți schimba limba fără să schimbi țara.",
+ b:"Introdu numele public al firmei și site-ul ei. Sumele pentru același domeniu se adună în clasamentul ales. Oricine poate promova o firmă, inclusiv fără participarea acesteia.",
+ c:"Plătești o singură dată între 1 și 9.999 USD. Suma confirmată intră integral în clasament. Totalul cel mai mare ocupă primul loc. La egalitate are prioritate firma care a atins prima suma. Afișăm primele zece firme.",
+ loading:"Se încarcă clasamentul…",retry:"Reîncearcă",problem:"Clasamentul nu a putut fi încărcat.",wait:"Așteptăm confirmarea plății de la Stripe. Te rugăm să nu mai plătești o dată.",paid:"Plata a fost confirmată. Suma a intrat în clasament.",cancelled:"Plata a fost anulată. Poți începe o nouă licitație.",invalid_website:"Introdu site-ul public al firmei, de exemplu velo.ch.",invalid_name:"Introdu un nume de cel mult 80 de caractere.",invalid_amount:"Introdu între 1 și 9.999 USD, cu maximum două zecimale.",not_ready:"Plățile nu sunt încă disponibile. Nu s-a debitat nicio sumă.",failed:"Plata nu a putut fi inițiată. Reîncearcă sau scrie la topten.one.ch@gmail.com.",sending:"Se deschide Stripe…",limited:"Poți consulta clasamentele. Plata prin Stripe este în curs de activare.",countryRank:"Top 10"};
+const field=$("form").elements;
+let saved;
+try{saved=localStorage.getItem("tt-lang")}catch{}
+let lang=(params.get("lang")||saved)==="ro"?"ro":"en";
+let board=codes.includes(params.get("board"))?params.get("board"):"GLOBAL";
+let result=params.get("payment"),receipt=params.get("session_id"),tries=0,sequence=0;
+let rows=[],ready=null,confirmed=false,timer,requestId;
+const tr=k=>lang==="ro"?ro[k]:english[k];
+function note(key){$("note").hidden=!key;$("note").textContent=key?tr(key):""}
+function link(){history.replaceState(null,"","/?lang="+lang+"&board="+board);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
+function translate(){
+ document.documentElement.lang=lang;$("lang").value=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));
+ const names=new Intl.DisplayNames([lang],{type:"region"});
+ const list=codes.map(c=>[names.of(c),c]).sort((a,b)=>a[0].localeCompare(b[0],lang));
+ $("country").replaceChildren(new Option(tr("country"),""));$("country").options[0].disabled=true;
+ field.board.replaceChildren(new Option(tr("world"),"GLOBAL"));
+ for(const [name,code] of list){$("country").add(new Option(name,code));field.board.add(new Option(name,code))}
+ const global=board==="GLOBAL";
+ $("country").value=global?"":board;
+ $("country").parentNode.classList.toggle("chosen",!global);
+ $("world").setAttribute("aria-pressed",String(global));
+ $("title").textContent=global?tr("global"):tr("countryRank")+" · "+names.of(board);
+ document.title="TopTen.one · "+$("title").textContent;
+ $("cta").textContent=tr(global?"placeGlobal":"local");
+ field.amount.placeholder=lang==="ro"?"1 – 9.999":"1 – 9,999";
+ link();
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function paint(){
+ const body=$("rows");body.replaceChildren();
+ const money=new Intl.NumberFormat(lang==="ro"?"ro-RO":"en-US",{style:"currency",currency:"USD",currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:2});
+ for(let i=0;i<10;i++){
+   const r=rows[i];const line=el("div",null,"row"),biz=el("div",null,"biz");
+   if(r){
+     const title=el("span"),a=el("a",r.domain);a.href="https://"+r.domain;a.target="_blank";a.rel="noopener noreferrer sponsored nofollow";
+     title.append(el("strong",r.company),a);biz.append(el("span",r.company.slice(0,1).toUpperCase(),"initial"),title);
+   }else biz.append(el("span",i===0?tr("empty"):tr("open"),"open"));
+   const btn=el("button",tr("bid"));btn.setAttribute("aria-label",tr("bid")+" · "+(r?.company||tr("rank")+" "+(i+1)));
+   btn.onclick=()=>start(r);
+   line.append(el("span",i+1,"medal"),biz,el("strong",r?money.format(r.cents/100):"—"),btn);body.append(line);
+ }
+}
+async function load(){
+ clearTimeout(timer);const current=++sequence;
+ if(!tries)$("rows").replaceChildren(el("p",tr("loading"),"blank"));
+ try{
+   const url=new URL(api);url.searchParams.set("board",board);
+   if(receipt)url.searchParams.set("session_id",receipt);
+   const res=await fetch(url,{signal:AbortSignal.timeout(10500)});
+   if(!res.ok)throw Error();const data=await res.json();if(current!==sequence)return;
+   rows=data.ranking;ready=data.ready;paint();
+   confirmed=confirmed||data.confirmed;
+   if(result==="success"&&receipt){
+     note(confirmed?"paid":"wait");
+     if(!confirmed&&tries++<10)timer=setTimeout(load,3000);
+   }else note(result==="cancelled"?"cancelled":ready?null:"limited");
+ }catch{
+   if(current!==sequence)return;
+   const p=el("p",tr("problem"),"blank"),button=el("button",tr("retry"));button.onclick=load;p.append(button);$("rows").replaceChildren(p);
+ }
+}
+function choose(c){board=c;result=null;receipt=null;tries=0;note(null);translate();load()}
+$("world").onclick=()=>choose("GLOBAL");
+$("country").onchange=e=>choose(e.target.value);
+$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("tt-lang",lang)}catch{}translate();load()};
+function start(row){
+ $("form").reset();field.board.value=board;
+ field.company.value=row?.company||"";field.website.value=row?.domain||"";
+ field.company.readOnly=field.website.readOnly=!!row;
+ $("err").hidden=true;requestId=crypto.randomUUID();$("bid").showModal();
+ if(ready===false)fail("not_ready");
+ (row?field.amount:field.company).focus()
+}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>b.dataset.open==="bid"?start():$("help").showModal());
+document.querySelectorAll(".x").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>{field.amount.value=b.textContent.slice(1);field.amount.dispatchEvent(new Event("input"));field.amount.focus()});
+function fail(key){$("err").textContent=tr(key)||tr("failed");$("err").hidden=false}
+$("form").oninput=()=>{requestId=crypto.randomUUID();$("err").hidden=true};
+$("form").onsubmit=async e=>{
+ e.preventDefault();if($("pay").disabled)return;
+ const data={name:field.company.value.trim(),website:field.website.value.trim(),amount:field.amount.value.trim(),board:field.board.value,lang,requestId};
+ if(!/^\d{1,4}([.,]\d{1,2})?$/.test(data.amount)||Number(data.amount.replace(",","."))<1||Number(data.amount.replace(",","."))>9999)return fail("invalid_amount");
+ const pay=$("pay");pay.disabled=true;pay.firstElementChild.textContent=tr("sending");$("err").hidden=true;
+ try{
+  const res=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(22000)});
+  const response=await res.json();
+  if(!res.ok||!response.url?.startsWith("https://checkout.stripe.com/")){fail(response.error||"failed");return}
+  if($("bid").open && requestId===data.requestId)location.assign(response.url);
+ }catch{fail("failed")}finally{pay.disabled=false;pay.firstElementChild.textContent=tr("pay")}
+};
+const deep=location.hash==="#bid";
+translate();load();if(deep)start();
