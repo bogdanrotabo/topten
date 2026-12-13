@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", ieskaitot visus piemērojamos nodokļus. Ierobežojums attiecas uz katru maksājumu. Varat solīt vēlreiz, un kopējā summa var pārsniegt $9,999."
     ],
-    "Katru apstiprināto piedāvājumu konkrētai valstij pilnā apmērā ieskaita vienu reizi šīs valsts reitingā un vienu reizi pasaules reitingā. Piedāvājums tieši pasaules reitingam tiek ieskaitīts tikai tajā. Piedāvājums negarantē noteiktu vietu vai iekļūšanu pirmajā desmitniekā.",
+    "Katru apstiprināto piedāvājumu konkrētai valstij pilnā apmērā ieskaita vienu reizi šīs valsts reitingā un vienu reizi pasaules reitingā. Apstiprinātu piedāvājumu tieši pasaules reitingam tajā ieskaita vienu reizi. Ja maksājuma brīdī jūsu IP adrese norāda uz atbalstītu valsti, piedāvājumu vienu reizi ieskaita arī šajā valstī. Pretējā gadījumā tas tiek ieskaitīts tikai pasaules reitingā. Piedāvājums negarantē noteiktu vietu vai iekļūšanu pirmajā desmitniekā.",
     "Reklamējiet mani · Mēneša abonements",
     "Ritināmajā reklāmas reklāmkarogā tiek rādīts jūsu uzņēmuma nosaukums, valsts karogs un vietnes logotips vai iniciālis, ja logotips nav pieejams. Jūsu ieraksts ir saistīts ar jūsu vietni un tiek rādīts visos rangos. Tas nemaina jūsu rangu. Iesniedziet tikai informāciju, kurai ir atļauja reklamēt.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " un ",
       "velo.ch",
-      " skaitās kopā. Katra domēna pasaules kopsummā ietilpst visu valstu apstiprinātie piedāvājumi un apstiprinātie piedāvājumi tieši pasaules reitingam. Ja piedāvājat $10 Šveices reitingam un $5 tieši pasaules reitingam, Šveices kopsumma pieaug par $10, bet pasaules kopsumma par $15."
+      " skaitās kopā. Katra domēna pasaules kopsummā ietilpst visu valstu apstiprinātie piedāvājumi un apstiprinātie piedāvājumi tieši pasaules reitingam. Ja piedāvājat $10 Šveices reitingam un no Šveices IP adreses $5 tieši pasaules reitingam, Šveices kopsumma pieaug par $15, bet pasaules kopsumma par $15."
     ],
     "Pirmajā vietā ierindojas uzņēmums ar augstāko kopējo summu. Neizšķirta gadījumā uzņēmums, kas iepriekš sasniedza šo kopējo summu, ir augstāks.",
     "Ko nozīmē saraksts",
@@ -50,7 +50,7 @@
     "Maksājumi, izmantojot Stripe",
     "Viesu maksājumi nav anonīmi Stripe. Stripe apkopo adresi, lai aprēķinātu nodokļus akcijai, un apstrādā jūsu maksājumu un kontaktinformāciju. Preces netiek nosūtītas. TopTen.one nesaglabā adresi reitingā. Rotabo Šveicē pārvalda maksājumu kontu. TopTen.one nesaglabā jūsu kartes datus.",
     "Ko mēs ierakstām",
-    "Lai vienu reizi uzskaitītu katru maksājumu, aprēķinātu klasifikāciju un meklētu maksājumu, kad sazināties ar mums, mēs izmantojam Supabase, lai saglabātu Stripe sesijas ID, pieprasījuma ID, līderu sarakstu, uzņēmuma nosaukumu, domēnu, pilnu summu ASV centos un datumu.",
+    "Lai vienu reizi uzskaitītu katru maksājumu, aprēķinātu klasifikāciju un meklētu maksājumu, kad sazināties ar mums, mēs izmantojam Supabase, lai saglabātu Stripe sesijas ID, pieprasījuma ID, līderu sarakstu, uzņēmuma nosaukumu, domēnu, pilnu summu ASV centos un datumu. Ja piedāvājums ir tieši pasaules reitingam, maksājuma brīdī pēc jūsu IP adreses nosakām valsti, lai piedāvājumu ieskaitītu arī tajā, ja valsts tiek atbalstīta. Reitingos glabājam valsts kodu, ja tas ir pieejams. Jūsu IP adresi tajos neglabājam.",
     "Ikmēneša reklāma",
     "Stripe pārvalda jūsu abonementu un norēķinu e-pastu. Lai rādītu maksas reklāmas, mēs glabājam Stripe notikumu un abonementu ID, maksājumu periodus un uzņēmuma nosaukumu, vietnes domēnu un valsti Supabase. Reklāmas reklāmkarogs publiski parāda uzņēmuma nosaukumu, vietnes saiti, valsts karogu un logotipu, kas iegūts no vietnes, izmantojot Cloudflare, ja tas ir pieejams.",
     "Biznesa konti un kuponi",

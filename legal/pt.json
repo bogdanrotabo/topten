@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", incluindo qualquer imposto aplicável. O limite se aplica a cada pagamento. Você pode dar um lance novamente e o total pode exceder $9,999."
     ],
-    "Cada lance confirmado para um país conta pelo valor integral uma vez na classificação desse país e uma vez na classificação mundial. Os lances feitos diretamente na classificação mundial contam apenas nela. Um lance não garante uma posição fixa nem um lugar entre os dez primeiros.",
+    "Cada lance confirmado para um país conta pelo valor integral uma vez na classificação desse país e uma vez na classificação mundial. Um lance direto confirmado na classificação mundial conta uma vez nessa classificação. Se o endereço IP no momento do pagamento indicar um país abrangido, o lance conta também uma vez nesse país. Caso contrário, conta apenas a nível mundial. Um lance não garante uma posição fixa nem um lugar entre os dez primeiros.",
     "Promova-me · Assinatura mensal",
     "O banner publicitário de rolagem exibe o nome da sua empresa, a bandeira do país e o logotipo do site, ou uma inicial se o logotipo não estiver disponível. Sua listagem está vinculada ao seu site e aparece em todas as classificações. Isso não altera sua classificação. Envie apenas informações que você tem permissão para anunciar.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " e ",
       "velo.ch",
-      " contam juntos. O total mundial de cada domínio inclui os lances confirmados de todos os países e os lances confirmados feitos diretamente na classificação mundial. Um lance de $10 na Suíça e outro de $5 diretamente na classificação mundial acrescentam $10 ao total suíço e $15 ao total mundial."
+      " contam juntos. O total mundial de cada domínio inclui os lances confirmados de todos os países e os lances confirmados feitos diretamente na classificação mundial. Um lance de $10 para a Suíça e outro de $5 diretamente na classificação mundial a partir de um endereço IP suíço acrescentam $15 ao total suíço e $15 ao total mundial."
     ],
     "A empresa com o total mais alto fica em primeiro lugar. Em caso de empate, o negócio que atingiu esse total anteriormente terá uma classificação superior.",
     "O que significa uma listagem",
@@ -50,7 +50,7 @@
     "Pagamentos por meio de Stripe",
     "Os pagamentos dos hóspedes não são anônimos para Stripe. Stripe coleta um endereço para calcular os impostos da promoção e processa seu pagamento e detalhes de contato. Nenhuma mercadoria é enviada. TopTen.one não armazena o endereço nas classificações. Rotabo na Suíça opera a conta de pagamento. TopTen.one não armazena os detalhes do seu cartão.",
     "O que gravamos",
-    "Para contar cada pagamento uma vez, calcular classificações e procurar um pagamento quando você entrar em contato conosco, usamos Supabase para armazenar o ID da sessão Stripe, ID da solicitação, tabela de classificação, nome comercial, domínio, valor total em centavos dos EUA e data.",
+    "Para contar cada pagamento uma vez, calcular classificações e procurar um pagamento quando você entrar em contato conosco, usamos Supabase para armazenar o ID da sessão Stripe, ID da solicitação, tabela de classificação, nome comercial, domínio, valor total em centavos dos EUA e data. Nos lances mundiais diretos, identificamos o país pelo endereço IP no momento do pagamento para que o lance também conte nesse país, se estiver abrangido. Guardamos o código do país nas classificações quando está disponível. Não guardamos o endereço IP nas classificações.",
     "Publicidade mensal",
     "Stripe gerencia sua assinatura e e-mail de cobrança. Para exibir promoções pagas, armazenamos IDs de evento e assinatura Stripe, períodos de pagamento e o nome da empresa, domínio do site e país em Supabase. O banner publicitário exibe publicamente o nome da empresa, o link do site, a bandeira do país e um logotipo obtido do site por meio do Cloudflare, quando disponível.",
     "Contas empresariais e vouchers",

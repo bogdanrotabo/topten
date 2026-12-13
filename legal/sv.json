@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", inklusive eventuell skatt. Gränsen gäller för varje betalning. Du kan bjuda igen, och summan kan överstiga $9,999."
     ],
-    "Varje bekräftat bud för ett land räknas med hela beloppet en gång på landets lista och en gång på världslistan. Bud direkt på världslistan räknas bara där. Ett bud garanterar varken en fast placering eller en plats bland de tio främsta.",
+    "Varje bekräftat bud för ett land räknas med hela beloppet en gång på landets lista och en gång på världslistan. Ett bekräftat bud direkt på världslistan räknas en gång där. Om din IP-adress vid betalningen visar ett land som vi stöder räknas budet en gång även i det landet. Annars räknas det bara på världslistan. Ett bud garanterar varken en fast placering eller en plats bland de tio främsta.",
     "Marknadsför mig · Månadsprenumeration",
     "Den rullande reklambannern visar ditt företagsnamn, landsflagga och webbplatslogotyp, eller en initial om logotypen inte är tillgänglig. Din lista länkar till din webbplats och visas i alla rankningar. Det ändrar inte din ranking. Skicka endast information som du har tillstånd att annonsera.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " och ",
       "velo.ch",
-      " räknas tillsammans. Den globala summan för varje domän omfattar bekräftade bud från alla länder och bekräftade bud direkt på världslistan. Ett bud på $10 i Schweiz och ett på $5 direkt på världslistan ökar den schweiziska summan med $10 och den globala med $15."
+      " räknas tillsammans. Den globala summan för varje domän omfattar bekräftade bud från alla länder och bekräftade bud direkt på världslistan. Ett bud på $10 för Schweiz och ett på $5 direkt på världslistan från en schweizisk IP-adress ökar den schweiziska summan med $15 och den globala med $15."
     ],
     "Verksamheten med den högsta totalen rankas först. Om det blir oavgjort rankas verksamheten som nådde den summan tidigare högre.",
     "Vad en notering betyder",
@@ -50,7 +50,7 @@
     "Betalningar via Stripe",
     "Gästbetalningar är inte anonyma för Stripe. Stripe samlar in en adress för att beräkna skatter för kampanjen och behandlar dina betalnings- och kontaktuppgifter. Inga varor skickas. TopTen.one lagrar inte adressen i rankingen. Rotabo i Schweiz driver betalkontot. TopTen.one lagrar inte dina kortuppgifter.",
     "Vad vi spelar in",
-    "För att räkna varje betalning en gång, beräkna ranking och slå upp en betalning när du kontaktar oss, använder vi Supabase för att lagra Stripe sessions-ID, begäran-ID, leaderboard, företagsnamn, domän, hela beloppet i amerikanska cent och datum.",
+    "För att räkna varje betalning en gång, beräkna ranking och slå upp en betalning när du kontaktar oss, använder vi Supabase för att lagra Stripe sessions-ID, begäran-ID, leaderboard, företagsnamn, domän, hela beloppet i amerikanska cent och datum. Vid bud direkt på världslistan använder vi din IP-adress vid betalningen för att fastställa landet så att budet även räknas där om landet stöds. Vi sparar landskoden i rankningsuppgifterna när den är tillgänglig. Vi sparar inte din IP-adress där.",
     "Månatlig reklam",
     "Stripe hanterar din prenumeration och faktureringsmail. För att visa betalda kampanjer lagrar vi Stripe händelse- och prenumerations-ID, betalningsperioder och företagsnamn, webbplatsdomän och land i Supabase. Annonsbannern visar offentligt företagsnamn, webbplatslänk, landsflagga och en logotyp hämtad från webbplatsen via Cloudflare när tillgänglig.",
     "Företagskonton och vouchers",

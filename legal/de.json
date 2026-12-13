@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", einschließlich aller anfallenden Steuern. Das Limit gilt für jede Zahlung. Sie können erneut bieten und die Gesamtsumme kann $9,999 überschreiten."
     ],
-    "Jedes bestätigte Gebot für ein Land zählt in voller Höhe einmal in der Rangliste dieses Landes und einmal in der Weltrangliste. Direkte Gebote für die Weltrangliste zählen nur dort. Ein Gebot garantiert weder eine feste Platzierung noch einen Platz in den Top 10.",
+    "Jedes bestätigte Gebot für ein Land zählt in voller Höhe einmal in der Rangliste dieses Landes und einmal in der Weltrangliste. Ein bestätigtes direktes Gebot für die Weltrangliste zählt dort einmal. Wenn Ihre IP-Adresse bei der Zahlung auf ein unterstütztes Land verweist, zählt das Gebot auch in diesem Land einmal. Andernfalls zählt es nur weltweit. Ein Gebot garantiert weder eine feste Platzierung noch einen Platz in den Top 10.",
     "Unternehmen bewerben · Monatsabonnement",
     "Das scrollende Werbebanner zeigt Ihren Firmennamen, Ihre Landesflagge und Ihr Website-Logo oder einen Initialen, wenn das Logo nicht verfügbar ist. Ihr Eintrag verlinkt auf Ihre Website und erscheint in allen Rankings. Es ändert nichts an Ihrem Ranking. Senden Sie nur Informationen, für deren Werbung Sie berechtigt sind.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " und ",
       "velo.ch",
-      " zusammen. Die weltweite Summe pro Domain umfasst alle bestätigten Gebote aus sämtlichen Ländern sowie die bestätigten direkten Gebote für die Weltrangliste. Ein Gebot von $10 für die Schweiz und eines von $5 direkt für die Weltrangliste erhöhen die Schweizer Summe um $10 und die weltweite Summe um $15."
+      " zusammen. Die weltweite Summe pro Domain umfasst alle bestätigten Gebote aus sämtlichen Ländern sowie die bestätigten direkten Gebote für die Weltrangliste. Ein Gebot von $10 für die Schweiz und ein direktes weltweites Gebot von $5 über eine Schweizer IP-Adresse erhöhen die Schweizer Summe um $15 und die weltweite Summe um $15."
     ],
     "Das Unternehmen mit der höchsten Gesamtsumme steht an erster Stelle. Bei einem Gleichstand erhält das Unternehmen, das diese Summe früher erreicht hat, einen höheren Rang.",
     "Was ein Eintrag bedeutet",
@@ -50,7 +50,7 @@
     "Zahlungen über Stripe",
     "Gastzahlungen sind für Stripe nicht anonym. Stripe erfasst eine Adresse, um die Steuern für die Aktion zu berechnen, und verarbeitet Ihre Zahlungs- und Kontaktdaten. Es werden keine Waren versendet. TopTen.one speichert die Adresse nicht im Ranking. Rotabo in der Schweiz betreibt das Zahlungskonto. TopTen.one speichert Ihre Kartendaten nicht.",
     "Was wir aufzeichnen",
-    "Um jede Zahlung einmal zu zählen, Rankings zu berechnen und eine Zahlung nachzuschlagen, wenn Sie uns kontaktieren, verwenden wir Supabase, um die Stripe-Sitzungs-ID, die Anforderungs-ID, die Rangliste, den Firmennamen, die Domain, den Gesamtbetrag in US-Cent und das Datum zu speichern.",
+    "Um jede Zahlung einmal zu zählen, Rankings zu berechnen und eine Zahlung nachzuschlagen, wenn Sie uns kontaktieren, verwenden wir Supabase, um die Stripe-Sitzungs-ID, die Anforderungs-ID, die Rangliste, den Firmennamen, die Domain, den Gesamtbetrag in US-Cent und das Datum zu speichern. Bei direkten Geboten für die Weltrangliste ermitteln wir das Land anhand Ihrer IP-Adresse bei der Zahlung, damit das Gebot auch dort zählt, sofern wir das Land unterstützen. In den Ranglisten speichern wir den Ländercode, sofern verfügbar. Ihre IP-Adresse speichern wir dort nicht.",
     "Monatliche Werbung",
     "Stripe verwaltet Ihre Abonnement- und Rechnungs-E-Mails. Um bezahlte Werbeaktionen anzuzeigen, speichern wir Stripe-Ereignis- und Abonnement-IDs, Zahlungszeiträume sowie den Firmennamen, die Website-Domain und das Land in Supabase. Das Werbebanner zeigt öffentlich den Firmennamen, den Website-Link, die Landesflagge und ein Logo an, das über Cloudflare von der Website abgerufen wurde, sofern verfügbar.",
     "Geschäftskonten und Gutscheine",

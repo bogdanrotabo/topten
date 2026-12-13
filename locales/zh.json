@@ -1,5 +1,5 @@
 {
- "A confirmed national bid counts once in that country and once globally. A direct global bid only counts globally. Changing the language does not change the ranking.": "在某个国家榜单上的出价经确认后，会在该国榜单和全球榜单各计入一次。直接在全球榜单出价，只计入全球榜单。切换语言不会影响排名。",
+ "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "在某个国家榜单上出价，会在该国榜单和全球榜单各计入一次。直接在全球榜单出价时，如果根据您的 IP 地址识别出的国家有自己的榜单，这笔出价也会计入该国榜单。语言不影响排名。",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "请输入企业名称和网站。每个域名的全球总额为各国榜单上已确认的出价与直接在全球榜单上的出价之和。任何人都可以推广企业，即使未获得该企业的支持。",
  "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe 可处理 1 美元至 9,999 美元的单笔付款。确认付款后将添加全额金额。总分最高的排名第一。对于平局，最先达到该金额的获胜。只出现前十名。",
  "Global Top 10": "全球前十名",

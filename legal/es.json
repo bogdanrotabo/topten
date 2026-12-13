@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", incluido cualquier impuesto aplicable. El límite se aplica a cada pago. Puede ofertar nuevamente y el total puede exceder $9,999."
     ],
-    "Cada puja confirmada para un país se suma íntegramente una vez en la clasificación de ese país y otra en la mundial. Las pujas directas en la clasificación mundial solo cuentan en ella. Una puja no garantiza una posición fija ni un lugar entre los diez primeros.",
+    "Cada puja confirmada para un país se suma íntegramente una vez en la clasificación de ese país y otra en la mundial. Una puja directa confirmada en la clasificación mundial cuenta una vez a nivel mundial. Si al pagar tu dirección IP corresponde a un país admitido, también cuenta una vez en ese país. En caso contrario, solo cuenta a nivel mundial. Una puja no garantiza una posición fija ni un lugar entre los diez primeros.",
     "Promociona mi empresa · Suscripción mensual",
     "El banner publicitario desplazable muestra el nombre de su empresa, la bandera de su país y el logotipo del sitio web, o una inicial si el logotipo no está disponible. Su listado enlaza con su sitio web y aparece en todas las clasificaciones. No cambia tu ranking. Envíe sólo información que tenga permiso para anunciar.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " y ",
       "velo.ch",
-      " cuentan juntos. El total mundial de cada dominio suma las pujas confirmadas de todos los países y las pujas directas confirmadas en la clasificación mundial. Una puja de $10 en Suiza y otra de $5 directamente en la clasificación mundial añaden $10 al total de Suiza y $15 al mundial."
+      " cuentan juntos. El total mundial de cada dominio suma las pujas confirmadas de todos los países y las pujas directas confirmadas en la clasificación mundial. Una puja de $10 para Suiza y otra de $5 directamente en la clasificación mundial desde una dirección IP suiza añaden $15 al total de Suiza y $15 al mundial."
     ],
     "La empresa con el total más alto ocupa el primer lugar. En caso de empate, la empresa que alcanzó ese total antes ocupa un lugar más alto.",
     "Qué implica aparecer en la clasificación",
@@ -50,7 +50,7 @@
     "Pagos a través de Stripe",
     "Los pagos de los invitados no son anónimos para Stripe. Stripe recopila una dirección para calcular los impuestos de la promoción y procesa su pago y sus datos de contacto. No se envían mercancías. TopTen.one no almacena la dirección en las clasificaciones. Rotabo en Suiza gestiona la cuenta de pago. TopTen.one no almacena los datos de su tarjeta.",
     "Lo que grabamos",
-    "Para contar cada pago una vez, calcular clasificaciones y buscar un pago cuando se comunica con nosotros, utilizamos Supabase para almacenar el ID de sesión de Stripe, el ID de solicitud, la tabla de clasificación, el nombre comercial, el dominio, el monto total en centavos de EE. UU. y la fecha.",
+    "Para contar cada pago una vez, calcular clasificaciones y buscar un pago cuando se comunica con nosotros, utilizamos Supabase para almacenar el ID de sesión de Stripe, el ID de solicitud, la tabla de clasificación, el nombre comercial, el dominio, el monto total en centavos de EE. UU. y la fecha. En las pujas mundiales directas, usamos tu dirección IP al pagar para identificar el país y contar la puja también allí si el país está admitido. En las clasificaciones guardamos el código del país cuando está disponible. No guardamos tu dirección IP en ellas.",
     "Publicidad mensual",
     "Stripe gestiona su suscripción y correo electrónico de facturación. Para mostrar promociones pagas, almacenamos los ID de eventos y suscripciones de Stripe, los períodos de pago y el nombre de la empresa, el dominio del sitio web y el país en Supabase. El banner publicitario muestra públicamente el nombre de la empresa, el enlace al sitio web, la bandera del país y un logotipo recuperado del sitio web a través de Cloudflare cuando esté disponible.",
     "Cuentas comerciales y vales",

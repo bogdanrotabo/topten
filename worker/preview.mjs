@@ -190,9 +190,25 @@ async function preview(domain, signal, logoOnly) {
   return { ...result, image: "" };
 }
 
+// The checkout gateway drops the viewer's country header. Sign only the
+// detected country and a short-lived request ID, without passing the raw IP.
+async function bidOrigin(request, url, env) {
+  if (request.method === "OPTIONS") return new Response(null, {status:204, headers});
+  if (request.method !== "GET" || request.headers.get("Origin") !== ORIGIN) return reply({},403);
+  const id = url.searchParams.get("requestId") || "";
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return reply({},400);
+  const country = BOARDS.has(request.cf?.country) ? request.cf.country : "XX";
+  const expires = Math.floor(Date.now()/1000) + 120;
+  const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(env.BID_ORIGIN_SIGNER), c => c.charCodeAt(0)), "Ed25519", false, ["sign"]);
+  const message = new TextEncoder().encode(`topten-bid:${id}:${country}:${expires}`);
+  const signature = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("Ed25519", key, message))));
+  return reply({country, expires, signature});
+}
+
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/bid-origin") return bidOrigin(request, url, env);
     const logoOnly = url.pathname === "/logo";
     const blank = logoOnly ? { image: "" } : empty;
     if (!logoOnly && url.pathname !== "/preview") return reply(empty, 404);

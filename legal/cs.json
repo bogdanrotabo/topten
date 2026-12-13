@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", včetně případné příslušné daně. Limit platí pro každou platbu. Můžete přihazovat znovu a celková částka může přesáhnout $9,999."
     ],
-    "Každou potvrzenou nabídku pro konkrétní zemi započítáme v plné výši jednou v žebříčku této země a jednou ve světovém žebříčku. Nabídka podaná přímo do světového žebříčku se počítá pouze tam. Nabídka nezaručuje pevnou pozici ani místo v první desítce.",
+    "Každou potvrzenou nabídku pro konkrétní zemi započítáme v plné výši jednou v žebříčku této země a jednou ve světovém žebříčku. Potvrzenou přímou nabídku do světového žebříčku započítáme jednou celosvětově. Pokud vaše IP adresa při platbě odpovídá podporované zemi, započítáme ji jednou i tam. Jinak se počítá pouze celosvětově. Nabídka nezaručuje pevnou pozici ani místo v první desítce.",
     "Propagujte mě · Měsíční předplatné",
     "Posouvací reklamní banner zobrazuje název vaší firmy, vlajku země a logo webové stránky nebo iniciálu, pokud logo není k dispozici. Váš záznam odkazuje na váš web a zobrazuje se ve všech hodnoceních. Nemění to vaše hodnocení. Odesílejte pouze informace, ke kterým máte oprávnění inzerovat.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " a ",
       "velo.ch",
-      " se počítají dohromady. Světový součet pro každou doménu zahrnuje potvrzené nabídky ze všech zemí i nabídky potvrzené přímo ve světovém žebříčku. Nabídka $10 pro Švýcarsko a $5 přímo pro světový žebříček zvýší švýcarský součet o $10 a světový o $15."
+      " se počítají dohromady. Světový součet pro každou doménu zahrnuje potvrzené nabídky ze všech zemí i nabídky potvrzené přímo ve světovém žebříčku. Nabídka $10 pro Švýcarsko a přímá světová nabídka $5 ze švýcarské IP adresy zvýší švýcarský součet o $15 a světový o $15."
     ],
     "Podnik s nejvyšším součtem je na prvním místě. V případě nerozhodného výsledku se firma, která dosáhla tohoto součtu dříve, umístí výše.",
     "Co znamená výpis",
@@ -50,7 +50,7 @@
     "Platby přes Stripe",
     "Platby hostů nejsou pro Stripe anonymní. Stripe shromažďuje adresu pro výpočet daní pro propagaci a zpracovává vaše platební a kontaktní údaje. Žádné zboží se nezasílá. TopTen.one neukládá adresu do žebříčku. Platební účet provozuje Rotabo ve Švýcarsku. TopTen.one neukládá údaje o vaší kartě.",
     "Co zaznamenáváme",
-    "Abychom mohli každou platbu započítat jednou, vypočítat hodnocení a vyhledat platbu, když nás kontaktujete, používáme Supabase k uložení ID relace Stripe, ID požadavku, výsledkové tabulky, obchodního názvu, domény, celé částky v amerických centech a data.",
+    "Abychom mohli každou platbu započítat jednou, vypočítat hodnocení a vyhledat platbu, když nás kontaktujete, používáme Supabase k uložení ID relace Stripe, ID požadavku, výsledkové tabulky, obchodního názvu, domény, celé částky v amerických centech a data. U přímých světových nabídek určíme při platbě z vaší IP adresy zemi, abychom nabídku započítali i tam, pokud zemi podporujeme. V žebříčcích ukládáme kód země, pokud je k dispozici. Vaši IP adresu v nich neukládáme.",
     "Měsíční reklama",
     "Stripe spravuje vaše předplatné a fakturační e-mail. Abychom mohli zobrazovat placené promoakce, ukládáme ID události a předplatného Stripe, platební období a název firmy, doménu webu a zemi v Supabase. Reklamní banner veřejně zobrazuje obchodní název, odkaz na webovou stránku, vlajku země a logo získané z webu prostřednictvím Cloudflare, pokud je k dispozici.",
     "Podnikatelské účty a poukázky",

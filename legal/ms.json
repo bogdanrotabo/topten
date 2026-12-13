@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", termasuk sebarang cukai yang berkenaan. Had dikenakan pada setiap pembayaran. Anda boleh membida sekali lagi dan jumlahnya boleh melebihi $9,999."
     ],
-    "Setiap bidaan yang disahkan untuk sesebuah negara dikira sepenuhnya sekali dalam kedudukan negara itu dan sekali dalam kedudukan global. Bidaan yang dibuat terus dalam kedudukan global hanya dikira di situ. Bidaan tidak menjamin kedudukan tetap atau tempat dalam 10 teratas.",
+    "Setiap bidaan yang disahkan untuk sesebuah negara dikira sepenuhnya sekali dalam kedudukan negara itu dan sekali dalam kedudukan global. Bidaan langsung yang disahkan dalam kedudukan global dikira sekali di situ. Jika alamat IP anda semasa pembayaran menunjukkan negara yang disokong, bidaan itu juga dikira sekali di negara tersebut. Jika tidak, bidaan hanya dikira di peringkat global. Bidaan tidak menjamin kedudukan tetap atau tempat dalam 10 teratas.",
     "Promosikan saya · Langganan bulanan",
     "Sepanduk pengiklanan menatal memaparkan nama perniagaan anda, bendera negara dan logo tapak web, atau parap jika logo tidak tersedia. Penyenaraian anda memaut ke tapak web anda dan muncul merentas semua kedudukan. Ia tidak mengubah kedudukan anda. Serahkan hanya maklumat yang anda mempunyai kebenaran untuk mengiklankan.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " dan ",
       "velo.ch",
-      " dikira bersama. Jumlah global bagi setiap domain merangkumi bidaan yang disahkan dari semua negara dan bidaan yang disahkan terus dalam kedudukan global. Bidaan $10 di Switzerland dan $5 terus dalam kedudukan global menambah $10 kepada jumlah Switzerland dan $15 kepada jumlah global."
+      " dikira bersama. Jumlah global bagi setiap domain merangkumi bidaan yang disahkan dari semua negara dan bidaan yang disahkan terus dalam kedudukan global. Bidaan $10 untuk Switzerland dan $5 terus dalam kedudukan global daripada alamat IP Switzerland menambah $15 kepada jumlah Switzerland dan $15 kepada jumlah global."
     ],
     "Perniagaan dengan jumlah tertinggi menduduki tempat pertama. Sekiranya seri, perniagaan yang mencapai jumlah itu lebih awal mendapat kedudukan lebih tinggi.",
     "Apakah maksud penyenaraian",
@@ -50,7 +50,7 @@
     "Pembayaran melalui Stripe",
     "Bayaran tetamu bukan awanama kepada Stripe. Stripe mengumpulkan alamat untuk mengira cukai untuk promosi dan memproses butiran pembayaran dan hubungan anda. Tiada barang dihantar. TopTen.one tidak menyimpan alamat dalam kedudukan. Rotabo di Switzerland mengendalikan akaun pembayaran. TopTen.one tidak menyimpan butiran kad anda.",
     "Apa yang kita rakam",
-    "Untuk mengira setiap pembayaran sekali, kira kedudukan dan cari pembayaran apabila anda menghubungi kami, kami menggunakan Supabase untuk menyimpan ID sesi Stripe, ID permintaan, papan pendahulu, nama perniagaan, domain, jumlah penuh dalam sen dan tarikh AS.",
+    "Untuk mengira setiap pembayaran sekali, kira kedudukan dan cari pembayaran apabila anda menghubungi kami, kami menggunakan Supabase untuk menyimpan ID sesi Stripe, ID permintaan, papan pendahulu, nama perniagaan, domain, jumlah penuh dalam sen dan tarikh AS. Bagi bidaan terus dalam kedudukan global, kami mengenal pasti negara melalui alamat IP anda semasa pembayaran agar bidaan turut dikira di negara itu jika disokong. Kami menyimpan kod negara dalam data kedudukan jika tersedia. Kami tidak menyimpan alamat IP anda di situ.",
     "Pengiklanan bulanan",
     "Stripe mengurus langganan dan e-mel pengebilan anda. Untuk memaparkan promosi berbayar, kami menyimpan ID acara dan langganan Stripe, tempoh pembayaran dan nama perniagaan, domain tapak web dan negara dalam Supabase. Sepanduk pengiklanan secara terbuka memaparkan nama perniagaan, pautan tapak web, bendera negara dan logo yang diambil daripada tapak web melalui Cloudflare apabila tersedia.",
     "Akaun perniagaan dan baucar",

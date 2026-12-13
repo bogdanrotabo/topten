@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", įskaitant visus taikomus mokesčius. Limitas taikomas kiekvienam mokėjimui. Galite siūlyti dar kartą, o bendra suma gali viršyti $9,999."
     ],
-    "Kiekvieno patvirtinto pasiūlymo konkrečiai šaliai visa suma įskaitoma vieną kartą tos šalies reitinge ir vieną kartą pasauliniame reitinge. Tiesiogiai pasauliniam reitingui pateiktas pasiūlymas įskaitomas tik jame. Pasiūlymas negarantuoja nei konkrečios vietos, nei vietos pirmajame dešimtuke.",
+    "Kiekvieno patvirtinto pasiūlymo konkrečiai šaliai visa suma įskaitoma vieną kartą tos šalies reitinge ir vieną kartą pasauliniame reitinge. Patvirtintas tiesioginis pasiūlymas pasauliniam reitingui jame įskaitomas vieną kartą. Jei mokėjimo metu jūsų IP adresas nurodo palaikomą šalį, pasiūlymas vieną kartą įskaitomas ir toje šalyje. Kitu atveju jis įskaitomas tik pasauliniame reitinge. Pasiūlymas negarantuoja nei konkrečios vietos, nei vietos pirmajame dešimtuke.",
     "Reklamuokite mane · Mėnesio prenumerata",
     "Slenkančioje reklaminėje juostoje rodomas jūsų įmonės pavadinimas, šalies vėliava ir svetainės logotipas arba inicialas, jei logotipas nepasiekiamas. Jūsų įrašas nukreipia į jūsų svetainę ir rodomas visuose reitinguose. Tai nekeičia jūsų reitingo. Pateikite tik informaciją, kurią turite leidimą reklamuoti.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ir ",
       "velo.ch",
-      " skaičiuojami kartu. Į kiekvieno domeno pasaulinę sumą įtraukiami patvirtinti visų šalių pasiūlymai ir tiesiogiai pasauliniam reitingui pateikti patvirtinti pasiūlymai. Pasiūlius $10 Šveicarijos reitingui ir $5 tiesiogiai pasauliniam reitingui, Šveicarijos suma padidėja $10, o pasaulinė – $15."
+      " skaičiuojami kartu. Į kiekvieno domeno pasaulinę sumą įtraukiami patvirtinti visų šalių pasiūlymai ir tiesiogiai pasauliniam reitingui pateikti patvirtinti pasiūlymai. Pasiūlius $10 Šveicarijos reitingui ir iš Šveicarijos IP adreso $5 tiesiogiai pasauliniam reitingui, Šveicarijos suma padidėja $15, o pasaulinė – $15."
     ],
     "Pirmoje vietoje yra verslas, kurio bendra suma yra didžiausia. Jei rezultatas yra lygus, anksčiau tą sumą pasiekęs verslas yra aukščiau.",
     "Ką reiškia sąrašas",
@@ -50,7 +50,7 @@
     "Mokėjimai per Stripe",
     "Svečių mokėjimai Stripe nėra anonimiški. Stripe renka adresą, kad būtų galima apskaičiuoti reklamos mokesčius ir apdoroja jūsų mokėjimą bei kontaktinę informaciją. Prekės nesiunčiamos. TopTen.one adreso reitinguose nesaugo. Rotabo Šveicarijoje valdo mokėjimo sąskaitą. TopTen.one nesaugo jūsų kortelės duomenų.",
     "Ką įrašome",
-    "Norėdami vieną kartą suskaičiuoti kiekvieną mokėjimą, apskaičiuoti reitingus ir ieškoti mokėjimo, kai susisiekiate su mumis, naudojame Supabase, kad išsaugotume Stripe seanso ID, užklausos ID, pirmaujančiųjų sąrašą, įmonės pavadinimą, domeną, visą sumą JAV centais ir datą.",
+    "Norėdami vieną kartą suskaičiuoti kiekvieną mokėjimą, apskaičiuoti reitingus ir ieškoti mokėjimo, kai susisiekiate su mumis, naudojame Supabase, kad išsaugotume Stripe seanso ID, užklausos ID, pirmaujančiųjų sąrašą, įmonės pavadinimą, domeną, visą sumą JAV centais ir datą. Kai pasiūlymas teikiamas tiesiogiai pasauliniam reitingui, mokėjimo metu pagal jūsų IP adresą nustatome šalį, kad pasiūlymą įskaitytume ir joje, jei ją palaikome. Reitinguose saugome šalies kodą, jei jis žinomas. Jūsų IP adreso juose nesaugome.",
     "Mėnesio reklama",
     "Stripe tvarko jūsų prenumeratos ir atsiskaitymo el. paštą. Norėdami rodyti mokamas reklamas, Supabase saugome Stripe įvykių ir prenumeratos ID, mokėjimo laikotarpius ir įmonės pavadinimą, svetainės domeną ir šalį. Reklaminėje reklamjuostėje viešai rodomas įmonės pavadinimas, svetainės nuoroda, šalies vėliavėlė ir logotipas, gautas iš svetainės per Cloudflare, kai yra.",
     "Verslo sąskaitos ir kuponai",

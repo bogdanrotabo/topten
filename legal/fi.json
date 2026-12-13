@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", mukaan lukien sovellettavat verot. Raja koskee jokaista maksua. Voit tehdä tarjouksen uudelleen, ja kokonaissumma voi ylittää $9,999."
     ],
-    "Jokainen vahvistettu maakohtainen tarjous lasketaan täysimääräisenä kerran kyseisen maan sijoituslistalla ja kerran maailmanlistalla. Suoraan maailmanlistalle tehty tarjous lasketaan vain siellä. Tarjous ei takaa tiettyä sijoitusta eikä paikkaa kymmenen parhaan joukossa.",
+    "Jokainen vahvistettu maakohtainen tarjous lasketaan täysimääräisenä kerran kyseisen maan sijoituslistalla ja kerran maailmanlistalla. Suoraan maailmanlistalle tehty vahvistettu tarjous lasketaan kerran maailmanlistalla. Jos IP-osoitteesi maksun yhteydessä osoittaa tuettuun maahan, tarjous lasketaan kerran myös kyseisessä maassa. Muuten se lasketaan vain maailmanlistalla. Tarjous ei takaa tiettyä sijoitusta eikä paikkaa kymmenen parhaan joukossa.",
     "Mainosta minua · Kuukausitilaus",
     "Vierivä mainosbanneri näyttää yrityksesi nimen, maasi lipun ja verkkosivuston logon tai alkukirjaimen, jos logoa ei ole saatavilla. Tietosi linkittävät verkkosivustoosi ja näkyvät kaikissa sijoituksissa. Se ei muuta sijoitustasi. Lähetä vain tiedot, joilla sinulla on lupa mainostaa.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ja ",
       "velo.ch",
-      " lasketaan yhteen. Kunkin verkkotunnuksen maailmanlaajuinen summa sisältää kaikkien maiden vahvistetut tarjoukset ja suoraan maailmanlistalle tehdyt vahvistetut tarjoukset. Jos tarjoat Sveitsin listalle $10 ja suoraan maailmanlistalle $5, Sveitsin summa kasvaa $10 ja maailmanlaajuinen summa $15."
+      " lasketaan yhteen. Kunkin verkkotunnuksen maailmanlaajuinen summa sisältää kaikkien maiden vahvistetut tarjoukset ja suoraan maailmanlistalle tehdyt vahvistetut tarjoukset. Kun tarjoat Sveitsin listalle $10 ja sveitsiläisestä IP-osoitteesta suoraan maailmanlistalle $5, Sveitsin summa kasvaa $15 ja maailmanlaajuinen summa $15."
     ],
     "Yritys, jolla on suurin kokonaissumma, on ensimmäisellä sijalla. Tasatilanteessa yritys, joka saavutti tämän kokonaissumman aiemmin, sijoittuu korkeammalle.",
     "Mitä listaus tarkoittaa",
@@ -50,7 +50,7 @@
     "Maksut Stripe -palvelun kautta",
     "Vierasmaksut eivät ole nimettömiä Stripelle. Stripe kerää osoitteen kampanjan verojen laskemista varten ja käsittelee maksusi ja yhteystietosi. Tavaraa ei lähetetä. TopTen.one ei tallenna osoitetta rankingissa. Rotabo Sveitsissä ylläpitää maksutiliä. TopTen.one ei tallenna korttitietojasi.",
     "Mitä tallennamme",
-    "Laskeaksemme jokaisen maksun kerran, laskeaksemme sijoitukset ja etsiäksemme maksun, kun otat meihin yhteyttä, käytämme Supabase-osoitetta Stripe-istuntotunnuksen, pyyntötunnuksen, tulostaulukon, yrityksen nimen, verkkotunnuksen, koko summan Yhdysvaltain sentteinä ja päivämäärän tallentamiseen.",
+    "Laskeaksemme jokaisen maksun kerran, laskeaksemme sijoitukset ja etsiäksemme maksun, kun otat meihin yhteyttä, käytämme Supabase-osoitetta Stripe-istuntotunnuksen, pyyntötunnuksen, tulostaulukon, yrityksen nimen, verkkotunnuksen, koko summan Yhdysvaltain sentteinä ja päivämäärän tallentamiseen. Kun teet tarjouksen suoraan maailmanlistalle, määritämme maan maksuhetken IP-osoitteestasi, jotta tarjous voidaan huomioida myös kyseisessä maassa, jos se on tuettu. Tallennamme maakoodin sijoituslistoihin, jos se on saatavilla. Emme tallenna niihin IP-osoitettasi.",
     "Kuukausittainen mainonta",
     "Stripe hallinnoi tilaus- ja laskutussähköpostiasi. Maksullisten kampanjoiden näyttämiseksi tallennamme Stripe-tapahtuma- ja tilaustunnukset, maksuajat sekä yrityksen nimen, verkkosivuston verkkotunnuksen ja maan Supabase-kansioon. Mainosbanneri näyttää julkisesti yrityksen nimen, verkkosivuston linkin, maan lipun ja logon, joka on haettu verkkosivustolta Cloudflare-palvelun kautta, kun se on saatavilla.",
     "Yritystilit ja tositteet",

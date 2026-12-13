@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", inkluża kwalunkwe taxxa applikabbli. Il-limitu japplika għal kull ħlas. Tista 'terġa' tagħmel offerta, u t-total jista 'jaqbeż $9,999."
     ],
-    "Kull offerta kkonfermata għal pajjiż tingħadd kollha darba fil-klassifika ta’ dak il-pajjiż u darba fil-klassifika dinjija. Offerta magħmula direttament fil-klassifika dinjija tgħodd biss hemmhekk. Offerta ma tiggarantixxix pożizzjoni fissa jew post mal-ewwel għaxra.",
+    "Kull offerta kkonfermata għal pajjiż tingħadd kollha darba fil-klassifika ta’ dak il-pajjiż u darba fil-klassifika dinjija. Offerta diretta kkonfermata fil-klassifika dinjija tgħodd darba hemmhekk. Jekk l-indirizz IP tiegħek waqt il-ħlas jindika pajjiż li nappoġġaw, l-offerta tgħodd darba f’dak il-pajjiż ukoll. Inkella tgħodd biss fil-klassifika dinjija. Offerta ma tiggarantixxix pożizzjoni fissa jew post mal-ewwel għaxra.",
     "Ippromwovini · Abbonament ta' kull xahar",
     "Il-banner ta' reklamar li skrollja juri l-isem tan-negozju tiegħek, il-bandiera tal-pajjiż u l-logo tal-websajt, jew inizjali jekk il-logo ma jkunx disponibbli. Il-lista tiegħek torbot mal-websajt tiegħek u tidher fil-klassifiki kollha. Ma tbiddilx il-klassifikazzjoni tiegħek. Ibgħat biss informazzjoni li għandek permess biex tirreklama.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " u ",
       "velo.ch",
-      " jgħoddu flimkien. It-total dinji ta’ kull dominju jinkludi l-offerti kkonfermati tal-pajjiżi kollha u l-offerti kkonfermati li saru direttament fil-klassifika dinjija. Offerta ta’ $10 għall-Iżvizzera u oħra ta’ $5 direttament fil-klassifika dinjija jżidu $10 mat-total Żvizzeru u $15 mat-total dinji."
+      " jgħoddu flimkien. It-total dinji ta’ kull dominju jinkludi l-offerti kkonfermati tal-pajjiżi kollha u l-offerti kkonfermati li saru direttament fil-klassifika dinjija. Offerta ta’ $10 għall-Iżvizzera u oħra ta’ $5 direttament fil-klassifika dinjija minn indirizz IP Żvizzeru jżidu $15 mat-total Żvizzeru u $15 mat-total dinji."
     ],
     "In-negozju bl-ogħla totali jikklassifika l-ewwel. F'każ ta' rabta, in-negozju li laħaq dak it-total qabel jikklassifika ogħla.",
     "Xi tfisser lista",
@@ -50,7 +50,7 @@
     "Ħlasijiet permezz ta' Stripe",
     "Il-pagamenti tal-mistednin mhumiex anonimi għal Stripe. Stripe jiġbor indirizz biex jikkalkula t-taxxi għall-promozzjoni u jipproċessa l-ħlas tiegħek u d-dettalji ta' kuntatt. L-ebda merkanzija ma tintbagħat. TopTen.one ma jaħżenx l-indirizz fil-klassifiki. Rotabo fl-Isvizzera topera l-kont tal-ħlas. TopTen.one ma jaħżenx id-dettalji tal-kard tiegħek.",
     "Dak li nirreġistraw",
-    "Biex tgħodd kull ħlas darba, tikkalkula klassifiki u tfittex ħlas meta tikkuntattjana, nużaw Supabase biex naħżnu l-ID tas-sessjoni Stripe, ID talba, leaderboard, isem tan-negozju, dominju, ammont sħiħ f'ċenteżmi Amerikani u data.",
+    "Biex tgħodd kull ħlas darba, tikkalkula klassifiki u tfittex ħlas meta tikkuntattjana, nużaw Supabase biex naħżnu l-ID tas-sessjoni Stripe, ID talba, leaderboard, isem tan-negozju, dominju, ammont sħiħ f'ċenteżmi Amerikani u data. Għall-offerti diretti fil-klassifika dinjija, nidentifikaw il-pajjiż mill-indirizz IP tiegħek waqt il-ħlas biex l-offerta tgħodd ukoll hemm jekk nappoġġaw dak il-pajjiż. Fil-klassifiki naħżnu l-kodiċi tal-pajjiż meta jkun disponibbli. Ma naħżnux l-indirizz IP tiegħek fihom.",
     "Reklamar ta' kull xahar",
     "Stripe jimmaniġġja l-abbonament u l-email tal-kontijiet tiegħek. Biex nuru promozzjonijiet imħallsa, aħna naħżnu l-IDs tal-avvenimenti u l-abbonamenti ta’ Stripe, il-perjodi ta’ ħlas, u l-isem tan-negozju, id-dominju tal-websajt u l-pajjiż f’Supabase. Il-banner tar-reklamar juri pubblikament l-isem tan-negozju, il-link tal-websajt, il-bandiera tal-pajjiż u logo miġbura mill-websajt permezz ta' Cloudflare meta disponibbli.",
     "Kontijiet tan-negozju u vawċers",

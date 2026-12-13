@@ -44,7 +44,12 @@ function bidCents(value: unknown) {
   return cents >= MIN_CENTS && cents <= MAX_CENTS ? cents : null;
 }
 
-export function buildCheckout(input: unknown, productId: string) {
+export function bidOrigin(board: string, country: unknown) {
+  return board === "GLOBAL" && typeof country === "string" && country !== "GLOBAL" && BOARDS.includes(country)
+    ? country : null;
+}
+
+export function buildCheckout(input: unknown, productId: string, gatewayCountry?: string | null) {
   if (!isRecord(input)) throw new TypeError("invalid_input");
   const { board, requestId } = input;
   const company = companyName(input.name);
@@ -54,6 +59,7 @@ export function buildCheckout(input: unknown, productId: string) {
   if (!domain) throw new TypeError("invalid_website");
   if (!cents) throw new TypeError("invalid_amount");
   if (typeof board !== "string" || !BOARDS.includes(board)) throw new TypeError("invalid_board");
+  const origin = bidOrigin(board, gatewayCountry);
   const { lang, locale } = checkoutLanguage(input.lang);
   if (typeof requestId !== "string" || !UUID_V4.test(requestId)) throw new TypeError("invalid_requestId");
 
@@ -79,7 +85,8 @@ export function buildCheckout(input: unknown, productId: string) {
         product: productId, currency: "usd", unit_amount: cents, tax_behavior: "inclusive" as const,
       },
     }],
-    metadata: { flow: FLOW, board, company, domain, cents: String(cents), request_id: requestId },
+    metadata: { flow: FLOW, board, company, domain, cents: String(cents), request_id: requestId,
+      ...(origin ? { origin_country: origin } : {}) },
     payment_intent_data: { description: "TopTen.one " + board + " · " + company + " (" + domain + ")" },
     ...(message ? { custom_text: { submit: { message } } } : {}),
     success_url: returnUrl + "success&session_id={CHECKOUT_SESSION_ID}",
@@ -103,5 +110,6 @@ export function paidBid(session: unknown) {
   if (typeof board !== "string" || !BOARDS.includes(board)) return null;
   if (typeof company !== "string" || companyName(company) !== company) return null;
   if (typeof domain !== "string" || websiteDomain(domain) !== domain) return null;
-  return { session_id: id, company, domain, board, cents, request_id };
+  const origin = bidOrigin(board, metadata.origin_country);
+  return { session_id: id, company, domain, board, cents, request_id, ...(origin ? { origin_country: origin } : {}) };
 }

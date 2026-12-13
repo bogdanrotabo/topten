@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", vključno z vsemi veljavnimi davki. Omejitev velja za vsako plačilo. Ponovno lahko ponudite in skupni znesek lahko preseže $9,999."
     ],
-    "Vsako potrjeno ponudbo za določeno državo v celoti upoštevamo enkrat na lestvici te države in enkrat na svetovni lestvici. Ponudba, oddana neposredno za svetovno lestvico, šteje samo tam. Ponudba ne zagotavlja stalnega mesta ali uvrstitve med prvih deset.",
+    "Vsako potrjeno ponudbo za določeno državo v celoti upoštevamo enkrat na lestvici te države in enkrat na svetovni lestvici. Potrjena ponudba neposredno za svetovno lestvico na njej šteje enkrat. Če vaš naslov IP ob plačilu kaže na podprto državo, ponudba enkrat šteje tudi v tej državi. Sicer šteje le na svetovni lestvici. Ponudba ne zagotavlja stalnega mesta ali uvrstitve med prvih deset.",
     "Promoviraj me · Mesečna naročnina",
     "Drseča oglasna pasica prikazuje ime vašega podjetja, zastavo države in logotip spletnega mesta ali začetnico, če logotip ni na voljo. Vaš seznam je povezan z vašim spletnim mestom in je prikazan na vseh lestvicah. To ne spremeni vaše uvrstitve. Pošljite le informacije, za katere imate dovoljenje za oglaševanje.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " in ",
       "velo.ch",
-      " štejeta skupaj. Svetovni seštevek za vsako domeno vključuje potrjene ponudbe iz vseh držav in potrjene ponudbe, oddane neposredno za svetovno lestvico. Ponudba za $10 v Švici in ponudba za $5 neposredno za svetovno lestvico povečata švicarski seštevek za $10 in svetovnega za $15."
+      " štejeta skupaj. Svetovni seštevek za vsako domeno vključuje potrjene ponudbe iz vseh držav in potrjene ponudbe, oddane neposredno za svetovno lestvico. Ponudba za $10 za Švico in ponudba za $5 neposredno za svetovno lestvico s švicarskega naslova IP povečata švicarski seštevek za $15 in svetovnega za $15."
     ],
     "Podjetje z najvišjo vsoto je na prvem mestu. V primeru izenačenja se podjetje, ki je prej doseglo to skupno vrednost, uvrsti višje.",
     "Kaj pomeni seznam",
@@ -50,7 +50,7 @@
     "Plačila prek Stripe",
     "Plačila gostov za Stripe niso anonimna. Stripe zbere naslov za izračun davkov za promocijo ter obdela vaše plačilne in kontaktne podatke. Blago se ne pošilja. TopTen.one ne shranjuje naslova na lestvici. Rotabo v Švici vodi plačilni račun. TopTen.one ne shranjuje podatkov o vaši kartici.",
     "Kar posnamemo",
-    "Za enkratno štetje vsakega plačila, izračun uvrstitve in iskanje plačila, ko stopite v stik z nami, uporabljamo Supabase za shranjevanje ID-ja seje Stripe, ID-ja zahteve, lestvice najboljših, imena podjetja, domene, celotnega zneska v ameriških centih in datuma.",
+    "Za enkratno štetje vsakega plačila, izračun uvrstitve in iskanje plačila, ko stopite v stik z nami, uporabljamo Supabase za shranjevanje ID-ja seje Stripe, ID-ja zahteve, lestvice najboljših, imena podjetja, domene, celotnega zneska v ameriških centih in datuma. Pri neposrednih ponudbah za svetovno lestvico ob plačilu iz vašega naslova IP določimo državo, da ponudbo upoštevamo tudi tam, če državo podpiramo. Na lestvicah shranimo kodo države, če je na voljo. Vašega naslova IP tam ne shranimo.",
     "Mesečno oglaševanje",
     "Stripe upravlja vašo naročnino in e-pošto za obračunavanje. Za prikaz plačanih promocij hranimo ID-je dogodkov in naročnin Stripe, plačilna obdobja ter ime podjetja, domeno spletnega mesta in državo v Supabase. Oglasna pasica javno prikazuje ime podjetja, povezavo do spletnega mesta, zastavo države in logotip, pridobljen s spletnega mesta prek Cloudflare, ko je na voljo.",
     "Poslovni računi in boni",

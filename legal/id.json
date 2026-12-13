@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", termasuk pajak yang berlaku. Batasan tersebut berlaku untuk setiap pembayaran. Anda dapat menawar lagi, dan totalnya dapat melebihi $9,999."
     ],
-    "Setiap tawaran yang dikonfirmasi untuk suatu negara dihitung penuh satu kali di peringkat negara itu dan satu kali di peringkat global. Tawaran langsung di peringkat global hanya dihitung di sana. Tawaran tidak menjamin posisi tetap atau tempat di 10 besar.",
+    "Setiap tawaran yang dikonfirmasi untuk suatu negara dihitung penuh satu kali di peringkat negara itu dan satu kali di peringkat global. Tawaran langsung yang dikonfirmasi di peringkat global dihitung satu kali di sana. Jika alamat IP Anda saat pembayaran menunjukkan negara yang didukung, tawaran juga dihitung satu kali di negara tersebut. Jika tidak, tawaran hanya dihitung secara global. Tawaran tidak menjamin posisi tetap atau tempat di 10 besar.",
     "Promosikan saya · Langganan bulanan",
     "Spanduk iklan bergulir menampilkan nama bisnis Anda, bendera negara dan logo situs web, atau inisial jika logo tidak tersedia. Daftar Anda tertaut ke situs web Anda dan muncul di semua peringkat. Itu tidak mengubah peringkat Anda. Kirimkan hanya informasi yang Anda punya izin untuk beriklan.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " dan ",
       "velo.ch",
-      " dihitung bersama. Total global setiap domain mencakup tawaran terkonfirmasi dari semua negara serta tawaran terkonfirmasi yang diajukan langsung di peringkat global. Tawaran $10 di Swiss dan $5 langsung di peringkat global menambah $10 pada total Swiss dan $15 pada total global."
+      " dihitung bersama. Total global setiap domain mencakup tawaran terkonfirmasi dari semua negara serta tawaran terkonfirmasi yang diajukan langsung di peringkat global. Tawaran $10 untuk Swiss dan tawaran langsung $5 di peringkat global dari alamat IP Swiss menambah $15 pada total Swiss dan $15 pada total global."
     ],
     "Bisnis dengan total tertinggi menduduki peringkat pertama. Jika terjadi seri, bisnis yang mencapai jumlah tersebut sebelumnya memiliki peringkat lebih tinggi.",
     "Apa arti sebuah daftar",
@@ -50,7 +50,7 @@
     "Pembayaran melalui Stripe",
     "Pembayaran tamu tidak bersifat anonim bagi Stripe. Stripe mengumpulkan alamat untuk menghitung pajak untuk promosi dan memproses pembayaran serta detail kontak Anda. Tidak ada barang yang dikirim. TopTen.one tidak menyimpan alamat di peringkat. Rotabo di Swiss mengoperasikan akun pembayaran. TopTen.one tidak menyimpan detail kartu Anda.",
     "Apa yang kami rekam",
-    "Untuk menghitung setiap pembayaran satu kali, menghitung peringkat, dan mencari pembayaran saat Anda menghubungi kami, kami menggunakan Supabase untuk menyimpan ID sesi Stripe, ID permintaan, papan peringkat, nama bisnis, domain, jumlah penuh dalam sen AS, dan tanggal.",
+    "Untuk menghitung setiap pembayaran satu kali, menghitung peringkat, dan mencari pembayaran saat Anda menghubungi kami, kami menggunakan Supabase untuk menyimpan ID sesi Stripe, ID permintaan, papan peringkat, nama bisnis, domain, jumlah penuh dalam sen AS, dan tanggal. Untuk tawaran langsung di peringkat global, kami menentukan negara dari alamat IP Anda saat pembayaran agar tawaran juga dihitung di negara tersebut jika didukung. Kami menyimpan kode negara di data peringkat jika tersedia. Kami tidak menyimpan alamat IP Anda di sana.",
     "Iklan bulanan",
     "Stripe mengelola email langganan dan penagihan Anda. Untuk menampilkan promosi berbayar, kami menyimpan ID peristiwa dan langganan Stripe, periode pembayaran, dan nama bisnis, domain situs web, dan negara di Supabase. Spanduk iklan secara publik menampilkan nama bisnis, tautan situs web, bendera negara, dan logo yang diambil dari situs web melalui Cloudflare bila tersedia.",
     "Akun bisnis dan voucher",

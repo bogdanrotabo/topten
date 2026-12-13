@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", ikijumuisha kodi yoyote inayotumika. Kikomo kinatumika kwa kila malipo. Unaweza kutoa zabuni tena, na jumla inaweza kuzidi $9,999."
     ],
-    "Kila zabuni iliyothibitishwa kwa nchi fulani huhesabiwa kwa thamani yake yote mara moja katika orodha ya nchi hiyo na mara moja katika orodha ya dunia. Zabuni inayotolewa moja kwa moja kwenye orodha ya dunia huhesabiwa huko pekee. Zabuni haikuhakikishii nafasi maalumu wala nafasi kati ya kumi za kwanza.",
+    "Kila zabuni iliyothibitishwa kwa nchi fulani huhesabiwa kwa thamani yake yote mara moja katika orodha ya nchi hiyo na mara moja katika orodha ya dunia. Zabuni iliyothibitishwa moja kwa moja kwenye orodha ya dunia huhesabiwa huko mara moja. Ikiwa anwani yako ya IP wakati wa kulipa inaonyesha nchi inayotumika kwenye jukwaa, zabuni hiyo pia huhesabiwa mara moja katika nchi hiyo. Vinginevyo huhesabiwa kwenye orodha ya dunia pekee. Zabuni haikuhakikishii nafasi maalumu wala nafasi kati ya kumi za kwanza.",
     "Nikuze · Usajili wa kila mwezi",
     "Bango la utangazaji linalosonga linaonyesha jina la biashara yako, bendera ya nchi na nembo ya tovuti, au herufi ya kwanza ikiwa nembo haipatikani. Viungo vya uorodheshaji wako kwenye tovuti yako na huonekana katika viwango vyote. Haibadilishi cheo chako. Wasilisha maelezo ambayo una ruhusa ya kutangaza pekee.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " na ",
       "velo.ch",
-      " huhesabiwa pamoja. Jumla ya kila kikoa katika orodha ya dunia inajumuisha zabuni zilizothibitishwa kutoka nchi zote na zile zilizothibitishwa moja kwa moja kwenye orodha ya dunia. Zabuni ya $10 nchini Uswizi na ya $5 moja kwa moja kwenye orodha ya dunia huongeza $10 kwenye jumla ya Uswizi na $15 kwenye jumla ya dunia."
+      " huhesabiwa pamoja. Jumla ya kila kikoa katika orodha ya dunia inajumuisha zabuni zilizothibitishwa kutoka nchi zote na zile zilizothibitishwa moja kwa moja kwenye orodha ya dunia. Zabuni ya $10 kwa Uswizi na ya $5 moja kwa moja kwenye orodha ya dunia kutoka anwani ya IP ya Uswizi huongeza $15 kwenye jumla ya Uswizi na $15 kwenye jumla ya dunia."
     ],
     "Biashara iliyo na viwango vya juu zaidi ya kwanza. Katika kesi ya sare, biashara iliyofikia jumla hiyo ya awali inashika nafasi ya juu zaidi.",
     "Nini maana ya kuorodhesha",
@@ -50,7 +50,7 @@
     "Malipo kupitia Stripe",
     "Malipo ya wageni si siri kwa Stripe. Stripe hukusanya anwani ili kukokotoa kodi za ofa na kuchakata malipo yako na maelezo ya mawasiliano. Hakuna bidhaa zinazosafirishwa. TopTen.one haihifadhi anwani katika viwango. Rotabo nchini Uswizi huendesha akaunti ya malipo. TopTen.one haihifadhi maelezo ya kadi yako.",
     "Tunachorekodi",
-    "Ili kuhesabu kila malipo mara moja, kuhesabu viwango na kutafuta malipo unapowasiliana nasi, tunatumia Supabase kuhifadhi Kitambulisho cha kipindi cha Stripe, kitambulisho cha ombi, ubao wa wanaoongoza, jina la biashara, kikoa, kiasi kamili kwa senti na tarehe za Marekani.",
+    "Ili kuhesabu kila malipo mara moja, kuhesabu viwango na kutafuta malipo unapowasiliana nasi, tunatumia Supabase kuhifadhi Kitambulisho cha kipindi cha Stripe, kitambulisho cha ombi, ubao wa wanaoongoza, jina la biashara, kikoa, kiasi kamili kwa senti na tarehe za Marekani. Kwa zabuni za moja kwa moja kwenye orodha ya dunia, tunatambua nchi kupitia anwani yako ya IP wakati wa kulipa ili zabuni ihesabiwe pia huko ikiwa nchi hiyo inapatikana kwenye jukwaa. Tunahifadhi msimbo wa nchi kwenye orodha ikiwa unapatikana. Hatuhifadhi anwani yako ya IP kwenye orodha.",
     "Matangazo ya kila mwezi",
     "Stripe inadhibiti usajili wako na barua pepe ya malipo. Ili kuonyesha ofa zinazolipishwa, tunahifadhi vitambulisho vya Stripe vya tukio na usajili, vipindi vya malipo na jina la biashara, kikoa cha tovuti na nchi katika Supabase. Bango la utangazaji linaonyesha hadharani jina la biashara, kiungo cha tovuti, bendera ya nchi na nembo iliyopatikana kutoka kwa tovuti kupitia Cloudflare inapopatikana.",
     "Akaunti za biashara na vocha",

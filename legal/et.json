@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", sealhulgas kõik kohaldatavad maksud. Limiit kehtib iga makse kohta. Saate uuesti pakkumise teha ja kogusumma võib ületada $9,999."
     ],
-    "Iga riigi jaoks tehtud kinnitatud pakkumine läheb täies mahus arvesse üks kord selle riigi edetabelis ja üks kord maailma edetabelis. Otse maailma edetabelisse tehtud pakkumine läheb arvesse ainult seal. Pakkumine ei taga kindlat kohta ega pääsu esikümnesse.",
+    "Iga riigi jaoks tehtud kinnitatud pakkumine läheb täies mahus arvesse üks kord selle riigi edetabelis ja üks kord maailma edetabelis. Kinnitatud otsepakkumine maailma edetabelisse läheb seal arvesse üks kord. Kui teie IP-aadress viitab maksmise ajal toetatud riigile, läheb pakkumine ka selles riigis arvesse üks kord. Muul juhul läheb see arvesse ainult maailma edetabelis. Pakkumine ei taga kindlat kohta ega pääsu esikümnesse.",
     "Reklaamige mind · Kuu tellimus",
     "Kerival reklaambänneril kuvatakse teie ettevõtte nimi, riigi lipp ja veebisaidi logo või initsiaalid, kui logo pole saadaval. Teie kirje lingib teie veebisaidile ja kuvatakse kõigis pingereas. See ei muuda teie edetabelit. Esitage ainult teave, mille reklaamimiseks teil on luba.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ja ",
       "velo.ch",
-      " lähevad arvesse ühe domeenina. Iga domeeni ülemaailmne kogusumma hõlmab kõigi riikide kinnitatud pakkumisi ja otse maailma edetabelisse tehtud kinnitatud pakkumisi. Kui pakute Šveitsi edetabelis $10 ja otse maailma edetabelis $5, suureneb Šveitsi kogusumma $10 võrra ja ülemaailmne kogusumma $15 võrra."
+      " lähevad arvesse ühe domeenina. Iga domeeni ülemaailmne kogusumma hõlmab kõigi riikide kinnitatud pakkumisi ja otse maailma edetabelisse tehtud kinnitatud pakkumisi. Kui pakute Šveitsi edetabelis $10 ja Šveitsi IP-aadressilt otse maailma edetabelis $5, suureneb Šveitsi kogusumma $15 võrra ja ülemaailmne kogusumma $15 võrra."
     ],
     "Esikohal on kõige suurema kogusummaga ettevõte. Võrdse tulemuse korral on varem selle kogusumma saavutanud ettevõte kõrgemal kohal.",
     "Mida loetlemine tähendab",
@@ -50,7 +50,7 @@
     "Maksed läbi Stripe",
     "Külaliste maksed ei ole Stripe jaoks anonüümsed. Stripe kogub kampaania maksude arvutamiseks aadressi ning töötleb teie makse- ja kontaktandmeid. Kaupa ei saadeta. TopTen.one ei salvesta aadressi pingereas. Rotabo Šveitsis haldab maksekontot. TopTen.one ei salvesta teie kaardi andmeid.",
     "Mida me salvestame",
-    "Iga makse ühekordseks loendamiseks, pingerea arvutamiseks ja makse otsimiseks, kui võtate meiega ühendust, kasutame faili Supabase, et salvestada Stripe seansi ID, taotluse ID, edetabel, ettevõtte nimi, domeen, kogu summa USA sentides ja kuupäev.",
+    "Iga makse ühekordseks loendamiseks, pingerea arvutamiseks ja makse otsimiseks, kui võtate meiega ühendust, kasutame faili Supabase, et salvestada Stripe seansi ID, taotluse ID, edetabel, ettevõtte nimi, domeen, kogu summa USA sentides ja kuupäev. Otse maailma edetabelisse tehtud pakkumiste puhul määrame maksmise ajal teie IP-aadressi järgi riigi, et toetatud riigi korral pakkumist ka seal arvestada. Edetabelites salvestame võimaluse korral riigikoodi. Teie IP-aadressi me seal ei salvesta.",
     "Igakuine reklaam",
     "Stripe haldab teie tellimust ja arveldusmeili. Tasuliste reklaamide kuvamiseks salvestame Supabase'i sündmuste ja tellimuste ID-d, makseperioodid ning ettevõtte nime, veebisaidi domeeni ja riigi Stripe. Reklaamibänneril kuvatakse avalikult ettevõtte nimi, veebisaidi link, riigi lipp ja veebisaidilt Cloudflare kaudu hangitud logo, kui see on saadaval.",
     "Ärikontod ja vautšerid",

@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", w tym wszelki należny podatek. Limit dotyczy każdej płatności. Możesz licytować ponownie, a łączna kwota może przekroczyć $9,999."
     ],
-    "Każdą potwierdzoną ofertę dla danego kraju wliczamy w pełnej wysokości raz do rankingu tego kraju i raz do rankingu światowego. Oferta złożona bezpośrednio w rankingu światowym liczy się tylko w nim. Oferta nie gwarantuje stałej pozycji ani miejsca w pierwszej dziesiątce.",
+    "Każdą potwierdzoną ofertę dla danego kraju wliczamy w pełnej wysokości raz do rankingu tego kraju i raz do rankingu światowego. Potwierdzoną ofertę złożoną bezpośrednio w rankingu światowym wliczamy do niego raz. Jeśli w chwili płatności Twój adres IP wskazuje obsługiwany kraj, wliczamy ją również raz w tym kraju. W przeciwnym razie liczy się tylko w rankingu światowym. Oferta nie gwarantuje stałej pozycji ani miejsca w pierwszej dziesiątce.",
     "Promuj mnie · Miesięczna subskrypcja",
     "Przewijany baner reklamowy wyświetla nazwę Twojej firmy, flagę kraju i logo witryny lub inicjał, jeśli logo jest niedostępne. Twój wpis prowadzi do Twojej witryny i pojawia się we wszystkich rankingach. Nie zmienia to Twojego rankingu. Przesyłaj tylko te informacje, na których reklamowanie masz pozwolenie.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " i ",
       "velo.ch",
-      " liczą się razem. Światowa suma dla każdej domeny obejmuje potwierdzone oferty ze wszystkich krajów oraz potwierdzone oferty złożone bezpośrednio w rankingu światowym. Oferta $10 dla Szwajcarii i $5 bezpośrednio w rankingu światowym zwiększają sumę dla Szwajcarii o $10, a sumę światową o $15."
+      " liczą się razem. Światowa suma dla każdej domeny obejmuje potwierdzone oferty ze wszystkich krajów oraz potwierdzone oferty złożone bezpośrednio w rankingu światowym. Oferta $10 dla Szwajcarii oraz oferta $5 bezpośrednio w rankingu światowym ze szwajcarskiego adresu IP zwiększą sumę dla Szwajcarii o $15, a sumę światową o $15."
     ],
     "Firma z największą sumą zajmuje pierwsze miejsce. W przypadku remisu firma, która wcześniej osiągnęła tę sumę, zajmuje wyższą pozycję.",
     "Co oznacza wpis",
@@ -50,7 +50,7 @@
     "Płatności poprzez Stripe",
     "Płatności gości nie są anonimowe dla Stripe. Stripe zbiera adres w celu obliczenia podatków w ramach promocji oraz przetwarza Twoje dane dotyczące płatności i dane kontaktowe. Żaden towar nie jest wysyłany. TopTen.one nie przechowuje adresu w rankingach. Rotabo w Szwajcarii obsługuje rachunek płatniczy. TopTen.one nie przechowuje danych Twojej karty.",
     "Co nagrywamy",
-    "Aby zliczyć każdą płatność raz, obliczyć rankingi i sprawdzić płatność, gdy się z nami skontaktujesz, używamy Supabase do przechowywania identyfikatora sesji Stripe, identyfikatora żądania, tabeli wyników, nazwy firmy, domeny, pełnej kwoty w centach amerykańskich i daty.",
+    "Aby zliczyć każdą płatność raz, obliczyć rankingi i sprawdzić płatność, gdy się z nami skontaktujesz, używamy Supabase do przechowywania identyfikatora sesji Stripe, identyfikatora żądania, tabeli wyników, nazwy firmy, domeny, pełnej kwoty w centach amerykańskich i daty. Przy ofertach bezpośrednio w rankingu światowym ustalamy kraj na podstawie adresu IP w chwili płatności, aby uwzględnić ofertę także w tym kraju, jeśli go obsługujemy. W rankingach zapisujemy kod kraju, jeśli jest dostępny. Nie przechowujemy w nich adresu IP.",
     "Reklama miesięczna",
     "Stripe zarządza Twoją subskrypcją i pocztą e-mail dotyczącą rozliczeń. Aby wyświetlać płatne promocje, przechowujemy w Supabase identyfikatory wydarzeń i subskrypcji Stripe, okresy płatności oraz nazwę firmy, domenę witryny i kraj. Baner reklamowy wyświetla publicznie nazwę firmy, link do strony internetowej, flagę kraju i logo pobrane z witryny za pośrednictwem Cloudflare, jeśli jest dostępne.",
     "Konta firmowe i vouchery",

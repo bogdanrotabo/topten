@@ -1,5 +1,6 @@
 import Stripe from "npm:stripe@23.2.0";
 import { buildCheckout } from "./core.ts";
+import { verifiedCountry } from "./origin.ts";
 import { BOARDS } from "./boards.ts";
 
 const project = Deno.env.get("SUPABASE_URL");
@@ -38,7 +39,11 @@ Deno.serve(async req => {
   const raw = await req.text();
   if (raw.length > 2400) return reply({error:"size"},413);
   let params: ReturnType<typeof buildCheckout>;
-  try { params=buildCheckout(JSON.parse(raw),product); }
+  try {
+    const input = JSON.parse(raw);
+    const country = input?.board === "GLOBAL" ? await verifiedCountry(input.requestId,input.originProof) : null;
+    params=buildCheckout(input,product,country);
+  }
   catch(err) { return reply({error:err instanceof TypeError ? err.message : "invalid_input"},400); }
   if (!key.startsWith("rk_live_")) return reply({error:"not_ready"},503);
   try {

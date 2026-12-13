@@ -21,6 +21,20 @@ const session = {
 };
 const checkout = (changes = {}) => buildCheckout({ ...input, ...changes }, product);
 
+test("only the gateway country follows a global payment to its local ranking", () => {
+  const global = { ...input, board: "GLOBAL", origin_country: "FR", country: "FR", lang: "ro" };
+  const params = buildCheckout(global, product, "CH");
+  assert.equal(params.metadata.board, "GLOBAL");
+  assert.equal(params.metadata.origin_country, "CH");
+  assert.equal(paidBid({ ...session, metadata: params.metadata }).origin_country, "CH");
+  assert.equal(paidBid({ ...session, payment_status: "unpaid", metadata: params.metadata }), null);
+  assert.equal(buildCheckout(input, product, "FR").metadata.origin_country, undefined);
+  assert.equal(paidBid({ ...session, metadata: { ...metadata, origin_country: "FR" } }).origin_country, undefined);
+  for (const origin of [null, "GLOBAL", "RU", "XX", "T1", "CH, US", ""]) {
+    assert.equal(buildCheckout(global, product, origin).metadata.origin_country, undefined);
+  }
+});
+
 test("builds one USD line item with fixed product and tax included", () => {
   const params = checkout({ product: "other", currency: "eur", email: "ignore@velo.ch" });
   assert.equal(params.mode, "payment");

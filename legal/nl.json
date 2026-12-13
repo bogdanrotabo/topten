@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", inclusief eventuele toepasselijke belastingen. De limiet geldt voor elke betaling. U kunt opnieuw bieden en het totaal kan hoger zijn dan $9,999."
     ],
-    "Elk bevestigd bod voor een land telt voor het volledige bedrag één keer mee in de ranglijst van dat land en één keer in de wereldranglijst. Een bod dat u rechtstreeks op de wereldranglijst uitbrengt, telt alleen daar mee. Een bod garandeert geen vaste positie of plaats in de top 10.",
+    "Elk bevestigd bod voor een land telt voor het volledige bedrag één keer mee in de ranglijst van dat land en één keer in de wereldranglijst. Een bevestigd rechtstreeks bod op de wereldranglijst telt daar één keer mee. Als uw IP-adres bij het afrekenen een ondersteund land aangeeft, telt het bod ook één keer mee in dat land. Anders telt het alleen wereldwijd mee. Een bod garandeert geen vaste positie of plaats in de top 10.",
     "Promoot mij · Maandabonnement",
     "Op de scrollende reclamebanner worden uw bedrijfsnaam, de landvlag en het websitelogo weergegeven, of een initiaal als het logo niet beschikbaar is. Uw vermelding linkt naar uw website en verschijnt in alle ranglijsten. Het verandert niets aan je ranking. Dien alleen informatie in waarvoor u toestemming heeft om te adverteren.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " en ",
       "velo.ch",
-      " tellen bijvoorbeeld samen. Het wereldwijde totaal per domein omvat de bevestigde biedingen uit alle landen en de bevestigde rechtstreekse biedingen op de wereldranglijst. Een bod van $10 voor Zwitserland en een rechtstreeks bod van $5 op de wereldranglijst verhogen het Zwitserse totaal met $10 en het wereldwijde totaal met $15."
+      " tellen bijvoorbeeld samen. Het wereldwijde totaal per domein omvat de bevestigde biedingen uit alle landen en de bevestigde rechtstreekse biedingen op de wereldranglijst. Een bod van $10 voor Zwitserland en een rechtstreeks bod van $5 op de wereldranglijst vanaf een Zwitsers IP-adres verhogen het Zwitserse totaal met $15 en het wereldwijde totaal met $15."
     ],
     "Het bedrijf met het hoogste totaal staat op de eerste plaats. Bij een gelijke stand komt het bedrijf dat dat totaal eerder heeft bereikt hoger in de ranglijst.",
     "Wat een vermelding betekent",
@@ -50,7 +50,7 @@
     "Betalingen via Stripe",
     "Gastbetalingen zijn niet anoniem voor Stripe. Stripe verzamelt een adres om de belastingen voor de promotie te berekenen en verwerkt uw betalings- en contactgegevens. Er worden geen goederen verzonden. TopTen.one slaat het adres niet op in de ranglijst. Rotabo in Zwitserland beheert de betaalrekening. TopTen.one bewaart uw kaartgegevens niet.",
     "Wat we vastleggen",
-    "Om elke betaling één keer te tellen, de ranking te berekenen en een betaling op te zoeken wanneer u contact met ons opneemt, gebruiken we Supabase om de Stripe sessie-ID, verzoek-ID, leaderboard, bedrijfsnaam, domein, volledig bedrag in Amerikaanse centen en datum op te slaan.",
+    "Om elke betaling één keer te tellen, de ranking te berekenen en een betaling op te zoeken wanneer u contact met ons opneemt, gebruiken we Supabase om de Stripe sessie-ID, verzoek-ID, leaderboard, bedrijfsnaam, domein, volledig bedrag in Amerikaanse centen en datum op te slaan. Bij rechtstreekse biedingen op de wereldranglijst bepalen we het land aan de hand van uw IP-adres bij het afrekenen, zodat uw bod ook daar meetelt als we dat land ondersteunen. We bewaren de landcode in de ranglijsten als die beschikbaar is. Uw IP-adres slaan we daar niet op.",
     "Maandelijkse reclame",
     "Stripe beheert uw abonnement en facturerings-e-mail. Om betaalde promoties weer te geven, slaan we Stripe-gebeurtenis- en abonnements-ID's, betalingstermijnen en de bedrijfsnaam, het websitedomein en het land op in Supabase. De reclamebanner toont publiekelijk de bedrijfsnaam, websitelink, landvlag en een logo dat via Cloudflare van de website is opgehaald, indien beschikbaar.",
     "Zakelijke rekeningen en vouchers",

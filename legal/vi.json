@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", bao gồm mọi khoản thuế hiện hành. Giới hạn áp dụng cho mỗi lần thanh toán. Bạn có thể đặt giá thầu lại và tổng số tiền có thể vượt quá $9,999."
     ],
-    "Mỗi lượt đặt giá đã xác nhận cho một quốc gia được tính đủ số tiền một lần trên bảng xếp hạng của quốc gia đó và một lần trên bảng xếp hạng toàn cầu. Lượt đặt giá trực tiếp trên bảng xếp hạng toàn cầu chỉ được tính ở đó. Việc đặt giá không đảm bảo vị trí cố định hay một suất trong Top 10.",
+    "Mỗi lượt đặt giá đã xác nhận cho một quốc gia được tính đủ số tiền một lần trên bảng xếp hạng của quốc gia đó và một lần trên bảng xếp hạng toàn cầu. Lượt đặt giá trực tiếp đã xác nhận trên bảng xếp hạng toàn cầu được tính một lần tại đó. Nếu địa chỉ IP của bạn lúc thanh toán cho biết một quốc gia được hỗ trợ, lượt đặt giá cũng được tính một lần ở quốc gia đó. Nếu không, lượt đặt giá chỉ được tính trên toàn cầu. Việc đặt giá không đảm bảo vị trí cố định hay một suất trong Top 10.",
     "Quảng cáo cho tôi · Đăng ký hàng tháng",
     "Biểu ngữ quảng cáo cuộn hiển thị tên doanh nghiệp, cờ quốc gia và biểu tượng trang web của bạn hoặc tên viết tắt nếu không có biểu tượng. Danh sách của bạn liên kết đến trang web của bạn và xuất hiện trên tất cả các bảng xếp hạng. Nó không thay đổi thứ hạng của bạn. Chỉ gửi thông tin bạn có quyền quảng cáo.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " và ",
       "velo.ch",
-      " được tính cùng nhau. Tổng toàn cầu của mỗi tên miền bao gồm các lượt đặt giá đã xác nhận từ tất cả các quốc gia và các lượt đặt giá trực tiếp đã xác nhận trên bảng xếp hạng toàn cầu. Nếu bạn đặt $10 ở Thụy Sĩ và $5 trực tiếp trên bảng xếp hạng toàn cầu, tổng ở Thụy Sĩ tăng $10 và tổng toàn cầu tăng $15."
+      " được tính cùng nhau. Tổng toàn cầu của mỗi tên miền bao gồm các lượt đặt giá đã xác nhận từ tất cả các quốc gia và các lượt đặt giá trực tiếp đã xác nhận trên bảng xếp hạng toàn cầu. Nếu bạn đặt $10 cho Thụy Sĩ và đặt trực tiếp $5 trên bảng xếp hạng toàn cầu từ địa chỉ IP của Thụy Sĩ, tổng ở Thụy Sĩ tăng $15 và tổng toàn cầu tăng $15."
     ],
     "Doanh nghiệp có tổng doanh thu cao nhất xếp hạng đầu tiên. Trong trường hợp bằng điểm, doanh nghiệp đạt được tổng điểm đó trước đó sẽ xếp hạng cao hơn.",
     "Ý nghĩa của một danh sách",
@@ -50,7 +50,7 @@
     "Thanh toán qua Stripe",
     "Các khoản thanh toán của khách không ẩn danh đối với Stripe. Stripe thu thập địa chỉ để tính thuế cho chương trình khuyến mãi và xử lý thông tin liên hệ cũng như thanh toán của bạn. Không có hàng hóa được vận chuyển. TopTen.one không lưu trữ địa chỉ trong bảng xếp hạng. Rotabo ở Thụy Sĩ vận hành tài khoản thanh toán. TopTen.one không lưu trữ thông tin thẻ của bạn.",
     "Những gì chúng tôi ghi lại",
-    "Để đếm từng khoản thanh toán một lần, tính thứ hạng và tra cứu khoản thanh toán khi bạn liên hệ với chúng tôi, chúng tôi sử dụng Supabase để lưu trữ ID phiên Stripe, ID yêu cầu, bảng xếp hạng, tên doanh nghiệp, tên miền, toàn bộ số tiền bằng xu Mỹ và ngày.",
+    "Để đếm từng khoản thanh toán một lần, tính thứ hạng và tra cứu khoản thanh toán khi bạn liên hệ với chúng tôi, chúng tôi sử dụng Supabase để lưu trữ ID phiên Stripe, ID yêu cầu, bảng xếp hạng, tên doanh nghiệp, tên miền, toàn bộ số tiền bằng xu Mỹ và ngày. Khi bạn đặt giá trực tiếp trên bảng xếp hạng toàn cầu, chúng tôi xác định quốc gia từ địa chỉ IP lúc thanh toán để tính lượt đặt giá cả ở quốc gia đó nếu được hỗ trợ. Chúng tôi lưu mã quốc gia trong dữ liệu xếp hạng khi có mã. Chúng tôi không lưu địa chỉ IP của bạn trong dữ liệu này.",
     "Quảng cáo hàng tháng",
     "Stripe quản lý email đăng ký và thanh toán của bạn. Để hiển thị các chương trình khuyến mãi trả phí, chúng tôi lưu trữ ID đăng ký và sự kiện Stripe, thời hạn thanh toán cũng như tên doanh nghiệp, miền trang web và quốc gia trong Supabase. Biểu ngữ quảng cáo hiển thị công khai tên doanh nghiệp, liên kết trang web, cờ quốc gia và logo được lấy từ trang web thông qua Cloudflare khi có sẵn.",
     "Tài khoản doanh nghiệp và chứng từ",

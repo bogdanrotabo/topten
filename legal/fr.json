@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       ", y compris toute taxe applicable. La limite s'applique à chaque paiement. Vous pouvez enchérir à nouveau et le total peut dépasser $9,999."
     ],
-    "Chaque enchère confirmée pour un pays compte pour son montant intégral une fois dans le classement de ce pays et une fois dans le classement mondial. Une enchère placée directement dans le classement mondial ne compte que dans celui-ci. Aucune enchère ne garantit une position fixe ni une place dans les dix premiers.",
+    "Chaque enchère confirmée pour un pays compte pour son montant intégral une fois dans le classement de ce pays et une fois dans le classement mondial. Une enchère directe confirmée dans le classement mondial y compte une fois. Si votre adresse IP au moment du paiement correspond à un pays pris en charge, elle compte aussi une fois dans ce pays. Sinon, elle compte uniquement dans le classement mondial. Aucune enchère ne garantit une position fixe ni une place dans les dix premiers.",
     "Faites ma promotion · Abonnement mensuel",
     "La bannière publicitaire défilante affiche le nom de votre entreprise, le drapeau de votre pays et le logo de votre site Web, ou une initiale si le logo n'est pas disponible. Votre annonce renvoie à votre site Web et apparaît dans tous les classements. Cela ne change pas votre classement. Soumettez uniquement les informations pour lesquelles vous êtes autorisé à faire de la publicité.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " et ",
       "velo.ch",
-      " comptent ensemble. Le total mondial de chaque domaine comprend les enchères confirmées de tous les pays et celles confirmées directement dans le classement mondial. Une enchère de $10 en Suisse et une autre de $5 directement dans le classement mondial ajoutent $10 au total suisse et $15 au total mondial."
+      " comptent ensemble. Le total mondial de chaque domaine comprend les enchères confirmées de tous les pays et celles confirmées directement dans le classement mondial. Une enchère de $10 pour la Suisse et une enchère directe de $5 dans le classement mondial depuis une adresse IP suisse ajoutent $15 au total suisse et $15 au total mondial."
     ],
     "L’entreprise avec le total le plus élevé arrive en première position. En cas d’égalité, l’entreprise qui a atteint ce total plus tôt se classe plus haut.",
     "Ce que signifie une inscription",
@@ -50,7 +50,7 @@
     "Paiements via Stripe",
     "Les paiements des invités ne sont pas anonymes pour Stripe. Stripe collecte une adresse pour calculer les taxes pour la promotion et traite votre paiement et vos coordonnées. Aucune marchandise n'est expédiée. TopTen.one ne stocke pas l'adresse dans le classement. Rotabo en Suisse gère le compte de paiement. TopTen.one ne stocke pas les détails de votre carte.",
     "Ce que nous enregistrons",
-    "Pour compter chaque paiement une fois, calculer les classements et rechercher un paiement lorsque vous nous contactez, nous utilisons Supabase pour stocker l'ID de session Stripe, l'ID de demande, le classement, le nom de l'entreprise, le domaine, le montant total en cents américains et la date.",
+    "Pour compter chaque paiement une fois, calculer les classements et rechercher un paiement lorsque vous nous contactez, nous utilisons Supabase pour stocker l'ID de session Stripe, l'ID de demande, le classement, le nom de l'entreprise, le domaine, le montant total en cents américains et la date. Pour les enchères mondiales directes, nous déterminons le pays à partir de votre adresse IP au moment du paiement afin de comptabiliser aussi l’enchère dans ce pays si nous le prenons en charge. Nous enregistrons le code du pays dans les classements quand il est disponible. Nous n’y enregistrons pas votre adresse IP.",
     "Publicité mensuelle",
     "Stripe gère votre e-mail d'abonnement et de facturation. Pour afficher les promotions payantes, nous stockons les identifiants d'événement et d'abonnement Stripe, les périodes de paiement, ainsi que le nom de l'entreprise, le domaine du site Web et le pays dans Supabase. La bannière publicitaire affiche publiquement le nom de l'entreprise, le lien vers le site Web, le drapeau du pays et un logo récupéré du site Web via Cloudflare lorsqu'il est disponible.",
     "Comptes professionnels et bons",

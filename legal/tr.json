@@ -8,7 +8,7 @@
       "$1–$9,999 USD",
       " tutarında tek bir Stripe ödemesidir. Limit her ödeme için geçerlidir. Tekrar teklif verebilirsiniz ve toplam tutar $9,999'yi aşabilir."
     ],
-    "Bir ülke için verilen ve onaylanan her teklif, tam tutarıyla o ülkenin sıralamasında bir kez, dünya sıralamasında da bir kez sayılır. Doğrudan dünya sıralamasına verilen teklifler yalnızca orada sayılır. Teklif vermek belirli bir sırayı veya ilk 10’a girmeyi garanti etmez.",
+    "Bir ülke için verilen ve onaylanan her teklif, tam tutarıyla o ülkenin sıralamasında bir kez, dünya sıralamasında da bir kez sayılır. Doğrudan dünya sıralamasına verilen onaylı teklif orada bir kez sayılır. Ödeme sırasında IP adresiniz desteklenen bir ülkeyi gösteriyorsa teklif o ülkede de bir kez sayılır. Aksi durumda yalnızca dünya sıralamasında sayılır. Teklif vermek belirli bir sırayı veya ilk 10’a girmeyi garanti etmez.",
     "Beni tanıtın · Aylık abonelik",
     "Kayan reklam banner'ında işletmenizin adı, ülke bayrağı ve web sitesi logosu veya logo mevcut değilse baş harfi görüntülenir. Girişiniz web sitenize bağlanır ve tüm sıralamalarda görünür. Sıralamanızı değiştirmez. Yalnızca reklamını yapma izniniz olan bilgileri gönderin.",
     [
@@ -24,7 +24,7 @@
       "www.velo.ch",
       " ve ",
       "velo.ch",
-      " birlikte sayılır. Her alan adının dünya toplamına tüm ülkelerde onaylanan teklifler ve doğrudan dünya sıralamasına verilen onaylı teklifler dâhildir. İsviçre için $10 ve doğrudan dünya sıralaması için $5 teklif verirseniz İsviçre toplamına $10, dünya toplamına $15 eklenir."
+      " birlikte sayılır. Her alan adının dünya toplamına tüm ülkelerde onaylanan teklifler ve doğrudan dünya sıralamasına verilen onaylı teklifler dâhildir. İsviçre için $10 ve İsviçre’ye ait bir IP adresinden doğrudan dünya sıralaması için $5 teklif verirseniz İsviçre toplamına $15, dünya toplamına $15 eklenir."
     ],
     "Toplam toplamı en yüksek olan işletme ilk sırada yer alır. Beraberlik durumunda bu toplama daha önce ulaşan işletme daha üst sıralarda yer alır.",
     "Listeleme ne anlama gelir?",
@@ -50,7 +50,7 @@
     "Stripe aracılığıyla ödemeler",
     "Misafir ödemeleri Stripe için anonim değildir. Stripe, promosyona ilişkin vergileri hesaplamak için bir adres toplar ve ödeme ve iletişim bilgilerinizi işler. Hiçbir mal gönderilmez. TopTen.one adresi sıralamada saklamaz. Ödeme hesabı İsviçre'deki Rotabo tarafından işletilmektedir. TopTen.one kart bilgilerinizi saklamaz.",
     "Ne kaydediyoruz",
-    "Her ödemeyi bir kez saymak, sıralamaları hesaplamak ve bizimle iletişime geçtiğinizde bir ödemeye bakmak için Stripe oturum kimliğini, istek kimliğini, skor tablosunu, işletme adını, etki alanını, ABD senti cinsinden tam tutarı ve tarihi saklamak için Supabase'ı kullanırız.",
+    "Her ödemeyi bir kez saymak, sıralamaları hesaplamak ve bizimle iletişime geçtiğinizde bir ödemeye bakmak için Stripe oturum kimliğini, istek kimliğini, skor tablosunu, işletme adını, etki alanını, ABD senti cinsinden tam tutarı ve tarihi saklamak için Supabase'ı kullanırız. Doğrudan dünya sıralamasına verilen tekliflerde ülkeyi ödeme sırasındaki IP adresinizden belirleriz. Böylece desteklenen bir ülkeyse teklif orada da sayılır. Ülke kodu mevcutsa sıralama verilerinde saklarız. IP adresinizi bu verilerde saklamayız.",
     "Aylık reklam",
     "Stripe aboneliğinizi ve faturalandırma e-postanızı yönetir. Ücretli promosyonları görüntülemek için Stripe etkinlik ve abonelik kimliklerini, ödeme dönemlerini ve işletme adını, web sitesi alan adını ve ülkeyi Supabase'de saklarız. Reklam banner'ı, mevcut olduğunda Cloudflare aracılığıyla web sitesinden alınan işletme adını, web sitesi bağlantısını, ülke bayrağını ve logoyu herkese açık olarak görüntüler.",
     "Ticari hesaplar ve kuponlar",
