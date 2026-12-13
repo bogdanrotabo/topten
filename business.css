@@ -1,0 +1,48 @@
+.tt-panel{width:min(535px,94vw);padding:0;overscroll-behavior:contain;overflow-wrap:anywhere;color:var(--ink);background:white}
+.tt-head{position:sticky;top:0;z-index:1;padding:19px 26px 21px;color:white;background:radial-gradient(ellipse at 92% 30%,#755bff,transparent 52%),#4030f4}
+.tt-head strong{display:block;font-size:14px;color:var(--lime);margin-bottom:5px}
+.tt-head h2{margin:0 30px 0 0;letter-spacing:-.02em}
+.tt-head .x{color:white;background:#ffffff29;line-height:1}
+.tt-content{display:grid;gap:15px;padding:22px 26px 24px;grid-template-columns:minmax(0,1fr)}
+.tt-content p,.tt-content h3{margin:0}
+.tt-content section{scroll-margin-block:100px 16px}
+.tt-content button,.tt-content input,.tt-content select,.tt-content textarea,.tt-content summary{scroll-margin-block:120px 20px}
+.tt-content button:disabled{opacity:.55;cursor:progress}
+.tt-primary{background:#ff7055;color:#171433;font-size:16px;padding:14px;border-radius:12px;font-weight:760;min-height:48px;width:100%}
+.tt-link{color:#4030f4;font-weight:700;font-size:15px;padding:5px 0;min-height:36px}
+.tt-demo{display:block;margin:-8px auto 18px}
+.tt-contact{text-align:center;font-size:14px}
+.tt-line{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tt-line>*{min-width:0}
+.tt-line .tt-link{flex-shrink:0;font-size:14px}
+.tt-content details{border-top:1px solid var(--line);padding-top:12px}
+.tt-content summary{font-weight:750;color:#4030f4;cursor:pointer;font-size:18px;padding:6px 0}
+.tt-content details p{font-size:14px;margin:5px 0 14px}
+.tt-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tt-content textarea{font-family:inherit;font-weight:400;font-size:16px;line-height:1.4;padding:10px 12px;color:inherit;border-radius:10px;border:1px solid #ccccdf;resize:vertical;min-height:76px;width:100%}
+.tt-count{font-size:12px;justify-self:end;font-weight:500;font-variant-numeric:tabular-nums}
+.tt-consent{grid-template-columns:19px minmax(0,1fr);align-items:start;gap:10px;font-weight:500;font-size:14px;line-height:1.45}
+.tt-consent input{margin:1px 0 0;width:19px;height:19px;accent-color:#4030f4}
+.tt-ticket{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);padding:18px;border:1px solid #dbd7fa;border-radius:17px;background:linear-gradient(145deg,#f0eeff,#fbfbff 75%)}
+.tt-ticket .tt-line strong{font-size:18px;letter-spacing:-.03em}
+.tt-ticket p{white-space:pre-wrap;font-size:15px;max-height:12em;overflow:auto}
+.tt-state{background:#e1ddff;color:#322585;border-radius:20px;font-size:12px;font-weight:720;padding:6px 10px;flex-shrink:0}
+.tt-active,.tt-approved{background:var(--lime);color:var(--ink)}
+.tt-used,.tt-suspended,.tt-rejected,.tt-inactive{color:#83271e;background:#ffded6}
+.tt-discount{font-size:21px;color:#4030f4;letter-spacing:-.03em}
+.tt-ticket code{font:bold 16px/1.45 ui-monospace,monospace;letter-spacing:.055em;text-align:center;padding-top:13px;margin-top:5px;border-top:1px dashed #bdb5ef;user-select:all}
+.tt-qr{padding:12px;background:white;border-radius:12px;justify-self:center;max-width:100%}
+.tt-qr :is(canvas,svg,img){display:block;width:174px;max-width:100%;height:auto;stroke:none;image-rendering:pixelated}
+.tt-qr+small{text-align:center}
+.tt-content .tt-error,.tt-content .tt-success{background:#ffefea;color:#892814;font-size:14px;font-weight:600;padding:12px 14px;border-radius:12px}
+.tt-content .tt-success{background:#e5ff99;color:#263706}
+.tt-content input[type=file]{font-size:14px;cursor:pointer}
+.tt-content input::file-selector-button{background:#efedff;color:#4030f4;border:0;border-radius:7px;font-weight:650;padding:8px;cursor:pointer}
+@media(max-width:540px){
+  .tt-head{padding:15px 18px 17px}.tt-content{padding:17px 18px 20px;gap:13px}
+  .tt-pair label{display:flex;flex-direction:column;justify-content:space-between}
+  .tt-pair :is(input,select){padding-inline:8px;min-width:0}.tt-ticket{padding:14px}
+}
+@media(max-width:480px){.tt-pair:first-child{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.tt-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:520px){.tt-head{position:relative;padding-block:12px}.tt-content{padding-block:14px}.tt-content button,.tt-content input,.tt-content select,.tt-content textarea,.tt-content summary{scroll-margin-block:12px}}

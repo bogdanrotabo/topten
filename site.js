@@ -15,6 +15,8 @@ const ro={
  b:"Introdu numele public al firmei și site-ul ei. Sumele pentru același domeniu se adună în clasamentul ales. Oricine poate promova o firmă, inclusiv fără participarea acesteia.",
  c:"Plătești o singură dată între 1 și 9.999 USD. Suma confirmată intră integral în clasament. Totalul cel mai mare ocupă primul loc. La egalitate are prioritate firma care a atins prima suma. Afișăm primele zece firme.",
  loading:"Se încarcă clasamentul…",retry:"Reîncearcă",problem:"Clasamentul nu a putut fi încărcat.",wait:"Așteptăm confirmarea plății de la Stripe. Te rugăm să nu mai plătești o dată.",paid:"Plata a fost confirmată. Suma a intrat în clasament.",cancelled:"Plata a fost anulată. Poți începe o nouă licitație.",invalid_website:"Introdu site-ul public al firmei, de exemplu velo.ch.",invalid_name:"Introdu un nume de cel mult 80 de caractere.",invalid_amount:"Introdu între 1 și 9.999 USD, cu maximum două zecimale.",not_ready:"Plățile nu sunt încă disponibile. Nu s-a debitat nicio sumă.",failed:"Plata nu a putut fi inițiată. Reîncearcă sau scrie la topten.one.ch@gmail.com.",sending:"Se deschide Stripe…",limited:"Poți consulta clasamentele. Plata prin Stripe este în curs de activare.",countryRank:"Top 10"};
+Object.assign(ro,{business:"Înscrie firma",wallet:"Voucherele mele",examples:"Vezi exemplele de oferte",verify:"Verifică un voucher",available:"Vouchere disponibile",country:"Țară",placeGlobal:"Licitează mondial"});
+Object.assign(english,{country:"Country"});
 const field=$("form").elements;
 let saved;
 try{saved=localStorage.getItem("tt-lang")}catch{}
@@ -30,16 +32,25 @@ function translate(){
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=tr(el.dataset.t));
  const names=new Intl.DisplayNames([lang],{type:"region"});
  const list=codes.map(c=>[names.of(c),c]).sort((a,b)=>a[0].localeCompare(b[0],lang));
- $("country").replaceChildren(new Option(tr("country"),""));$("country").options[0].disabled=true;
+ $("country").replaceChildren(new Option(tr("country"),""),new Option(tr("world"),"GLOBAL"));$("country").options[0].disabled=true;
  field.board.replaceChildren(new Option(tr("world"),"GLOBAL"));
  for(const [name,code] of list){$("country").add(new Option(name,code));field.board.add(new Option(name,code))}
  const global=board==="GLOBAL";
  $("country").value=global?"":board;
+ $("country").title=global?tr("country"):names.of(board);
  $("country").parentNode.classList.toggle("chosen",!global);
  $("world").setAttribute("aria-pressed",String(global));
  $("title").textContent=global?tr("global"):tr("countryRank")+" · "+names.of(board);
  document.title="TopTen.one · "+$("title").textContent;
- $("cta").textContent=tr(global?"placeGlobal":"local");
+ const nation=global?"":names.of(board);
+ $("cta").textContent=global?tr("placeGlobal"):board==="CH"?(lang==="ro"?"Licitează în Elveția":"Bid in Switzerland"):tr("local");
+ $("heroFirst").textContent=global?(lang==="ro"?"Top 10":"Global"):(lang==="ro"?"Top 10":board==="CH"?"Switzerland’s":nation);
+ $("heroLast").textContent=lang==="ro"?(global?"mondial":nation):"Top 10";
+ const hero=document.querySelector(".hero");
+ hero.classList.toggle("swissArt",board==="CH");hero.classList.toggle("national",!global);
+ const len=Math.max($("heroFirst").textContent.length,$("heroLast").textContent.length);
+ hero.classList.toggle("mediumName",len>=8);hero.classList.toggle("longName",len>13);hero.classList.toggle("longestName",len>20);
+ window.renderTopOffers?.();
  field.amount.placeholder=lang==="ro"?"1 – 9.999":"1 – 9,999";
  link();
 }
@@ -106,5 +117,6 @@ $("form").onsubmit=async e=>{
   if($("bid").open && requestId===data.requestId)location.assign(response.url);
  }catch{fail("failed")}finally{pay.disabled=false;pay.firstElementChild.textContent=tr("pay")}
 };
+window.initialTopTenView=location.hash.slice(1);
 const deep=location.hash==="#bid";
 translate();load();if(deep)start();

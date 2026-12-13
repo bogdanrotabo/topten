@@ -1,0 +1,115 @@
+@font-face{font-family:Outfit;src:url(/outfit.ttf) format('truetype');font-weight:100 900;font-display:swap}
+:root{--v:#4030f4;--coral:#ff7055;--ink:#151735;--lime:#d0ff47;--paper:#f6f5ff;font-family:Outfit,"Segoe UI",sans-serif;background:linear-gradient(180deg,#ded5ff,#f6f5ff 78vh) no-repeat,#f6f5ff}
+body{padding:20px 0 0}
+.wrap{width:min(1430px,95%)}
+.nav{background:white;border-radius:20px 20px 0 0;height:clamp(78px,6.1vw,94px);padding:0 2.4%;gap:16px}
+.logo{font-size:clamp(34px,3.82vw,61px);font-weight:900;letter-spacing:-.038em;line-height:1}
+.logo span{color:#ff6348}
+.brand{display:grid;justify-items:start;gap:4px;margin-right:auto}
+.brand .logo{margin-right:0}
+.brand .swiss{font-size:clamp(11.5px,1.06vw,15px);line-height:1.14;letter-spacing:0;font-weight:590;gap:.4em;color:#333655}
+.brand .swiss i{flex:none;width:1em;height:1em;background-size:65% 20%,20% 65%}
+.brand .swiss span span{white-space:nowrap}
+.nav .pick{border:2px solid #d4cff9;color:#121337;border-radius:12px;padding:0}
+.nav .pick select{text-overflow:ellipsis;margin:0;padding:11px 36px 11px 45px;font-size:clamp(16px,1.32vw,21px);line-height:1.12;font-weight:700;min-width:162px}
+.nav .country{max-width:230px;min-width:0}
+.nav .country:not(.chosen) select{width:158px}.nav .country.chosen{background:white;color:#121337}
+.nav .pick svg{width:24px;height:24px;stroke-width:2.1}
+.shortcuts{display:flex;align-items:center;gap:25px;margin-right:14px}
+.shortcuts button,.offer-tools button{font-size:clamp(15px,1.18vw,19px);font-weight:680;white-space:nowrap}
+.shortcuts button{display:flex;gap:8px;align-items:center;min-height:42px}
+.shortcuts svg{color:var(--v);stroke-width:2.1;stroke-linejoin:round}
+.shortcuts button:hover,.offer-tools button:hover{text-decoration:underline;text-underline-offset:4px}
+#note,#loginNote{margin:0;padding:14px;text-align:center;border-radius:0;background:#ebffb4}
+.hero{container-type:inline-size;isolation:isolate;position:relative;display:flex;align-items:center;padding:0;border-radius:0;aspect-ratio:1464/444;min-height:0;background:linear-gradient(100deg,#2413ed,#2b17f1 46%,#3218ed);overflow:hidden}
+.hero:before{display:none}
+#heroArtwork{position:absolute;inset:0;z-index:-1;background-image:url(/world-art.png);background-size:104.918% 230.63%;background-position:50% 19.18%;mask-image:linear-gradient(to right,transparent 42%,#000 49%)}
+.swissArt #heroArtwork{background-image:url(/swiss-art.png);clip-path:polygon(55% 0,55% 34%,42% 67%,42% 100%,100% 100%,100% 0);mask-image:linear-gradient(to right,transparent 42%,#000 46%)}
+.hero .copy{padding-left:4%;width:56%}
+.hero h1{margin:0;color:white;line-height:.829;font-size:10.25cqw;letter-spacing:-.018em;font-weight:825}
+.hero h1 span{display:block}
+.hero.mediumName h1{font-size:7.3cqw;line-height:.94}
+.hero.longName h1{font-size:5.05cqw;line-height:1;max-width:90%}
+.hero.longestName h1{font-size:4.38cqw;line-height:1;max-width:85%}
+.hero .lime{display:inline-flex;background:var(--coral);font-size:2.8cqw;line-height:1.06;letter-spacing:-.015em;min-height:6.4cqw;min-width:33cqw;margin-top:3.15cqw;border-radius:1.3cqw;padding:0 2cqw;color:#10102c;font-weight:770}
+.showcase{padding:1.25% .9% 0;border-radius:0 0 21px 21px;background:white;box-shadow:0 8px 20px #3f26cd0a}
+#showcards,#actualOffers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5%}
+#showcards:empty{display:none}
+@media(min-width:641px){#showcards>.show-card:only-child{grid-column:2}}
+.show-card{border:1px solid #e2dffd;border-radius:15px;display:block;overflow:hidden;text-align:left;background:white;box-shadow:0 3px 9px #442bcd11;transition:transform .16s;container-type:inline-size}
+.show-card:hover{transform:translateY(-3px);filter:none;box-shadow:0 4px 14px #442bcd24}
+.shop-photo{position:relative;overflow:hidden;display:block;aspect-ratio:2.235;border-radius:13px;background-image:url(/world-art.png);background-size:340% auto;background-position:5.12% 70.45%}
+.shop-photo.casa,.shop-photo.maison{background-size:348% auto;background-position:49.85% 70.5%}
+.shop-photo.alpen,.shop-photo.sora{background-position:94.75% 70.5%}
+.shop-photo.alpen,.shop-photo.maison,.shop-photo.veloch{background-image:url(/swiss-art.png)}
+.demo-mark{position:absolute;top:10px;left:10px;padding:4px 9px;color:white;background:#121532de;border-radius:6px;line-height:1.2;font-size:13px;font-weight:600;letter-spacing:.01em}
+.shop-meta{display:flex;align-items:center;gap:4cqw;padding:3.4cqw 3.1cqw}
+.shop-no{font-size:12.5cqw;font-weight:900;line-height:.95;letter-spacing:-.05em;border-right:1.5px solid #b2afd8;padding-right:5.2cqw}
+.shop-title{min-width:0;flex:1;line-height:1.1}
+.shop-title strong{display:block;font-weight:770;font-size:6.55cqw;letter-spacing:-.02em;white-space:nowrap}
+.shop-title small{display:block;font-weight:550;font-size:5.05cqw;margin-top:1cqw}
+.percent{display:inline-block;background:var(--lime);border-radius:999px;font-size:6.1cqw;letter-spacing:-.03em;font-weight:900;padding:1.3cqw 2.6cqw;line-height:1.17;white-space:nowrap}
+.offer-tools{display:flex;justify-content:center;gap:4%;align-items:center;min-height:60px}
+.offer-tools button{color:#4031c6;font-weight:640}
+#rankings,#publicOffers{padding:0 1%}#publicOffers{margin-top:32px}#actualOffers{gap:16px;margin-top:14px}
+.real-offer{display:grid;align-content:start;background:white;padding:20px;border-radius:18px;gap:12px;overflow-wrap:anywhere;border:1px solid #dfdcf6}
+.real-offer h3{font-size:25px}.real-offer strong{justify-self:start;background:var(--lime);padding:4px 12px;font-size:22px;border-radius:9px}
+.real-offer p{white-space:pre-wrap}.real-offer button{background:var(--coral);color:var(--ink)}
+.real-offer button:disabled{opacity:.65;cursor:default}
+.switch .rankBid,#pay{background:var(--coral);color:var(--ink);border:0}
+#sample{padding:0;width:min(450px,94vw);color:var(--ink);background:white;overflow-y:auto}
+#sample .x{z-index:2;top:12px;right:14px}
+.qr-pic svg{width:198px;max-width:100%;height:auto;stroke:none}
+.sample-header{background:#3321ef;padding:19px 60px 19px 24px;color:white}
+.sample-header h2{font-size:29px;line-height:1}.sample-header small{color:#e3ff71;font-weight:740;display:block;margin-bottom:5px}
+.sample-body{display:grid;gap:14px;padding:20px 22px;grid-template-columns:minmax(0,1fr)}
+.sample-body .shop-photo{aspect-ratio:2.28}
+.sample-body p{margin:0;color:var(--ink)}
+.sample-body .sample-desc{display:flex;align-items:center;gap:16px;background:#efedff;border-radius:13px;padding:15px;font-weight:650}
+.sample-body .percent{font-size:24px;padding:5px 12px}
+.sample-body .promo-code{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:25px;font-weight:900;letter-spacing:.02em;background:#edffb3;padding:10px 14px;border-radius:12px}
+.promo-code button{font-size:15px;background:white;padding:8px 10px;color:var(--v);border-radius:9px}
+.sample-body .action{background:var(--coral);color:var(--ink);width:100%;font-size:19px;font-weight:800;min-height:49px;border-radius:11px}
+.sample-body .text-link{font-size:16px;color:var(--v);padding:6px}
+.sample-body .note{font-size:14px;color:var(--muted);line-height:1.32}.qr-pic{margin:auto;text-align:center}.qr-pic strong{font-size:32px;display:block;letter-spacing:.06em}
+.sample-line{display:flex;justify-content:space-between;padding:12px;background:#efedff;border-radius:9px;font-size:17px}
+.sample-line.final{background:var(--lime);font-weight:750}
+.sample-body .warn{padding:14px;background:#ffdfda;color:#8b1e10;border-radius:9px;font-weight:720}
+.mini{display:flex;align-items:center;gap:12px;text-align:left;padding:9px;background:var(--paper);border-radius:12px;font-size:16px;font-weight:720}
+.mini .shop-photo{width:32%;flex-shrink:0;border-radius:8px}.mini strong{margin-left:auto}
+@media(max-width:1100px){.nav{gap:10px}.nav .pick select{font-size:15px;min-width:130px;padding-left:34px;padding-right:30px}.nav .country:not(.chosen) select{width:132px}.nav .country{max-width:154px}.nav .pick svg{width:18px;left:10px}.shortcuts{gap:14px;margin-right:0}.shortcuts button{font-size:14px;gap:4px}}
+@media(max-width:910px){.nav{flex-wrap:wrap;min-height:91px;height:auto;row-gap:0;padding:10px 2% 2px}.shortcuts{width:100%;justify-content:center;order:4;gap:32px}.shortcuts button{font-size:16px}body{padding-top:10px}.showcase{padding:10px 8px 0}.show-card,.shop-photo{border-radius:9px}.demo-mark{font-size:11px;top:5px;left:5px;padding:3px 6px}.offer-tools{min-height:50px}.offer-tools button{font-size:14px}#actualOffers{grid-template-columns:1fr 1fr}.offer-tools{gap:18px}}
+@media(max-width:640px){
+ body{padding-top:0}.wrap{width:100%}.nav{border-radius:0;padding:10px 12px 2px;gap:5px}.nav .logo{font-size:clamp(22px,6.6vw,34px)}.nav .pick{border-radius:8px;border-width:1px}.nav .pick svg{display:none}.nav .pick select,.nav .country:not(.chosen) select{min-width:0;width:100%;max-width:none;padding:9px 19px 9px 7px;font-size:13px}.nav .pick{min-width:0;width:24.5%}.nav .country{width:27%}.nav .pick:after{right:9px;width:5px;height:5px}.shortcuts{gap:20px}.shortcuts button{font-size:14px}.shortcuts svg{width:17px}
+ .hero{aspect-ratio:2.28}.hero .copy{padding-left:4%;width:55%}.hero h1{font-size:11.35cqw;line-height:.89}.hero.mediumName h1{font-size:7.25cqw}.hero.longName h1{font-size:5.45cqw}.hero.longestName h1{font-size:4.8cqw}.hero .lime{min-height:10cqw;margin-top:5.45cqw;font-size:3.85cqw;padding:0 3cqw;border-radius:2.1cqw}
+ #heroArtwork{inset:0 -8% 0 auto;width:112%;height:auto;aspect-ratio:1464/444;margin:auto;mask-image:radial-gradient(ellipse 29% 57% at 73% 50%,black 79%,transparent 100%)}
+ .swissArt #heroArtwork{mask-image:linear-gradient(to right,transparent 43%,black 50%);width:105%;right:-8%}
+ #showcards{display:flex;flex-direction:column;gap:9px}.show-card{display:grid;grid-template-columns:34% minmax(0,1fr);width:100%;min-height:80px}.show-card>.shop-photo{height:100%;aspect-ratio:auto;background-image:none;border-radius:9px 0 0 9px;background-size:initial}.show-card>.shop-photo:before{content:'';display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:168%;aspect-ratio:2.24;background:url(/world-art.png) 5.12% 70.45%/340% auto}
+ .show-card>.shop-photo.alpen:before,.show-card>.shop-photo.maison:before,.show-card>.shop-photo.veloch:before{background-image:url(/swiss-art.png)}.show-card>.shop-photo.alpen:before,.show-card>.shop-photo.sora:before{background-position:94.75% 70.5%}.show-card>.shop-photo.casa:before,.show-card>.shop-photo.maison:before{background-size:348% auto;background-position:49.85% 70.5%}
+ .shop-meta{padding:9px;gap:2cqw}.shop-no{font-size:5.7cqw;padding-right:2cqw}.shop-title strong{font-size:4.55cqw}.shop-title small{font-size:3.8cqw}.percent{font-size:4.4cqw;padding:1cqw 1.75cqw}.offer-tools{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px;padding:9px 0}.offer-tools [data-open]{display:none}.offer-tools button{font-size:13px;white-space:normal;padding:6px 1px}
+ #rankings,#publicOffers,footer.wrap{padding-left:12px;padding-right:12px}#actualOffers{grid-template-columns:1fr}.sample-body{padding:16px;gap:12px}
+}
+@media(max-width:375px){.shortcuts svg{display:none}.nav .pick{width:26%}.nav .country{width:27%}.nav .pick select,.nav .country:not(.chosen) select{font-size:12px}.shortcuts button{font-size:13px}.show-card{min-height:69px}.shop-meta{padding:5px}.shop-title strong{font-size:4.4cqw}.sample-body .promo-code{font-size:21px}}
+.code-mark{position:absolute;right:10px;bottom:9px;background:#151735ed;color:var(--lime);font-size:14px;letter-spacing:.04em;font-weight:760;padding:5px 10px;line-height:1.1;border-radius:6px}
+#rankings h2,.tt-head h2,.sample-header h2,#bidhead{letter-spacing:-.025em}
+.shortcuts svg{flex-shrink:0}#rankings h2{overflow-wrap:anywhere}
+.hero.swissArt{background:linear-gradient(115deg,#2a18ec,#2717e8 54%,#2717e8)}
+@media(max-width:1100px){.code-mark{font-size:12px;right:6px;bottom:6px}.shop-title strong{font-weight:740}}
+@media(max-width:910px){.shop-meta{padding:4cqw 2.5cqw;gap:2.6cqw}.shop-title strong{font-size:7cqw}.shop-title small{font-size:5.8cqw}.demo-mark,.code-mark{font-size:11px;padding:3px 6px}.nav .country.chosen{max-width:220px}.nav .pick select{min-height:42px}.offer-tools button{min-height:42px}.nav .country:not(.chosen) select{width:148px}.shortcuts button{min-height:45px}}
+@media(max-width:640px){.shop-meta{padding:9px;gap:2cqw}.shop-title strong{font-size:4.5cqw}.shop-title small{font-size:3.7cqw}.code-mark{right:4px;bottom:5px;font-size:10px;letter-spacing:.04em}.nav .country:not(.chosen) select{width:100%}.nav .pick select{min-height:38px}.nav .country.chosen{max-width:27%}.offer-tools{padding:2px 0}.nav .country select{font-size:13px}.offer-tools button{min-height:44px}.nav .logo{letter-spacing:-.042em}.nav{padding-inline:9px}.row button{min-height:42px;min-width:44px}.shop-title small,.shop-title strong,.shop-no{letter-spacing:-.02em}.sample-body .text-link,.quick button{min-height:42px}}
+@media(max-width:375px){.shop-meta{padding:4px}.nav .logo{font-size:6.1vw}.nav .pick select,.nav .country select{padding-left:6px;padding-right:17px;font-size:12px}.nav .country{width:28%}.nav .country.chosen{max-width:28%}.offer-tools{gap:6px}.shop-no{padding-right:1.8cqw}.shop-title strong{font-size:4.35cqw}.shop-title small{font-size:3.85cqw}}
+@media(orientation:landscape) and (max-height:520px){.nav{min-height:62px}.hero{aspect-ratio:3.6}.hero h1{font-size:8.85cqw}.hero.mediumName h1{font-size:7.1cqw}.hero.longName h1{font-size:4.8cqw}.hero .lime{min-height:44px;margin-top:3.5cqw;font-size:max(17px,2.8cqw)}.hero #heroArtwork{background-size:104.918% auto;background-position:50% 20.45%}dialog{max-height:95dvh}.sample-body{padding-block:14px}.nav{padding-block:4px 0}.shortcuts button{min-height:40px}.hero .copy{padding-block:8px}.hero #heroArtwork{max-height:30.33cqw}}
+@media(hover:none) and (min-width:641px){.nav .pick select,.shortcuts button,.offer-tools button,.row button,.quick button{min-height:44px}}
+@media(max-width:640px){
+ .nav{display:grid;grid-template-columns:1fr max(82px,21vw) max(104px,27vw);align-items:center}
+ .nav .pick,.nav .country,.nav .country.chosen{width:100%;max-width:100%}
+ .brand{gap:3px}.brand .swiss{font-size:clamp(10px,2.5vw,12px)}
+ .shortcuts{grid-column:1/-1}
+}
+@media(max-width:385px){
+ .nav{grid-template-columns:1fr 76px 98px}
+}
+@media(max-width:369px){
+ .brand .swiss{align-items:flex-start;font-size:10.5px;gap:4px}
+ .brand .swiss i{margin-top:1px}.brand .swiss span span{display:block}
+}
