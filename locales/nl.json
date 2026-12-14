@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Een bod op een nationale ranglijst telt één keer mee in dat land en één keer wereldwijd. Een bod rechtstreeks op de wereldranglijst telt ook mee in het land dat we aan de hand van je IP-adres bepalen, als dat land een eigen ranglijst heeft. De taal heeft geen invloed op de ranglijst.",
+ "10% off in February": "10% korting in februari",
+ "20% off in December and January": "20% korting in december en januari",
+ "Free": "Gratis",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Om vouchers aan te bieden heb je een advertentieabonnement nodig. Je bedrijf verschijnt dan in de bewegende balk. Eén abonnement geldt voor alle aanbiedingen op je website.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Je aanbieding is opgeslagen. Na betaling controleren we je bedrijf en je bevoegdheid om vouchers uit te geven.",
  "Your promotion subscription is active. All offers on this website are covered.": "Je advertentieabonnement is actief en geldt voor alle aanbiedingen op deze website.",

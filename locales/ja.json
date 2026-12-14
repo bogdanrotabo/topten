@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "国別ランキングへの入札は、その国と世界のランキングにそれぞれ1回ずつ加算されます。世界ランキングに直接入札した場合も、IPアドレスから判定した国にランキングがあれば、そちらにも加算されます。言語は順位に影響しません。",
+ "10% off in February": "2月は10%オフ",
+ "20% off in December and January": "12月と1月は20%オフ",
+ "Free": "無料",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "クーポンの提供には広告掲載プランの契約が必要です。企業名が画面上のスクロール広告に表示されます。1件の契約で、貴社サイトのすべての特典が対象になります。",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "特典を保存しました。お支払い後に、企業情報とクーポンを発行する権限を確認します。",
  "Your promotion subscription is active. All offers on this website are covered.": "広告掲載プランは有効です。このサイトのすべての特典が対象です。",

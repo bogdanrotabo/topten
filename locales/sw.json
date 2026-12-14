@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Zabuni ya nchi huhesabiwa mara moja nchini humo na mara moja duniani. Zabuni inayotolewa moja kwa moja kwenye orodha ya dunia huhesabiwa pia katika nchi inayotambuliwa kupitia anwani yako ya IP ikiwa nchi hiyo ina orodha yake. Lugha haiathiri nafasi kwenye orodha.",
+ "10% off in February": "Punguzo la 10% Februari",
+ "20% off in December and January": "Punguzo la 20% Desemba na Januari",
+ "Free": "Bure",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Ili kutoa vocha, unahitaji usajili wa matangazo. Biashara yako itaonekana kwenye ukanda wa matangazo unaosogea. Usajili mmoja unajumuisha ofa zote kwenye tovuti yako.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Ofa yako imehifadhiwa. Baada ya malipo, tutathibitisha biashara yako na mamlaka yako ya kutoa vocha.",
  "Your promotion subscription is active. All offers on this website are covered.": "Usajili wako wa matangazo unatumika. Unajumuisha ofa zote kwenye tovuti hii.",

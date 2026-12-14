@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "การเสนอราคาในอันดับของประเทศจะนับหนึ่งครั้งในประเทศนั้นและอีกหนึ่งครั้งในอันดับโลก หากเสนอราคาในอันดับโลกโดยตรง ระบบจะนับให้ประเทศที่ระบุจากที่อยู่ IP ของคุณด้วย หากประเทศนั้นมีการจัดอันดับของตนเอง ภาษาที่เลือกไม่มีผลต่ออันดับ",
+ "10% off in February": "ลด 10% ในเดือนกุมภาพันธ์",
+ "20% off in December and January": "ลด 20% ในเดือนธันวาคมและมกราคม",
+ "Free": "ฟรี",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "หากต้องการเสนอคูปอง คุณต้องสมัครแพ็กเกจโปรโมตธุรกิจ ธุรกิจของคุณจะแสดงในแถบเลื่อน แพ็กเกจเดียวครอบคลุมทุกข้อเสนอบนเว็บไซต์ของคุณ",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "บันทึกข้อเสนอของคุณแล้ว หลังชำระเงิน เราจะตรวจสอบธุรกิจและสิทธิ์ในการออกคูปองของคุณ",
  "Your promotion subscription is active. All offers on this website are covered.": "แพ็กเกจโปรโมตธุรกิจของคุณมีผลแล้ว และครอบคลุมทุกข้อเสนอบนเว็บไซต์นี้",

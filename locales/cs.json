@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Příhoz v národním žebříčku se započítá jednou v dané zemi a jednou ve světovém žebříčku. Příhoz přímo ve světovém žebříčku se započítá i v zemi určené podle vaší IP adresy, pokud má vlastní žebříček. Jazyk pořadí neovlivňuje.",
+ "10% off in February": "Sleva 10 % v únoru",
+ "20% off in December and January": "Sleva 20 % v prosinci a lednu",
+ "Free": "Zdarma",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "K nabízení poukazů potřebujete předplatné propagace. Vaše firma se zobrazí v posuvném reklamním pruhu. Jedno předplatné platí pro všechny nabídky na vašem webu.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Vaše nabídka je uložená. Po zaplacení ověříme vaši firmu a vaše oprávnění vydávat poukazy.",
  "Your promotion subscription is active. All offers on this website are covered.": "Předplatné propagace je aktivní. Platí pro všechny nabídky na tomto webu.",

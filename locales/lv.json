@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Solījums valsts topā tiek ieskaitīts vienreiz attiecīgajā valstī un vienreiz pasaules topā. Tieši pasaules topā izteikts solījums tiek ieskaitīts arī valstī, kas noteikta pēc tavas IP adreses, ja šai valstij ir savs tops. Valoda neietekmē vietu topā.",
+ "10% off in February": "Februārī 10% atlaide",
+ "20% off in December and January": "Decembrī un janvārī 20% atlaide",
+ "Free": "Bezmaksas",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Lai piedāvātu kuponus, vajadzīgs reklāmas abonements. Tavs uzņēmums būs redzams slīdošajā reklāmas joslā. Viens abonements attiecas uz visiem tavas vietnes piedāvājumiem.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Tavs piedāvājums ir saglabāts. Pēc apmaksas pārbaudīsim tavu uzņēmumu un tavas tiesības izsniegt kuponus.",
  "Your promotion subscription is active. All offers on this website are covered.": "Tavs reklāmas abonements ir aktīvs. Tas attiecas uz visiem šīs vietnes piedāvājumiem.",

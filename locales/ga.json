@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Áirítear tairiscint ar liosta náisiúnta uair amháin sa tír sin agus uair amháin ar an liosta domhanda. Áirítear tairiscint a dhéantar go díreach ar an liosta domhanda sa tír a aithnítear ó do sheoladh IP freisin, má tá a liosta féin ag an tír sin. Ní bhíonn tionchar ag an teanga ar an rangú.",
+ "10% off in February": "Lascaine 10% i mí Feabhra",
+ "20% off in December and January": "Lascaine 20% i mí na Nollag agus i mí Eanáir",
+ "Free": "Saor in aisce",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Teastaíonn síntiús fógraíochta chun dearbháin a thairiscint. Beidh do ghnó le feiceáil ar an stiall scrollaithe. Clúdaíonn síntiús amháin gach tairiscint ar do shuíomh gréasáin.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Sábháladh do thairiscint. Tar éis duit íoc, fíoróimid do ghnó agus d’údarás chun dearbháin a eisiúint.",
  "Your promotion subscription is active. All offers on this website are covered.": "Tá do shíntiús fógraíochta gníomhach. Clúdaíonn sé gach tairiscint ar an suíomh gréasáin seo.",

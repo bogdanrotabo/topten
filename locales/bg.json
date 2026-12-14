@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Офертата за дадена държава се отчита веднъж в тази държава и веднъж в световната класация. Оферта директно в световната класация се отчита и в държавата, определена по твоя IP адрес, ако тя има собствена класация. Езикът не влияе на класирането.",
+ "10% off in February": "10% отстъпка през февруари",
+ "20% off in December and January": "20% отстъпка през декември и януари",
+ "Free": "Безплатно",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "За да предлагаш ваучери, ти трябва абонамент за реклама. Фирмата ти ще се показва в движещата се лента. Един абонамент покрива всички оферти на сайта ти.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Офертата ти е запазена. След плащането ще проверим фирмата ти и правото ти да издаваш ваучери.",
  "Your promotion subscription is active. All offers on this website are covered.": "Абонаментът ти за реклама е активен. Той покрива всички оферти на този сайт.",

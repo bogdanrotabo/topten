@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Maakohtainen tarjous lasketaan kerran kyseisen maan listalla ja kerran maailmanlistalla. Suoraan maailmanlistalle tehty tarjous lasketaan myös IP-osoitteesi perusteella tunnistetussa maassa, jos sillä on oma lista. Kieli ei vaikuta sijoituksiin.",
+ "10% off in February": "−10 % helmikuussa",
+ "20% off in December and January": "−20 % joulukuussa ja tammikuussa",
+ "Free": "Ilmainen",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Kuponkien tarjoaminen edellyttää mainostilausta. Yrityksesi näkyy vierivässä mainospalkissa. Yksi tilaus kattaa kaikki verkkosivustosi tarjoukset.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Tarjouksesi on tallennettu. Maksun jälkeen tarkistamme yrityksesi tiedot ja oikeutesi myöntää kuponkeja.",
  "Your promotion subscription is active. All offers on this website are covered.": "Mainostilauksesi on voimassa. Se kattaa kaikki tämän verkkosivuston tarjoukset.",

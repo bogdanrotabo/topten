@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "국가별 순위에 입찰하면 해당 국가와 세계 순위에 각각 한 번씩 반영됩니다. 세계 순위에 직접 입찰해도 IP 주소로 확인한 국가에 별도 순위가 있으면 그 국가의 순위에도 반영됩니다. 언어는 순위에 영향을 주지 않습니다.",
+ "10% off in February": "2월 10% 할인",
+ "20% off in December and January": "12월과 1월 20% 할인",
+ "Free": "무료",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "쿠폰을 제공하려면 홍보 구독이 필요합니다. 구독하면 업체가 스크롤 광고 영역에 표시됩니다. 한 번의 구독으로 업체 웹사이트의 모든 혜택을 등록할 수 있습니다.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "혜택을 저장했습니다. 결제 후 업체 정보와 쿠폰 발급 권한을 확인합니다.",
  "Your promotion subscription is active. All offers on this website are covered.": "홍보 구독이 활성화되어 있습니다. 이 웹사이트의 모든 혜택에 적용됩니다.",

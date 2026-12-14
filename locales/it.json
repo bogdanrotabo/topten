@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Un’offerta per un paese conta una volta in quel paese e una volta nella classifica mondiale. Un’offerta fatta direttamente nella classifica mondiale conta anche nel paese individuato tramite il tuo indirizzo IP, se ha una propria classifica. La lingua non influisce sulla classifica.",
+ "10% off in February": "10% di sconto a febbraio",
+ "20% off in December and January": "20% di sconto a dicembre e gennaio",
+ "Free": "Gratis",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Per offrire buoni serve un abbonamento promozionale. La tua azienda apparirà nella fascia scorrevole. Un solo abbonamento copre tutte le offerte del tuo sito.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "La tua offerta è stata salvata. Dopo il pagamento verificheremo la tua azienda e la tua autorizzazione a emettere buoni.",
  "Your promotion subscription is active. All offers on this website are covered.": "Il tuo abbonamento promozionale è attivo e copre tutte le offerte di questo sito.",

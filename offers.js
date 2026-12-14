@@ -161,14 +161,25 @@
      title.append(badge);
    }
  }
+ // Editorial notices follow the website across boards. They never issue a voucher.
+ function notice(domain){
+   if(domain==="tanlas.ch")return T("10% off in February","10% reducere în februarie");
+   if(domain==="selfies.lol")return T("20% off in December and January","20% reducere în decembrie și ianuarie");
+   if(domain==="rotabo.app")return T("Free","Gratis").toLocaleUpperCase(lang);
+   return "";
+ }
  function rankedCard(r,index){
    const a=businessLink(r.domain),meta=el("span",null,"shop-meta");
-   a.className="show-card ranked-card";
-   a.setAttribute("aria-label",r.company+" · "+a.getAttribute("aria-label"));
+   const card=el("span",null,"show-card"),text=notice(r.domain);
+   a.className="ranked-card";
+   a.setAttribute("aria-label",[r.company,text,a.getAttribute("aria-label")].filter(Boolean).join(" · "));
    const title=el("span",null,"shop-title"),photo=el("span",r.company.slice(0,1).toUpperCase(),"site-photo");
    title.append(el("strong",r.company),el("small",r.domain));
    meta.append(el("span",String(index+1).padStart(2,"0"),"shop-no"),title,el("span","↗","visit"));
-   a.replaceChildren(photo,meta);sitePreview(r,photo,title);
+   card.append(photo,meta);
+   a.replaceChildren(card);
+   if(text)a.append(el("span",text,"deal-note"));
+   sitePreview(r,photo,title);
    return a
  }
  function rankedCards(offset=0){

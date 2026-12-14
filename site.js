@@ -39,7 +39,7 @@ async function setLanguage(selection,remember=false){
  let strings={};
  if(code!=="en"&&code!=="ro"){
    try{
-     const resp=await fetch("/locales/"+code+".json?v=4",{signal:AbortSignal.timeout(7000)});
+     const resp=await fetch("/locales/"+code+".json?v=5",{signal:AbortSignal.timeout(7000)});
      if(!resp.ok)throw Error();
      strings=await resp.json();
    }catch{

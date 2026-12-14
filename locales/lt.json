@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Pasiūlymas šalies reitinge įskaitomas vieną kartą toje šalyje ir vieną kartą pasaulio reitinge. Tiesiogiai pasaulio reitinge pateiktas pasiūlymas įskaitomas ir pagal jūsų IP adresą nustatytoje šalyje, jei ji turi savo reitingą. Kalba reitingui įtakos neturi.",
+ "10% off in February": "Vasarį 10 % nuolaida",
+ "20% off in December and January": "Gruodį ir sausį 20 % nuolaida",
+ "Free": "Nemokamai",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Norint siūlyti kuponus, reikia reklamos prenumeratos. Jūsų įmonė bus rodoma slenkančioje reklamos juostoje. Viena prenumerata taikoma visiems jūsų svetainės pasiūlymams.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Jūsų pasiūlymas išsaugotas. Sumokėjus patikrinsime jūsų įmonę ir jūsų teisę išduoti kuponus.",
  "Your promotion subscription is active. All offers on this website are covered.": "Jūsų reklamos prenumerata aktyvi. Ji taikoma visiems šios svetainės pasiūlymams.",

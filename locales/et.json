@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Riigi edetabelis tehtud pakkumine läheb arvesse üks kord selles riigis ja üks kord maailma edetabelis. Otse maailma edetabelis tehtud pakkumine läheb arvesse ka sinu IP-aadressi järgi tuvastatud riigis, kui sellel riigil on oma edetabel. Keel järjestust ei mõjuta.",
+ "10% off in February": "Veebruaris −10%",
+ "20% off in December and January": "Detsembris ja jaanuaris −20%",
+ "Free": "Tasuta",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Kupongide pakkumiseks on vaja reklaamitellimust. Sinu ettevõte kuvatakse liikuval reklaamiribal. Üks tellimus hõlmab kõiki sinu veebilehe pakkumisi.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Sinu pakkumine on salvestatud. Pärast maksmist kontrollime sinu ettevõtet ja sinu õigust kuponge väljastada.",
  "Your promotion subscription is active. All offers on this website are covered.": "Sinu reklaamitellimus on aktiivne. See hõlmab kõiki selle veebilehe pakkumisi.",

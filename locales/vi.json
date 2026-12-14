@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Mỗi lượt đặt giá trên bảng xếp hạng quốc gia được tính một lần cho quốc gia đó và một lần cho bảng toàn cầu. Lượt đặt giá trực tiếp trên bảng toàn cầu cũng được tính cho quốc gia xác định từ địa chỉ IP của bạn nếu quốc gia đó có bảng xếp hạng riêng. Ngôn ngữ không ảnh hưởng đến thứ hạng.",
+ "10% off in February": "Giảm 10% tháng Hai",
+ "20% off in December and January": "Giảm 20% tháng Mười Hai và tháng Một",
+ "Free": "Miễn phí",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Để cung cấp phiếu ưu đãi, bạn cần đăng ký gói quảng bá. Doanh nghiệp của bạn sẽ xuất hiện trên thanh quảng cáo chạy ngang. Một gói áp dụng cho tất cả ưu đãi trên trang web của bạn.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Ưu đãi của bạn đã được lưu. Sau khi bạn thanh toán, chúng tôi sẽ xác minh doanh nghiệp và quyền phát hành phiếu ưu đãi của bạn.",
  "Your promotion subscription is active. All offers on this website are covered.": "Gói quảng bá của bạn đang hoạt động và áp dụng cho tất cả ưu đãi trên trang web này.",

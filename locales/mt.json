@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Offerta fil-klassifika nazzjonali tgħodd darba f’dak il-pajjiż u darba fil-klassifika dinjija. Offerta magħmula direttament fil-klassifika dinjija tgħodd ukoll fil-pajjiż identifikat mill-indirizz IP tiegħek jekk dak il-pajjiż ikollu klassifika tiegħu. Il-lingwa ma taffettwax il-klassifika.",
+ "10% off in February": "Skont ta’ 10% fi Frar",
+ "20% off in December and January": "Skont ta’ 20% f’Diċembru u Jannar",
+ "Free": "B’xejn",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Biex toffri vawċers jeħtieġlek abbonament għar-reklamar. In-negozju tiegħek jidher fl-istrixxa li timxi. Abbonament wieħed ikopri l-offerti kollha fuq is-sit tiegħek.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "L-offerta tiegħek ġiet issejvjata. Wara l-ħlas nivverifikaw in-negozju tiegħek u l-awtorizzazzjoni tiegħek biex toħroġ il-vawċers.",
  "Your promotion subscription is active. All offers on this website are covered.": "L-abbonament tiegħek għar-reklamar huwa attiv. Ikopri l-offerti kollha fuq dan is-sit.",

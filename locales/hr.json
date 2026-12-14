@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "Ponuda na nacionalnoj ljestvici računa se jednom u toj zemlji i jednom na svjetskoj ljestvici. Ponuda izravno na svjetskoj ljestvici računa se i u zemlji utvrđenoj prema tvojoj IP adresi ako ta zemlja ima vlastitu ljestvicu. Jezik ne utječe na poredak.",
+ "10% off in February": "10 % popusta u veljači",
+ "20% off in December and January": "20 % popusta u prosincu i siječnju",
+ "Free": "Besplatno",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "Za ponudu kupona potrebna ti je pretplata za oglašavanje. Tvoja će se tvrtka prikazivati na pomičnoj traci. Jedna pretplata pokriva sve ponude na tvojoj web-stranici.",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "Tvoja je ponuda spremljena. Nakon plaćanja provjerit ćemo tvoju tvrtku i ovlaštenje za izdavanje kupona.",
  "Your promotion subscription is active. All offers on this website are covered.": "Tvoja pretplata za oglašavanje je aktivna. Pokriva sve ponude na ovoj web-stranici.",

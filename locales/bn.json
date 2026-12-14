@@ -1,5 +1,8 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "কোনো দেশের তালিকায় দেওয়া দর সেই দেশের তালিকায় একবার এবং বিশ্ব তালিকায় একবার যোগ হয়। সরাসরি বিশ্ব তালিকায় দেওয়া দর আপনার IP ঠিকানা থেকে শনাক্ত করা দেশের তালিকাতেও যোগ হয়, যদি দেশটির নিজস্ব তালিকা থাকে। ভাষা র‍্যাঙ্কিংয়ে কোনো প্রভাব ফেলে না।",
+ "10% off in February": "ফেব্রুয়ারিতে 10% ছাড়",
+ "20% off in December and January": "ডিসেম্বর ও জানুয়ারিতে 20% ছাড়",
+ "Free": "বিনামূল্যে",
  "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "ভাউচার দিতে হলে প্রচারের জন্য সাবস্ক্রিপশন নিতে হবে। এতে চলমান ব্যানারে আপনার ব্যবসা দেখা যাবে। একটি সাবস্ক্রিপশনেই আপনার ওয়েবসাইটের সব অফার অন্তর্ভুক্ত।",
  "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "আপনার অফার সংরক্ষণ করা হয়েছে। পেমেন্টের পর আমরা আপনার ব্যবসা ও ভাউচার ইস্যু করার অধিকার যাচাই করব।",
  "Your promotion subscription is active. All offers on this website are covered.": "আপনার প্রচারের সাবস্ক্রিপশন সক্রিয় আছে। এতে এই ওয়েবসাইটের সব অফার অন্তর্ভুক্ত।",
