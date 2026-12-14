@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Soukromí · TopTen.one</title>
+<meta name="description" content="Zjistěte, co TopTen.one zveřejňuje a jak zpracováváme údaje o příhozech, platbách přes Stripe, účtech, poukazech a návštěvách webu.">
+<link rel="canonical" href="https://topten.one/cs/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Soukromí · TopTen.one">
+<meta property="og:description" content="Zjistěte, co TopTen.one zveřejňuje a jak zpracováváme údaje o příhozech, platbách přes Stripe, účtech, poukazech a návštěvách webu.">
+<meta property="og:url" content="https://topten.one/cs/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/cs/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Jazyk">
+    <select id="lang" aria-label="Jazyk"><option value="cs" selected="">Čeština</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="cs">
+    <h1>Soukromí</h1>
+    <p>Přihazovat můžete i bez účtu TopTen.one. Veřejný žebříček zobrazuje <strong>název firmy, doménu webu a celkové nabídky v USD</strong>. Nezobrazuje, kdo zaplatil.</p>
+    <h2>Platby přes Stripe</h2>
+    <p>Platby hostů nejsou pro Stripe anonymní. Stripe shromažďuje adresu pro výpočet daní pro propagaci a zpracovává vaše platební a kontaktní údaje. Žádné zboží se nezasílá. TopTen.one neukládá adresu do žebříčku. Platební účet provozuje Rotabo ve Švýcarsku. TopTen.one neukládá údaje o vaší kartě.</p>
+    <h2>Co zaznamenáváme</h2>
+    <p>Abychom mohli každou platbu započítat jednou, vypočítat hodnocení a vyhledat platbu, když nás kontaktujete, používáme Supabase k uložení ID relace Stripe, ID požadavku, výsledkové tabulky, obchodního názvu, domény, celé částky v amerických centech a data. U přímých světových nabídek určíme při platbě z vaší IP adresy zemi, abychom nabídku započítali i tam, pokud zemi podporujeme. V žebříčcích ukládáme kód země, pokud je k dispozici. Vaši IP adresu v nich neukládáme.</p>
+    <h2>Měsíční reklama</h2>
+    <p>Stripe spravuje vaše předplatné a fakturační e-mail. Abychom mohli zobrazovat placené promoakce, ukládáme ID události a předplatného Stripe, platební období a název firmy, doménu webu a zemi v Supabase. Reklamní banner veřejně zobrazuje obchodní název, odkaz na webovou stránku, vlajku země a logo získané z webu prostřednictvím Cloudflare, pokud je k dispozici.</p>
+    <h2>Podnikatelské účty a poukázky</h2>
+    <p>Supabase zpracovává přihlášení přes Google nebo e-mail. Cloudflare poskytuje jednorázové odkazy pro přihlášení na vaši e-mailovou adresu. Ukládáme ID účtu, e-mail, podrobnosti aplikace, souhlas a záznam o kontrole. Schválené nabídky zobrazují obchodní název, umístění, doménu, slevu, kód kampaně, podmínky a dostupné množství. Abychom zabránili opětovnému použití, ukládáme individuální ID voucherů, propojení účtů a data reklamací a uplatnění. Podnik může zkontrolovat voucher, aniž by viděl e-mail zákazníka.</p>
+    <h2>Když navštívíte</h2>
+    <p>U hodnocených firem vyžaduje služba Cloudflare název, popis a obrázek veřejného webu pomocí vybraného hodnocení a domény. Váš prohlížeč načte náhled prostřednictvím této služby. Výběrem karty se na nové kartě otevře vlastní web firmy.</p>
+    <p>GitHub Pages je hostitelem webu. Váš prohlížeč ukládá váš jazyk, relaci přihlášení, ukázkové poukazy a dočasné koncepty nabídek. QR fotografie jsou dekódovány na vašem zařízení. Ke kontrole je odeslána pouze reference voucheru. Nesledujeme vás kvůli reklamě. Pro statistiky návštěvnosti zaznamenáváme čas návštěvy, přibližnou polohu (město a zemi), odkazující doménu a dobu, po kterou je stránka viditelná. Denní počet návštěvníků odhadujeme pomocí kódu, který se každý den mění a vychází z IP adresy a údajů o prohlížeči. Statistiky návštěvnosti uchováváme 90 dní a neukládáme do nich IP adresy.</p>
+    <h2>Dotazy a požadavky</h2>
+    <p>V případě otázek týkajících se ochrany osobních údajů, žádostí o odstranění seznamu nebo vrácení peněz zašlete e-mail na <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Zahrňte relevantní doménu a výsledkovou tabulku. Vynechejte prosím údaje o kartě.</p>
+    <footer><a href="/cs/">← Zpět k žebříčku</a><a href="/cs/terms.html">Podmínky použití</a></footer>
+  </article>
+</main>
+</body></html>

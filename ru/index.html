@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#301bf1">
+<title>Рейтинги компаний и купоны на скидку · TopTen.one</title>
+<meta name="description" content="Находите компании и купоны на скидку. Продвигайте компанию в мировом рейтинге или в одной из 100 стран по цене от 1 доллара США.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://tt-one-site-preview.bogdan-tanase-ch.workers.dev https://iezclmijwrtjibgflfqj.supabase.co https://*.stripe.com; frame-src https://*.stripe.com; script-src 'self' https://*.stripe.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/mark.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="canonical" href="https://topten.one/ru/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Рейтинги компаний и купоны на скидку · TopTen.one">
+<meta property="og:description" content="Находите компании и купоны на скидку. Продвигайте компанию в мировом рейтинге или в одной из 100 стран по цене от 1 доллара США.">
+<meta property="og:url" content="https://topten.one/ru/">
+
+<meta property="og:image" content="https://topten.one/topten-share.jpg?v=business2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TopTen.one · Global Top 10 business rankings and vouchers, with a blue and lime globe.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Рейтинги компаний и купоны на скидку · TopTen.one">
+<meta name="twitter:description" content="Находите компании и купоны на скидку. Продвигайте компанию в мировом рейтинге или в одной из 100 стран по цене от 1 доллара США.">
+<meta name="twitter:image" content="https://topten.one/topten-share.jpg?v=business2">
+<meta name="twitter:image:alt" content="TopTen.one · Global Top 10 business rankings and vouchers, with a blue and lime globe.">
+<link rel="preload" href="/outfit.ttf" as="font" crossorigin="">
+<link rel="stylesheet" href="/site.css?v=2"><link rel="stylesheet" href="/offers.css?v=13"><link rel="stylesheet" href="/business.css?v=5">
+<script defer="" src="/assets/vendor/supabase-2.57.0.js"></script>
+<link rel="stylesheet" href="/languages.css?v=1">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<script defer="" src="/auth.js?v=11"></script><script defer="" src="/site.js?v=19"></script>
+<link rel="stylesheet" href="/admin.css?v=3">
+<script defer="" src="/admin.js?v=3"></script>
+<script defer="" src="/qr.js"></script><script defer="" src="/jsQR.js"></script>
+<script defer="" src="/business.js?v=11"></script>
+<link rel="stylesheet" href="/promote.css?v=3">
+<script defer="" src="/promote.js?v=12"></script><script defer="" src="/offers.js?v=15"></script>
+</head>
+<body>
+<header class="nav wrap">
+  <div class="brand">
+    <a class="logo" href="/ru/" aria-label="TopTen.one"><img src="/mark.svg?v=2" alt="">TopTen<span>.</span>one</a>
+    <span class="swiss" lang="en"><i aria-hidden="true"></i><span>Swiss made · <span>Available worldwide</span></span></span>
+  </div>
+  <nav class="shortcuts">
+   <button data-view="business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M3 8l2-5h14l2 5v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 21v-7h6v7"></path></svg><span data-t="business" data-en="List your business">Добавить компанию</span></button>
+   <button data-view="wallet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 2v4m0 2v3"></path></svg><span data-t="wallet" data-en="My vouchers">Мои купоны</span></button>
+  </nav>
+  <button id="adminKey" type="button" lang="ro" title="Admin" aria-label="Panou de administrare" aria-haspopup="dialog" aria-controls="adminPanel">🔑</button>
+  <label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><select id="lang" aria-label="Язык"><option value="ru" selected="">Русский</option></select></label>
+  <label class="pick country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"></path><circle cx="12" cy="9" r="2.8"></circle></svg><select id="country" aria-label="Страна"><option value="" disabled="">Страна</option></select></label>
+</header>
+<section id="promotion" class="wrap" aria-label="Sponsored businesses / Firme promovate"></section>
+<main class="wrap">
+  <p id="note" role="status" hidden=""></p>
+  <p id="loginNote" role="status" hidden=""></p>
+  <section class="hero">
+    <div class="copy">
+      <h1><span id="heroFirst">Мировой</span> <span id="heroLast">Топ-10</span></h1>
+      <button class="action lime" data-open="bid"><span id="cta">Ставка в мировом топе</span></button>
+    </div>
+    <div id="heroArtwork" aria-hidden="true"></div>
+  </section>
+  <section class="showcase" id="offers" aria-label="Предложения">
+    <div id="sampleCards"></div>
+    <div id="showcards"></div>
+    <div id="cardPages" hidden=""></div>
+    <div class="offer-tools">
+      <button id="demoList" data-t="examples" data-en="Explore sample offers">Примеры предложений</button>
+      <button data-view="scan" data-t="verify" data-en="Check a voucher">Проверить купон</button>
+      <button data-open="help" data-t="how" data-en="How it works">Как это работает</button>
+    </div>
+  </section>
+  <section id="rankings">
+    <div class="bar">
+      <h2 id="title">Мировой топ-10</h2>
+      <div class="switch">
+        <a href="#publicOffers" id="voucherLink" data-t="seeOffers" hidden="" data-en="View offers">Посмотреть предложения</a>
+        <button id="world" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span data-t="world" data-en="Global">Весь мир</span></button>
+        <button class="rankBid" data-open="bid" data-t="place" data-en="Place a bid">Сделать ставку</button>
+      </div>
+    </div>
+    <div class="table">
+      <div class="row cap"><span data-t="rank" data-en="Rank">Ранг</span><span data-t="firm" data-en="Business">Компания</span><span data-t="sum" data-en="Total bids · USD">Сумма ставок · USD</span><span></span></div>
+      <div id="rows" aria-live="polite"></div>
+    </div>
+    <p class="explain"><span id="summary">Находите компании и купоны на скидку. Продвигайте компанию в мировом рейтинге или в одной из 100 стран по цене от 1 доллара США.</span> <span data-t="explain" data-en="Rank reflects paid promotion. Anyone can bid for a business without an account. Bidder names stay private.">Ранг отражает платное продвижение. Любой может сделать ставку на бизнес без учетной записи. Имена участников торгов остаются конфиденциальными.</span></p>
+  </section>
+  <section id="publicOffers" hidden=""><h2 data-t="available" data-en="Available vouchers">Доступные ваучеры</h2><div id="actualOffers"></div></section>
+</main>
+<dialog id="promoteDialog" aria-labelledby="promoteTitle"></dialog>
+<dialog id="sample" aria-labelledby="sampleHead"></dialog>
+<dialog id="offerDetails" aria-labelledby="offerHeading">
+  <div class="tt-head">
+   <strong>TopTen.one</strong>
+   <h2 id="offerHeading"></h2>
+   <button class="x" aria-label="Закрыть">×</button>
+  </div>
+  <div id="offerContent"></div>
+</dialog>
+<section id="shareBar" aria-labelledby="shareTitle">
+  <h2 id="shareTitle" data-t="share" data-en="Share TopTen.one">Поделиться TopTen.one</h2>
+  <button type="button" data-share-copy="" data-t="copyLink" data-en="Copy link">Копировать ссылку</button>
+  <a data-share-to="x" target="_blank" rel="noopener noreferrer">X</a>
+  <a data-share-to="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a data-share-to="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+  <a data-share-to="snapchat" target="_blank" rel="noopener noreferrer">Snapchat</a>
+  <a data-share-to="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+  <a data-share-to="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a data-share-to="threads" target="_blank" rel="noopener noreferrer">Threads</a>
+  <a data-share-to="reddit" target="_blank" rel="noopener noreferrer">Reddit</a>
+  <a data-share-to="pinterest" target="_blank" rel="noopener noreferrer">Pinterest</a>
+  <a data-share-instagram="" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram · <span data-t="copyLink" data-en="Copy link">Копировать ссылку</span></a>
+  <a data-share-to="email">Email</a>
+  <button type="button" data-share-sheet="" data-t="shareMore" hidden="" data-en="More options">Больше возможностей</button>
+  <span id="shareStatus" role="status"></span>
+  <label data-share-manual="" hidden=""><span data-t="copyLink" data-en="Copy link">Копировать ссылку</span> <input type="url" readonly="" dir="ltr"></label>
+</section>
+<footer class="wrap">
+  <span class="swiss"><i></i><span data-t="swiss" data-en="Swiss made · Available worldwide">Сделано в Швейцарии · Доступно по всему миру</span></span>
+  <button data-open="help" data-t="how" data-en="How it works">Как это работает</button>
+  <a id="terms" href="/ru/terms.html" data-t="terms" data-en="Terms">Условия</a>
+  <a id="privacy" href="/ru/privacy.html" data-t="privacy" data-en="Privacy">Конфиденциальность</a>
+  <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>
+  <details id="languageMenu"><summary>Язык</summary><nav><a href="/en/" hreflang="en" lang="en" dir="ltr">English</a><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><a href="/ro/" hreflang="ro" lang="ro" dir="ltr">Română</a><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><a href="/pt/" hreflang="pt" lang="pt" dir="ltr">Português</a><a href="/zh/" hreflang="zh" lang="zh" dir="ltr">中文</a><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><a href="/ms/" hreflang="ms" lang="ms" dir="ltr">Bahasa Melayu</a><a href="/hi/" hreflang="hi" lang="hi" dir="ltr">हिन्दी</a><a href="/sw/" hreflang="sw" lang="sw" dir="ltr">Kiswahili</a><a href="/vi/" hreflang="vi" lang="vi" dir="ltr">Tiếng Việt</a><a href="/th/" hreflang="th" lang="th" dir="ltr">ไทย</a><a href="/id/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><a href="/bn/" hreflang="bn" lang="bn" dir="ltr">বাংলা</a><a href="/ur/" hreflang="ur" lang="ur" dir="rtl">اردو</a><a href="/bg/" hreflang="bg" lang="bg" dir="ltr">Български</a><a href="/cs/" hreflang="cs" lang="cs" dir="ltr">Čeština</a><a href="/hr/" hreflang="hr" lang="hr" dir="ltr">Hrvatski</a><a href="/da/" hreflang="da" lang="da" dir="ltr">Dansk</a><a href="/et/" hreflang="et" lang="et" dir="ltr">Eesti</a><a href="/fi/" hreflang="fi" lang="fi" dir="ltr">Suomi</a><a href="/el/" hreflang="el" lang="el" dir="ltr">Ελληνικά</a><a href="/ga/" hreflang="ga" lang="ga" dir="ltr">Gaeilge</a><a href="/lv/" hreflang="lv" lang="lv" dir="ltr">Latviešu</a><a href="/lt/" hreflang="lt" lang="lt" dir="ltr">Lietuvių</a><a href="/hu/" hreflang="hu" lang="hu" dir="ltr">Magyar</a><a href="/mt/" hreflang="mt" lang="mt" dir="ltr">Malti</a><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><a href="/pl/" hreflang="pl" lang="pl" dir="ltr">Polski</a><a href="/sk/" hreflang="sk" lang="sk" dir="ltr">Slovenčina</a><a href="/sl/" hreflang="sl" lang="sl" dir="ltr">Slovenščina</a><a href="/sv/" hreflang="sv" lang="sv" dir="ltr">Svenska</a></nav></details>
+</footer>
+<dialog id="adminPanel" aria-labelledby="adminTitle" lang="ro" dir="ltr">
+  <header><h2 id="adminTitle">Administrare</h2><button type="button" id="adminClose" aria-label="Închide">×</button></header>
+  <div id="adminBody"></div>
+</dialog>
+<dialog id="bid" aria-labelledby="bidhead">
+  <button class="x" aria-label="Закрыть">×</button>
+  <h2 id="bidhead" data-t="place" data-en="Place a bid">Сделать ставку</h2>
+  <p data-t="guest" data-en="One payment. No TopTen.one account needed.">Один платеж. Учетная запись TopTen.one не требуется.</p>
+  <form id="form">
+    <label><span data-t="market" data-en="Leaderboard">Таблица лидеров</span><select name="board" required=""></select></label>
+    <label><span data-t="name" data-en="Business name">Название компании</span><input name="company" required="" maxlength="80" placeholder="Velo Atelier" autocomplete="organization"></label>
+    <label><span data-t="web" data-en="Business website">Сайт компании</span><input name="website" required="" maxlength="300" type="text" placeholder="velo.ch" autocomplete="url" inputmode="url"></label>
+    <label><span data-t="value" data-en="Bid amount · USD">Сумма ставки · долл. США</span><div class="amount"><b>$</b><input name="amount" required="" maxlength="7" inputmode="decimal" placeholder="1 – 9,999" autocomplete="off"></div></label>
+    <div class="quick"><button type="button">$1</button><button type="button">$10</button><button type="button">$50</button><button type="button">$100</button></div>
+    <small data-t="tax" data-en="USD 1–9,999 per payment. Any applicable tax is included. Only the domain is displayed. The bid does not give you control of a company profile.">1–9 999 долларов США за платеж. Все применимые налоги включены в стоимость. Отображается только домен. Ставка не дает вам контроля над профилем компании.</small>
+    <small><span data-t="agreement" data-en="By continuing, you agree to the">Продолжая, вы соглашаетесь с</span> <a href="/ru/terms.html" target="_blank" rel="noopener" data-t="terms" data-en="Terms">Условия</a>.</small>
+    <p id="err" role="alert" hidden=""></p>
+    <small data-t="walletPay" data-en="Stripe requests an address for tax. Nothing will be shipped. Card, Apple Pay, Google Pay and Link appear when available.">Stripe запрашивает адрес для уплаты налогов. Ничего не будет отправлено. Карта, Apple Pay, Google Pay и Ссылка отображаются, если они доступны.</small>
+    <button id="pay" class="action" type="submit"><span data-t="pay" data-en="Continue to Stripe">Продолжить Stripe</span><b aria-hidden="true">↗</b></button>
+  </form>
+</dialog>
+<dialog id="help" aria-labelledby="helphead">
+ <button class="x" aria-label="Закрыть">×</button>
+ <h2 id="helphead" data-t="how" data-en="How it works">Как это работает</h2>
+ <h3 data-t="step1" data-en="1. Choose a leaderboard">1. Выберите таблицу лидеров</h3><p data-t="a" data-en="A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.">Ставка в рейтинге страны учитывается один раз в этой стране и один раз в мировом рейтинге. Ставка напрямую в мировом рейтинге также учитывается в стране, определённой по вашему IP-адресу, если у неё есть свой рейтинг. Язык не влияет на рейтинг.</p>
+ <h3 data-t="step2" data-en="2. Pick a business">2. Выберите бизнес</h3><p data-t="b" data-en="Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.">Укажите название и сайт компании. Для каждого домена мировой итог складывается из подтверждённых ставок во всех странах и ставок напрямую в мировом рейтинге. Продвигать компанию может любой человек, даже без её поддержки.</p>
+ <h3 data-t="step3" data-en="3. Bid with Stripe">3. Сделайте ставку с помощью Stripe</h3><p data-t="c" data-en="Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.">Stripe обрабатывает один платеж на сумму от 1 до 9 999 долларов США. Подтвержденный платеж добавляет его полную сумму. Самые высокие суммы занимают первое место. При ничьей побеждает тот, кто первым наберет сумму.</p><p id="rankingLimit">На компьютере видны первые 10 компаний рейтинга, а на телефоне можно увидеть до 100.</p>
+ <h3 data-t="howFirm" data-en="Publish an offer">Опубликовать предложение</h3><p data-t="howFirmText" data-en="Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.">Войдите в систему, используя адрес электронной почты вашей компании или учетную запись Google в том же домене. Введите скидку, код, условия и количество один раз. Предварительный просмотр предложения и авторизация выпуска. Перед публикацией проверяем компанию и ваш авторитет.</p>
+ <p id="issuerHelp"></p>
+ <h3 data-t="howVoucher" data-en="Use a voucher">Используйте ваучер</h3><p data-t="howVoucherText" data-en="Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.">Выберите предложение и войдите в систему, чтобы получить ваучер. Покажите его QR-код или уникальную ссылку на стойке. Продавец проверяет его и подтверждает использование один раз. Предложения с пометкой «Пример» предназначены только для практики.</p>
+ <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>
+</dialog>
+</body></html>

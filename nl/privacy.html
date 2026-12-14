@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Privacy · TopTen.one</title>
+<meta name="description" content="Lees wat TopTen.one openbaar maakt en hoe we gegevens over biedingen, betalingen via Stripe, accounts, kortingsbonnen en bezoeken verwerken.">
+<link rel="canonical" href="https://topten.one/nl/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Privacy · TopTen.one">
+<meta property="og:description" content="Lees wat TopTen.one openbaar maakt en hoe we gegevens over biedingen, betalingen via Stripe, accounts, kortingsbonnen en bezoeken verwerken.">
+<meta property="og:url" content="https://topten.one/nl/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/nl/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Taal">
+    <select id="lang" aria-label="Taal"><option value="nl" selected="">Nederlands</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="nl">
+    <h1>Privacy</h1>
+    <p>U kunt bieden zonder een TopTen.one-account. Het openbare scorebord toont de <strong>bedrijfsnaam, websitedomein en totale biedingen in USD</strong>. Er wordt niet weergegeven wie heeft betaald.</p>
+    <h2>Betalingen via Stripe</h2>
+    <p>Gastbetalingen zijn niet anoniem voor Stripe. Stripe verzamelt een adres om de belastingen voor de promotie te berekenen en verwerkt uw betalings- en contactgegevens. Er worden geen goederen verzonden. TopTen.one slaat het adres niet op in de ranglijst. Rotabo in Zwitserland beheert de betaalrekening. TopTen.one bewaart uw kaartgegevens niet.</p>
+    <h2>Wat we vastleggen</h2>
+    <p>Om elke betaling één keer te tellen, de ranking te berekenen en een betaling op te zoeken wanneer u contact met ons opneemt, gebruiken we Supabase om de Stripe sessie-ID, verzoek-ID, leaderboard, bedrijfsnaam, domein, volledig bedrag in Amerikaanse centen en datum op te slaan. Bij rechtstreekse biedingen op de wereldranglijst bepalen we het land aan de hand van uw IP-adres bij het afrekenen, zodat uw bod ook daar meetelt als we dat land ondersteunen. We bewaren de landcode in de ranglijsten als die beschikbaar is. Uw IP-adres slaan we daar niet op.</p>
+    <h2>Maandelijkse reclame</h2>
+    <p>Stripe beheert uw abonnement en facturerings-e-mail. Om betaalde promoties weer te geven, slaan we Stripe-gebeurtenis- en abonnements-ID's, betalingstermijnen en de bedrijfsnaam, het websitedomein en het land op in Supabase. De reclamebanner toont publiekelijk de bedrijfsnaam, websitelink, landvlag en een logo dat via Cloudflare van de website is opgehaald, indien beschikbaar.</p>
+    <h2>Zakelijke rekeningen en vouchers</h2>
+    <p>Supabase verzorgt de aanmelding via Google of e-mail. Cloudflare levert eenmalige aanmeldingslinks naar uw e-mailadres. We slaan de account-ID, e-mail, sollicitatiegegevens, toestemming en beoordelingsrecord op. Bij goedgekeurde aanbiedingen worden de bedrijfsnaam, locatie, domein, korting, campagnecode, voorwaarden en beschikbare hoeveelheid weergegeven. We slaan individuele voucher-ID's, accountlinks en claim- en inwisselingsdata op om hergebruik te voorkomen. Het bedrijf kan een voucher controleren zonder de e-mail van de klant te zien.</p>
+    <h2>Wanneer u op bezoek komt</h2>
+    <p>Voor gerangschikte bedrijven vraagt een Cloudflare-service de titel, beschrijving en afbeelding van de openbare website op met behulp van de geselecteerde rangschikking en het geselecteerde domein. Uw browser laadt het voorbeeld via deze service. Als u de kaart selecteert, wordt de eigen site van het bedrijf op een nieuw tabblad geopend.</p>
+    <p>GitHub Pages host de site. Uw browser slaat uw taal, inlogsessie, voorbeeldvouchers en tijdelijke aanbiedingsconcepten op. QR-foto's worden op uw apparaat gedecodeerd. Alleen de voucherreferentie wordt ter controle verzonden. Wij volgen u niet voor advertenties. Voor de bezoekersstatistieken registreren we het tijdstip van het bezoek, de geschatte locatie (stad en land), het verwijzende domein en hoelang de pagina zichtbaar is. We schatten het aantal bezoekers per dag met een code die dagelijks verandert en die we aanmaken op basis van het IP-adres en browsergegevens. We bewaren de bezoekersstatistieken 90 dagen en slaan er geen IP-adressen in op.</p>
+    <h2>Vragen en verzoeken</h2>
+    <p>Voor privacyvragen, verwijderingen van vermeldingen of restitutieverzoeken kunt u een e-mail sturen naar <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Voeg het relevante domein en het scorebord toe. Laat de kaartgegevens achter.</p>
+    <footer><a href="/nl/">← Terug naar ranglijsten</a><a href="/nl/terms.html">Gebruiksvoorwaarden</a></footer>
+  </article>
+</main>
+</body></html>

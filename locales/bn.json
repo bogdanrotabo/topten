@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "আপনার প্রচারের সাবস্ক্রিপশন সক্রিয় আছে। এতে এই ওয়েবসাইটের সব অফার অন্তর্ভুক্ত।",
  "Payment required": "পেমেন্ট প্রয়োজন",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "ব্যবসার নাম ও ওয়েবসাইট লিখুন। প্রতিটি ডোমেইনের জন্য সব দেশের নিশ্চিত দর এবং সরাসরি বিশ্ব তালিকায় দেওয়া দর যোগ করে বৈশ্বিক মোট হিসাব করা হয়। প্রতিষ্ঠানের সমর্থন ছাড়াও যে কেউ সেটির প্রচার করতে পারেন।",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe $1 থেকে $9,999 USD পর্যন্ত একক পেমেন্ট পরিচালনা করে। একটি নিশ্চিত অর্থ প্রদান তার সম্পূর্ণ পরিমাণ যোগ করে। সর্বোচ্চ মোট র্যাঙ্ক প্রথম. টাই জন্য, রাশি পৌঁছানোর প্রথম জয়ী হয়. শুধুমাত্র শীর্ষ দশ প্রদর্শিত হবে.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe $1 থেকে $9,999 USD পর্যন্ত একক পেমেন্ট পরিচালনা করে। একটি নিশ্চিত অর্থ প্রদান তার সম্পূর্ণ পরিমাণ যোগ করে। সর্বোচ্চ মোট র্যাঙ্ক প্রথম. টাই জন্য, রাশি পৌঁছানোর প্রথম জয়ী হয়.",
  "Global Top 10": "বিশ্বের শীর্ষ ১০",
  "Country": "দেশ",
  "Bid for a Spot": "স্থান পেতে দর দিন",

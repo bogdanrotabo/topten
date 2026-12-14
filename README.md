@@ -1,6 +1,8 @@
 # TopTen.one
 
-Bilingual business rankings. GitHub Pages serves the root of main. The landing page defaults to English and supports Romanian with ?lang=ro. Use /#bid for the guest bid form.
+GitHub Pages serves the root of main. The homepage detects the visitor's language. The 38 language directories have static HTML, including /en/ and /ro/. Older links with ?lang=ro still open the Romanian page. Use /#bid for the guest bid form.
+
+After editing a root HTML template, a translation or a versioned asset URL, run `node scripts/build-seo.cjs` from the project root with Playwright and Chrome installed. The offline build regenerates the language directories and sitemap.xml. Commit the generated files with the template changes. The automatic homepage is the default for unmatched languages. Country and business parameters select a view within each language.
 
 For TopTen.one, preserve the approved globe and Matterhorn artwork, lime ring, coral bid button and illustrated sample offers at the top of the homepage. Keep the Swiss flag and “Swiss made · Available worldwide” below the logo. Check both orientations on phones and tablets. The Alpen Studio and Velo Atelier examples run locally and never contribute to paid rankings or issue real vouchers.
 

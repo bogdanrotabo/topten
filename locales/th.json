@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "แพ็กเกจโปรโมตธุรกิจของคุณมีผลแล้ว และครอบคลุมทุกข้อเสนอบนเว็บไซต์นี้",
  "Payment required": "ต้องชำระเงิน",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "กรอกชื่อและเว็บไซต์ของธุรกิจ ยอดรวมทั่วโลกของแต่ละโดเมนมาจากยอดเสนอราคาที่ยืนยันแล้วในทุกประเทศรวมกับยอดที่เสนอในอันดับโลกโดยตรง ทุกคนสามารถโปรโมตธุรกิจได้ แม้ธุรกิจนั้นจะไม่ได้ให้การสนับสนุน",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe จัดการการชำระเงินครั้งเดียวตั้งแต่ $1 ถึง $9,999 USD การชำระเงินที่ยืนยันแล้วจะเพิ่มจำนวนเงินเต็มจำนวน ผลรวมสูงสุดอันดับแรก สำหรับผู้ที่เสมอกัน คนแรกที่ถึงจำนวนจะเป็นผู้ชนะ มีเพียงสิบอันดับแรกเท่านั้นที่ปรากฏ",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe จัดการการชำระเงินครั้งเดียวตั้งแต่ $1 ถึง $9,999 USD การชำระเงินที่ยืนยันแล้วจะเพิ่มจำนวนเงินเต็มจำนวน ผลรวมสูงสุดอันดับแรก สำหรับผู้ที่เสมอกัน คนแรกที่ถึงจำนวนจะเป็นผู้ชนะ",
  "Global Top 10": "10 อันดับแรกของโลก",
  "Country": "ประเทศ",
  "Bid for a Spot": "ประมูลอันดับ",

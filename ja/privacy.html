@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>プライバシー · TopTen.one</title>
+<meta name="description" content="TopTen.oneのランキングで公開される情報と、入札、Stripe決済、アカウント、クーポン、アクセス統計に関するデータの取り扱いをご案内します。">
+<link rel="canonical" href="https://topten.one/ja/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="プライバシー · TopTen.one">
+<meta property="og:description" content="TopTen.oneのランキングで公開される情報と、入札、Stripe決済、アカウント、クーポン、アクセス統計に関するデータの取り扱いをご案内します。">
+<meta property="og:url" content="https://topten.one/ja/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/ja/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="言語">
+    <select id="lang" aria-label="言語"><option value="ja" selected="">日本語</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="ja">
+    <h1>プライバシー</h1>
+    <p>TopTen.one アカウントがなくても入札できます。公開リーダーボードには、<strong>ビジネス名、ウェブサイトのドメイン、および合計入札額 (USD)</strong> が表示されます。誰が支払ったのかは表示されません。</p>
+    <h2>Stripe による支払い</h2>
+    <p>ゲストの支払いは Stripe にとって匿名ではありません。 Stripe は、プロモーションの税金を計算するために住所を収集し、支払いと連絡先の詳細を処理します。商品の発送は行っておりません。 TopTen.one はランキングにアドレスを保存しません。スイスの Rotabo は支払いアカウントを運営しています。 TopTen.one はカードの詳細を保存しません。</p>
+    <h2>私たちが記録するもの</h2>
+    <p>各支払いを 1 回カウントし、ランキングを計算し、お問い合わせ時に支払いを検索するために、当社は Supabase を使用して、Stripe のセッション ID、リクエスト ID、リーダーボード、ビジネス名、ドメイン、米国セントでの全額および日付を保存します。世界ランキングへの直接入札では、決済時のIPアドレスから国を判定し、対象国であればその国のランキングにも入札額を加算します。国コードを取得できた場合はランキングに保存します。IPアドレスはランキングに保存しません。</p>
+    <h2>毎月の広告</h2>
+    <p>Stripe は、サブスクリプションと請求先メールアドレスを管理します。有料プロモーションを表示するために、Stripe のイベント ID、サブスクリプション ID、支払い期間、ビジネス名、Web サイトのドメイン、国を Supabase に保存します。広告バナーには、企業名、Web サイトのリンク、国旗、および利用可能な場合は Cloudflare を通じて Web サイトから取得したロゴが公に表示されます。</p>
+    <h2>ビジネスアカウントとバウチャー</h2>
+    <p>Supabase は、Google または電子メールを介してサインインを処理します。 Cloudflare は、メール アドレスにワンタイム サインイン リンクを配信します。当社はアカウントID、メールアドレス、申請詳細、同意およびレビュー記録を保存します。承認されたオファーには、ビジネス名、所在地、ドメイン、割引、キャンペーン コード、条件、および利用可能な数量が表示されます。当社では、再利用を防ぐために、個々のバウチャー ID、アカウントのリンク、請求日と引換日を保存します。企業は顧客の電子メールを見なくても伝票を確認できます。</p>
+    <h2>ご来店の際は</h2>
+    <p>ランク付けされた企業の場合、Cloudflare サービスは、選択したランキングとドメインを使用して公開 Web サイトのタイトル、説明、画像をリクエストします。ブラウザはこのサービスを通じてプレビューを読み込みます。カードを選択すると、そのビジネス独自のサイトが新しいタブで開きます。</p>
+    <p>GitHub Pages はサイトをホストします。ブラウザーには、言語、サインイン セッション、サンプル バウチャー、および一時オファーの下書きが保存されます。 QR 写真はデバイス上でデコードされます。確認のためにバウチャー参照のみが送信されます。広告目的でお客様を追跡することはありません。アクセス統計のために、訪問時刻、おおよその所在地（都市と国）、参照元のドメイン、ページが画面に表示されていた時間を記録します。IPアドレスとブラウザーの情報から生成した日替わりのコードを使って、1日ごとの訪問者数を推定します。アクセス統計は90日間保管し、統計にはIPアドレスを保存しません。</p>
+    <h2>ご質問・ご要望</h2>
+    <p>プライバシーに関する質問、出品の削除、返金リクエストについては、<a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a> まで電子メールでお問い合わせください。関連するドメインとリーダーボードを含めます。カード詳細は省略してください。</p>
+    <footer><a href="/ja/">← ランキングに戻る</a><a href="/ja/terms.html">利用規約</a></footer>
+  </article>
+</main>
+</body></html>

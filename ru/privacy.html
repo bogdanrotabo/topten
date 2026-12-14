@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Конфиденциальность · TopTen.one</title>
+<meta name="description" content="Узнайте, что публикует TopTen.one и как мы обрабатываем данные о ставках, платежах через Stripe, аккаунтах, купонах и посещениях сайта.">
+<link rel="canonical" href="https://topten.one/ru/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Конфиденциальность · TopTen.one">
+<meta property="og:description" content="Узнайте, что публикует TopTen.one и как мы обрабатываем данные о ставках, платежах через Stripe, аккаунтах, купонах и посещениях сайта.">
+<meta property="og:url" content="https://topten.one/ru/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/ru/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Язык">
+    <select id="lang" aria-label="Язык"><option value="ru" selected="">Русский</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="ru">
+    <h1>Конфиденциальность</h1>
+    <p>Вы можете делать ставки без учетной записи TopTen.one. В общедоступной таблице лидеров отображаются <strong>название компании, домен веб-сайта и общие ставки в долларах США</strong>. Не отображается кто заплатил.</p>
+    <h2>Платежи через Stripe</h2>
+    <p>Гостевые платежи не являются анонимными для Stripe. Stripe собирает адрес для расчета налогов на продвижение и обрабатывает ваши платежные и контактные данные. Никакие товары не отправляются. TopTen.one не сохраняет адрес в рейтингах. Платежный счет управляет Rotabo в Швейцарии. TopTen.one не хранит данные вашей карты.</p>
+    <h2>Что мы записываем</h2>
+    <p>Чтобы подсчитать каждый платеж один раз, рассчитать рейтинг и найти платеж, когда вы обратитесь к нам, мы используем Supabase для хранения идентификатора сеанса Stripe, идентификатора запроса, таблицы лидеров, названия компании, домена, полной суммы в центах США и даты. Для прямых ставок в мировом рейтинге мы определяем страну по вашему IP-адресу при оплате, чтобы учесть ставку и в этой стране, если она поддерживается. В рейтингах мы сохраняем код страны, когда он доступен. IP-адрес в рейтингах не сохраняется.</p>
+    <h2>Ежемесячная реклама</h2>
+    <p>Stripe управляет вашей подпиской и электронной почтой для выставления счетов. Для отображения платных рекламных акций мы сохраняем идентификаторы событий и подписок Stripe, периоды оплаты, а также название компании, домен веб-сайта и страну в Supabase. Рекламный баннер публично отображает название компании, ссылку на веб-сайт, флаг страны и логотип, полученный с веб-сайта через Cloudflare, если он доступен.</p>
+    <h2>Бизнес-счета и ваучеры</h2>
+    <p>Supabase обрабатывает вход через Google или электронную почту. Cloudflare доставляет одноразовые ссылки для входа на ваш адрес электронной почты. Мы храним идентификатор учетной записи, адрес электронной почты, данные приложения, согласие и запись проверки. В одобренных предложениях отображаются название компании, местоположение, домен, скидка, код кампании, условия и доступное количество. Мы храним отдельные идентификаторы ваучеров, ссылки на учетные записи, а также даты претензий и погашения, чтобы предотвратить повторное использование. Компания может проверить ваучер, не видя электронного письма клиента.</p>
+    <h2>Когда вы посещаете</h2>
+    <p>Для ранжированных компаний служба Cloudflare запрашивает заголовок, описание и изображение общедоступного веб-сайта, используя выбранный рейтинг и домен. Ваш браузер загружает предварительный просмотр через этот сервис. Выбор карты открывает собственный сайт компании в новой вкладке.</p>
+    <p>GitHub Pages размещает сайт. Ваш браузер сохраняет ваш язык, сеанс входа в систему, примеры ваучеров и временные проекты предложений. QR-фотографии декодируются на вашем устройстве. На проверку отправляется только номер ваучера. Мы не отслеживаем вас на предмет рекламы. Для статистики посещений мы записываем время посещения, примерное местоположение (город и страну), домен сайта, с которого вы перешли, и время, в течение которого страница видна на экране. Чтобы оценить число посетителей за день, мы используем код, который меняется ежедневно и формируется на основе IP-адреса и данных браузера. Мы храним статистику посещений 90 дней и не сохраняем в ней IP-адреса.</p>
+    <h2>Вопросы и пожелания</h2>
+    <p>По вопросам конфиденциальности, удалению объявлений или запросам на возврат средств пишите по электронной почте <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Включите соответствующий домен и таблицу лидеров. Пожалуйста, не указывайте данные карты.</p>
+    <footer><a href="/ru/">← Вернуться к рейтингам</a><a href="/ru/terms.html">Условия использования</a></footer>
+  </article>
+</main>
+</body></html>

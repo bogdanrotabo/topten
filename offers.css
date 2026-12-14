@@ -26,8 +26,8 @@ body{padding:20px 0 0}
 #note,#loginNote{margin:0;padding:14px;text-align:center;border-radius:0;background:#ebffb4}
 .hero{container-type:inline-size;isolation:isolate;position:relative;display:flex;align-items:center;padding:0;border-radius:0;aspect-ratio:1464/444;min-height:0;background:linear-gradient(100deg,#2413ed,#2b17f1 46%,#3218ed);overflow:hidden}
 .hero:before{display:none}
-#heroArtwork{position:absolute;inset:0;z-index:-1;background-image:url(/world-art.png);background-size:104.918% 230.63%;background-position:50% 19.18%;mask-image:linear-gradient(to right,transparent 42%,#000 49%)}
-.swissArt #heroArtwork{background-image:url(/swiss-art.png);clip-path:polygon(55% 0,55% 34%,42% 67%,42% 100%,100% 100%,100% 0);mask-image:linear-gradient(to right,transparent 42%,#000 46%)}
+#heroArtwork{position:absolute;inset:0;z-index:-1;background-image:url(/world-art.webp);background-size:104.918% 230.63%;background-position:50% 19.18%;mask-image:linear-gradient(to right,transparent 42%,#000 49%)}
+.swissArt #heroArtwork{background-image:url(/swiss-art.webp);clip-path:polygon(55% 0,55% 34%,42% 67%,42% 100%,100% 100%,100% 0);mask-image:linear-gradient(to right,transparent 42%,#000 46%)}
 .hero .copy{padding-left:4%;width:56%}
 .hero h1{margin:0;color:white;line-height:.829;font-size:10.25cqw;letter-spacing:-.018em;font-weight:825}
 .hero h1 span{display:block}
@@ -45,14 +45,28 @@ body{padding:20px 0 0}
 .showcase{padding:1.25% .9% 0;border-radius:0 0 21px 21px;background:white;box-shadow:0 8px 20px #3f26cd0a}
 #sampleCards,#showcards,#actualOffers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5%}
 #sampleCards:empty,#showcards:empty{display:none}
+/* Hold the space for the examples and first ranked cards during the initial request. */
+.hero:not(.national)+#offers:has(+ #rankings #rows:empty,+ #rankings #rows>.blank:only-child):not(:has(+ #rankings #rows button)) #showcards:empty{
+ display:block;min-height:var(--first-ranked-height,min(26vw,390px))
+}
+.hero:not(.national)+#offers #sampleCards:empty{display:block;min-height:min(19vw,290px)}
+@media(max-width:640px){
+ .hero:not(.national)+#offers #sampleCards:empty{min-height:240px}
+ #showcards{--first-ranked-height:366px}
+}
 #sampleCards:not(:empty)+#showcards:not(:empty){margin-top:clamp(12px,1.6vw,22px)}
 @media(min-width:641px){#sampleCards>.show-card:only-child,#showcards>.show-card:only-child{grid-column:2}}
 .show-card{border:1px solid #e2dffd;border-radius:15px;display:block;overflow:hidden;text-align:left;background:white;box-shadow:0 3px 9px #442bcd11;transition:transform .16s;container-type:inline-size}
 .show-card:hover{transform:translateY(-3px);filter:none;box-shadow:0 4px 14px #442bcd24}
-.shop-photo{position:relative;overflow:hidden;display:block;aspect-ratio:2.235;border-radius:13px;background-image:url(/world-art.png);background-size:340% auto;background-position:5.12% 70.45%}
+.shop-photo{--sheet:url(/world-art.webp);position:relative;overflow:hidden;display:block;aspect-ratio:2.235;border-radius:13px;background-image:var(--sheet);background-size:340% auto;background-position:5.12% 70.45%}
 .shop-photo.casa,.shop-photo.maison{background-size:348% auto;background-position:49.85% 70.5%}
 .shop-photo.alpen,.shop-photo.sora{background-position:94.75% 70.5%}
-.shop-photo.alpen,.shop-photo.maison,.shop-photo.veloch{background-image:url(/swiss-art.png)}
+.shop-photo.alpen,.shop-photo.maison,.shop-photo.veloch{--sheet:url(/swiss-art.webp)}
+/* On Global, only Alpen needs Swiss pixels. Its 736×224 tile starts at (758,564),
+   94.75% and 70.5% of the 800px removed on each axis, keeping the same anchor. */
+.hero:not(.swissArt)+#offers .shop-photo.alpen{--sheet:url(/alpen.webp)}
+.hero:not(.swissArt)+#offers .shop-photo.alpen,
+.hero:not(.swissArt)+#offers .shop-photo.alpen::before{background-size:calc(340% * 736 / 1536) auto}
 .demo-mark{position:absolute;top:10px;left:10px;padding:4px 9px;color:white;background:#121532de;border-radius:6px;line-height:1.2;font-size:13px;font-weight:600;letter-spacing:.01em}
 .shop-meta{display:flex;align-items:center;gap:4cqw;padding:3.4cqw 3.1cqw}
 .shop-no{font-size:12.5cqw;font-weight:900;line-height:.95;letter-spacing:-.05em;border-right:1.5px solid #b2afd8;padding-right:5.2cqw}
@@ -111,8 +125,8 @@ body{padding:20px 0 0}
  .hero{aspect-ratio:2.28}.hero .copy{padding-left:4%;width:55%}.hero h1{font-size:11.35cqw;line-height:.89}.hero.mediumName h1{font-size:7.25cqw}.hero.longName h1{font-size:5.45cqw}.hero.longestName h1{font-size:4.8cqw}.hero .lime{min-height:10cqw;margin-top:5.45cqw;font-size:3.85cqw;padding:0 3cqw;border-radius:2.1cqw}
  #heroArtwork{inset:0 -8% 0 auto;width:112%;height:auto;aspect-ratio:1464/444;margin:auto;mask-image:radial-gradient(ellipse 29% 57% at 73% 50%,black 79%,transparent 100%)}
  .swissArt #heroArtwork{mask-image:linear-gradient(to right,transparent 43%,black 50%);width:105%;right:-8%}
- #sampleCards,#showcards{display:flex;flex-direction:column;gap:9px}.show-card{display:grid;grid-template-columns:34% minmax(0,1fr);width:100%;min-height:80px}.show-card>.shop-photo{height:100%;aspect-ratio:auto;background-image:none;border-radius:9px 0 0 9px;background-size:initial}.show-card>.shop-photo:before{content:'';display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:168%;aspect-ratio:2.24;background:url(/world-art.png) 5.12% 70.45%/340% auto}
- .show-card>.shop-photo.alpen:before,.show-card>.shop-photo.maison:before,.show-card>.shop-photo.veloch:before{background-image:url(/swiss-art.png)}.show-card>.shop-photo.alpen:before,.show-card>.shop-photo.sora:before{background-position:94.75% 70.5%}.show-card>.shop-photo.casa:before,.show-card>.shop-photo.maison:before{background-size:348% auto;background-position:49.85% 70.5%}
+ #sampleCards,#showcards{display:flex;flex-direction:column;gap:9px}.show-card{display:grid;grid-template-columns:34% minmax(0,1fr);width:100%;min-height:80px}.show-card>.shop-photo{height:100%;aspect-ratio:auto;background-image:none;border-radius:9px 0 0 9px;background-size:initial}.show-card>.shop-photo:before{content:'';display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:168%;aspect-ratio:2.24;background:var(--sheet) 5.12% 70.45%/340% auto}
+ .show-card>.shop-photo.alpen:before,.show-card>.shop-photo.sora:before{background-position:94.75% 70.5%}.show-card>.shop-photo.casa:before,.show-card>.shop-photo.maison:before{background-size:348% auto;background-position:49.85% 70.5%}
  .shop-meta{padding:9px;gap:2cqw}.shop-no{font-size:5.7cqw;padding-right:2cqw}.shop-title strong{font-size:4.55cqw}.shop-title small{font-size:3.8cqw}.percent{font-size:4.4cqw;padding:1cqw 1.75cqw}.offer-tools{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px;padding:9px 0}.offer-tools [data-open]{display:none}.offer-tools button{font-size:13px;white-space:normal;padding:6px 1px}
  #rankings,#publicOffers,footer.wrap{padding-left:12px;padding-right:12px}#actualOffers{grid-template-columns:1fr}.sample-body{padding:16px;gap:12px}
 }

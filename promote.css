@@ -1,4 +1,5 @@
 #promotion{color:#fff;background:#20145e}
+#promotion:empty{min-height:52px}
 .promo-line,.promo-track,.promo-group,.promo-link,#promoteButton,.promo-mark{display:flex;align-items:center}
 .promo-line{padding:6px 1.1%;gap:12px;min-height:52px}
 #promoteButton{flex:none;justify-content:center;gap:12px;background:var(--lime);color:var(--ink);font-size:16px;letter-spacing:-.015em;line-height:1.08;padding:9px 16px;min-height:40px;border-radius:11px}

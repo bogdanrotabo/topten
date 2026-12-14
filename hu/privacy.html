@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hu" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Adatvédelem · TopTen.one</title>
+<meta name="description" content="Tudja meg, mit tesz közzé a TopTen.one, és hogyan kezeljük a licitek, a Stripe-fizetések, a fiókok, a kuponok és a látogatások adatait.">
+<link rel="canonical" href="https://topten.one/hu/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Adatvédelem · TopTen.one">
+<meta property="og:description" content="Tudja meg, mit tesz közzé a TopTen.one, és hogyan kezeljük a licitek, a Stripe-fizetések, a fiókok, a kuponok és a látogatások adatait.">
+<meta property="og:url" content="https://topten.one/hu/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/hu/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Nyelv">
+    <select id="lang" aria-label="Nyelv"><option value="hu" selected="">Magyar</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="hu">
+    <h1>Adatvédelem</h1>
+    <p>TopTen.one fiók nélkül is licitálhat. A nyilvános ranglistán a <strong>cégnév, webhelydomain és az összes ajánlat USD-ben</strong> látható. Nem jelenik meg, hogy ki fizetett.</p>
+    <h2>Fizetések a Stripe szolgáltatáson keresztül</h2>
+    <p>A vendégfizetések nem névtelenek a Stripe számára. A Stripe címet gyűjt a promóciós adók kiszámításához, és feldolgozza az Ön fizetési és elérhetőségi adatait. Nem szállítanak árut. A TopTen.one nem tárolja a címet a rangsorban. A svájci Rotabo kezeli a fizetési számlát. A TopTen.one nem tárolja a kártyaadatait.</p>
+    <h2>Amit rögzítünk</h2>
+    <p>Az egyes kifizetések egyszeri megszámlálásához, a rangsorok kiszámításához és a kifizetés megkereséséhez, amikor kapcsolatba lép velünk, a Supabase fájlt használjuk a Stripe munkamenet-azonosító, a kérelem azonosítója, a ranglista, a cégnév, a domain, a teljes összeg amerikai centben és a dátum tárolására. A világranglistára leadott közvetlen licit esetén a fizetéskori IP-cím alapján azonosítjuk az országot, hogy ha támogatjuk, ott is figyelembe vehessük a licitet. Az országkódot a ranglistákon tároljuk, ha elérhető. Az IP-címet ott nem tároljuk.</p>
+    <h2>Havi reklám</h2>
+    <p>A Stripe kezeli előfizetési és számlázási e-mailjeit. A fizetett promóciók megjelenítéséhez a Supabase fájlban tároljuk a Stripe esemény- és előfizetés-azonosítókat, fizetési időszakokat, valamint a vállalkozás nevét, a webhely domainjét és az országot. A hirdetési szalaghirdetés nyilvánosan megjeleníti a vállalkozás nevét, a webhely linkjét, az ország zászlóját és a webhelyről a Cloudflare webhelyen keresztül letöltött logót, ha elérhető.</p>
+    <h2>Üzleti számlák és utalványok</h2>
+    <p>A Supabase kezeli a Google vagy e-mailen keresztüli bejelentkezést. A Cloudflare egyszeri bejelentkezési linkeket szállít az Ön e-mail címére. Tároljuk a fiókazonosítót, az e-mail-címet, a jelentkezés részleteit, a hozzájárulást és a felülvizsgálati jegyzőkönyvet. A jóváhagyott ajánlatok tartalmazzák a vállalkozás nevét, helyét, domainjét, kedvezményét, kampánykódját, feltételeit és a rendelkezésre álló mennyiséget. Tároljuk az egyedi utalványazonosítókat, fióklinkeket, valamint az igénylési és beváltási dátumokat, hogy megakadályozzuk az újrafelhasználást. A vállalkozás ellenőrizheti az utalványt anélkül, hogy látná az ügyfél e-mail-címét.</p>
+    <h2>Amikor meglátogatod</h2>
+    <p>A rangsorolt vállalkozások esetében a Cloudflare szolgáltatás a nyilvános webhely címét, leírását és képét kéri a kiválasztott rangsor és domain használatával. A böngészője ezen a szolgáltatáson keresztül tölti be az előnézetet. A kártya kiválasztása új lapon nyitja meg a vállalkozás saját webhelyét.</p>
+    <p>A GitHub Pages tárolja a webhelyet. Böngészője tárolja a nyelvet, a bejelentkezési munkamenetet, a példa utalványokat és az ideiglenes ajánlatvázlatokat. A QR-fotók dekódolása az eszközön történik. Csak az utalvány hivatkozását küldjük el ellenőrzésre. Nem követjük Önt reklámozás miatt. A látogatottsági statisztikákhoz rögzítjük a látogatás időpontját, a hozzávetőleges helyet (város és ország), a hivatkozó webhely domainnevét és azt, hogy mennyi ideig látható az oldal. A látogatók napi számát egy naponta változó kód segítségével becsüljük meg, amelyet az IP-cím és a böngésző adatai alapján állítunk elő. A statisztikákat 90 napig őrizzük meg, és nem tárolunk bennük IP-címeket.</p>
+    <h2>Kérdések és kérések</h2>
+    <p>Adatvédelmi kérdésekkel, listák eltávolításával vagy visszatérítési kérelmekkel kapcsolatban írjon e-mailt a <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a> címre. Tartalmazza a megfelelő domaint és a ranglistát. Kérjük, hagyja ki a kártya adatait.</p>
+    <footer><a href="/hu/">← Vissza a rangsorhoz</a><a href="/hu/terms.html">Felhasználási feltételek</a></footer>
+  </article>
+</main>
+</body></html>

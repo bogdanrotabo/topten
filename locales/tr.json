@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "Tanıtım aboneliğin etkin. Bu web sitesindeki tüm fırsatları kapsıyor.",
  "Payment required": "Ödeme gerekiyor",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "İşletmenin adını ve web sitesini gir. Her alan adı için tüm ülkelerde onaylanan tekliflerle doğrudan dünya sıralamasına verilen teklifler toplanarak dünya toplamı hesaplanır. Herkes bir işletmeyi, o işletmenin desteği olmasa da tanıtabilir.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe, 1 ABD Dolarından 9.999 ABD Dolarına kadar tek bir ödemeyi gerçekleştirir. Onaylanmış bir ödeme tutarının tamamını ekler. En yüksek toplamlar ilk sırada yer alır. Beraberlik durumunda miktara ilk ulaşan kazanır. Yalnızca ilk on görünür.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe, 1 ABD Dolarından 9.999 ABD Dolarına kadar tek bir ödemeyi gerçekleştirir. Onaylanmış bir ödeme tutarının tamamını ekler. En yüksek toplamlar ilk sırada yer alır. Beraberlik durumunda miktara ilk ulaşan kazanır.",
  "Global Top 10": "Dünyada ilk 10",
  "Country": "Ülke",
  "Bid for a Spot": "Yer için teklif ver",

@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "Mainostilauksesi on voimassa. Se kattaa kaikki tämän verkkosivuston tarjoukset.",
  "Payment required": "Maksu vaaditaan",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "Anna yrityksen nimi ja verkkosivuston osoite. Jokaisen verkkotunnuksen maailmanlaajuiseen summaan lasketaan kaikissa maissa vahvistetut tarjoukset sekä suoraan maailmanlistalle tehdyt tarjoukset. Kuka tahansa voi mainostaa yritystä myös ilman sen tukea.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe käsittelee yksittäisen maksun 1 dollarista 9 999 dollariin. Vahvistettu maksu lisää sen täyden summan. Korkeimmat kokonaissummat sijoittuvat ensimmäiseksi. Tasapelissä voittaa ensimmäisenä summan saavuttanut. Vain kymmenen parasta ilmestyy.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe käsittelee yksittäisen maksun 1 dollarista 9 999 dollariin. Vahvistettu maksu lisää sen täyden summan. Korkeimmat kokonaissummat sijoittuvat ensimmäiseksi. Tasapelissä voittaa ensimmäisenä summan saavuttanut.",
  "Global Top 10": "Maailman top 10",
  "Country": "Maa",
  "Bid for a Spot": "Tarjoa paikasta",

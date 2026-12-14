@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ro" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Confidențialitate · TopTen.one</title>
+<meta name="description" content="Află ce apare public pe TopTen.one și cum folosim datele despre licitații, plățile prin Stripe, conturi, vouchere și vizitele pe site.">
+<link rel="canonical" href="https://topten.one/ro/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Confidențialitate · TopTen.one">
+<meta property="og:description" content="Află ce apare public pe TopTen.one și cum folosim datele despre licitații, plățile prin Stripe, conturi, vouchere și vizitele pe site.">
+<meta property="og:url" content="https://topten.one/ro/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/ro/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Limbă">
+    <select id="lang" aria-label="Limbă"><option value="ro" selected="">Română</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="ro">
+    <h1>Confidențialitate</h1>
+    <p>Poți licita fără cont pe TopTen.one. În clasament apar public <strong>numele firmei, domeniul site-ului și suma totală în USD</strong>. Nu afișăm numele celor care au plătit.</p>
+    <h2>Plăți prin Stripe</h2>
+    <p>Chiar dacă plătești fără cont, plata nu este anonimă pentru Stripe. Stripe colectează adresa pentru a calcula taxele promovării și procesează datele de plată și de contact. Nu se expediază produse. TopTen.one nu stochează adresa în clasament. Rotabo din Elveția administrează contul de plăți. TopTen.one nu stochează datele cardului.</p>
+    <h2>Ce date păstrăm</h2>
+    <p>În Supabase păstrăm identificatorul sesiunii Stripe, identificatorul cererii, clasamentul, numele firmei, domeniul, suma integrală în cenți americani și data. Folosim aceste date pentru a număra fiecare plată o singură dată, a calcula clasamentele și a găsi plata când ne contactezi. Când licitezi direct în clasamentul mondial, folosim adresa ta IP la momentul plății pentru a identifica țara și a include suma și în clasamentul ei, dacă este disponibil. În clasamente păstrăm codul țării când este disponibil. Nu păstrăm adresa IP în clasamente.</p>
+    <h2>Promovare lunară</h2>
+    <p>Stripe gestionează abonamentul și adresa de email pentru facturare. Pentru afișarea promovărilor plătite, păstrăm în Supabase identificatorii evenimentelor și abonamentelor Stripe, perioadele plătite, numele firmei, domeniul site-ului și țara. Banda afișează public numele firmei, linkul, steagul țării și, când este disponibilă, sigla preluată prin Cloudflare de pe site-ul firmei.</p>
+    <h2>Conturi de firmă și vouchere</h2>
+    <p>Supabase gestionează conectarea prin Google sau email. Cloudflare trimite linkurile de conectare de unică folosință la adresa ta de email. Păstrăm identificatorul contului, adresa de email, datele cererii, acordul și rezultatul verificării. Ofertele aprobate afișează numele firmei, localitatea, domeniul, reducerea, codul campaniei, condițiile și disponibilitatea. Înregistrăm seriile individuale, legătura cu contul, data emiterii și data folosirii, pentru a preveni utilizarea repetată. Firma verifică voucherul fără a vedea emailul clientului.</p>
+    <h2>Când vizitezi site-ul</h2>
+    <p>Pentru firmele din clasament, un serviciu Cloudflare solicită titlul, descrierea și imaginea publică a site-ului firmei, folosind clasamentul ales și domeniul. Browserul tău încarcă previzualizarea prin acest serviciu. Când apeși pe card, site-ul firmei se deschide într-o filă nouă.</p>
+    <p>GitHub Pages găzduiește site-ul. Browserul păstrează limba, sesiunea de autentificare, voucherele demonstrative și, temporar, ofertele în lucru. Fotografiile cu coduri QR sunt citite pe dispozitiv. Transmitem doar seria voucherului pentru verificare. Nu îți urmărim activitatea în scopuri publicitare. Pentru statistici înregistrăm momentul vizitei, țara și orașul aproximativ, domeniul de pe care ai venit și timpul cât pagina este vizibilă. Estimăm numărul de vizitatori folosind un cod derivat din adresa IP și datele browserului. Codul se schimbă zilnic. Păstrăm statisticile timp de 90 de zile, fără adrese IP.</p>
+    <h2>Întrebări și solicitări</h2>
+    <p>Pentru întrebări despre datele tale, eliminarea unei firme din clasament sau rambursarea unei plăți, scrie la <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Indică domeniul și clasamentul. Nu trimite datele cardului.</p>
+    <footer><a href="/ro/">← Înapoi la clasamente</a><a href="/ro/terms.html">Termeni de utilizare</a></footer>
+  </article>
+</main>
+</body></html>

@@ -25,3 +25,7 @@ form{display:grid;gap:12px}form label{display:grid;gap:6px;font-weight:700;font-
 .nav .pick{min-width:146px}.nav .pick select{min-width:144px}
 @media(max-width:620px){.nav .pick{min-width:131px}.nav .pick select{min-width:129px;padding-right:24px;padding-left:36px}.nav .pick:after{right:13px}.hero{min-height:0}.hero .eyebrow{max-width:69%;line-height:1.4}.hero .eyebrow i{flex-shrink:0}.trophy{top:48px;right:-1%;width:37%}.row{grid-template-columns:32px minmax(0,1fr) 25% 68px}.row>:nth-child(3){padding-right:4px}.hero h1{margin:19px 0 27px}}
 @media(max-width:370px){.nav .pick svg{display:none}.nav .pick,.nav .pick select{min-width:96px}.nav .pick select{padding-left:10px}.row{grid-template-columns:28px minmax(0,1fr) 24% 59px}}
+#languageMenu summary{cursor:pointer;font-weight:600}
+#languageMenu[open]{width:100%}
+#languageMenu nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 12px;margin-top:12px}
+#languageMenu a{padding:9px 0;overflow-wrap:anywhere;color:var(--v)}

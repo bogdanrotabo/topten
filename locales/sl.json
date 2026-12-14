@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "Tvoja naročnina na oglaševanje je aktivna. Velja za vse ponudbe na tem spletnem mestu.",
  "Payment required": "Potrebno je plačilo",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "Vnesi ime podjetja in naslov njegove spletne strani. Za vsako domeno svetovni seštevek vključuje potrjene ponudbe iz vseh držav in ponudbe, oddane neposredno na svetovni lestvici. Podjetje lahko promovira vsakdo, tudi brez njegove podpore.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe obravnava enkratno plačilo od 1 USD do 9.999 USD. Potrjeno plačilo doda celoten znesek. Najvišje vsote so na prvem mestu. Pri izenačenju zmaga tisti, ki prvi doseže znesek. Pojavi se samo prvih deset.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe obravnava enkratno plačilo od 1 USD do 9.999 USD. Potrjeno plačilo doda celoten znesek. Najvišje vsote so na prvem mestu. Pri izenačenju zmaga tisti, ki prvi doseže znesek.",
  "Global Top 10": "Svetovni top 10",
  "Country": "Država",
  "Bid for a Spot": "Licitiraj za mesto",

@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "Gói quảng bá của bạn đang hoạt động và áp dụng cho tất cả ưu đãi trên trang web này.",
  "Payment required": "Cần thanh toán",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "Nhập tên và trang web của doanh nghiệp. Với mỗi tên miền, tổng số tiền toàn cầu gồm các khoản đặt giá đã xác nhận từ mọi quốc gia và các khoản đặt giá trực tiếp trên bảng toàn cầu. Ai cũng có thể quảng bá một doanh nghiệp, kể cả khi doanh nghiệp đó không lên tiếng ủng hộ.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe xử lý một khoản thanh toán duy nhất từ ​​$1 đến $9,999 USD. Một khoản thanh toán được xác nhận sẽ cộng thêm toàn bộ số tiền của nó. Tổng số cao nhất xếp hạng đầu tiên. Đối với các trận hòa, người đầu tiên đạt được số tiền sẽ thắng. Chỉ có mười người đứng đầu xuất hiện.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe xử lý một khoản thanh toán duy nhất từ ​​$1 đến $9,999 USD. Một khoản thanh toán được xác nhận sẽ cộng thêm toàn bộ số tiền của nó. Tổng số cao nhất xếp hạng đầu tiên. Đối với các trận hòa, người đầu tiên đạt được số tiền sẽ thắng.",
  "Global Top 10": "Top 10 toàn cầu",
  "Country": "Quốc gia",
  "Bid for a Spot": "Đấu giá vị trí",

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="lt" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Privatumas · TopTen.one</title>
+<meta name="description" content="Sužinokite, ką skelbia TopTen.one ir kaip tvarkome duomenis apie siūlomas sumas, mokėjimus per „Stripe“, paskyras, kuponus ir apsilankymus.">
+<link rel="canonical" href="https://topten.one/lt/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Privatumas · TopTen.one">
+<meta property="og:description" content="Sužinokite, ką skelbia TopTen.one ir kaip tvarkome duomenis apie siūlomas sumas, mokėjimus per „Stripe“, paskyras, kuponus ir apsilankymus.">
+<meta property="og:url" content="https://topten.one/lt/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/lt/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Kalba">
+    <select id="lang" aria-label="Kalba"><option value="lt" selected="">Lietuvių</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="lt">
+    <h1>Privatumas</h1>
+    <p>Galite siūlyti kainą be TopTen.one paskyros. Viešoje pirmaujančiųjų sąraše rodomas <strong>verslo pavadinimas, svetainės domenas ir bendras kainos pasiūlymas USD</strong>. Nerodoma, kas sumokėjo.</p>
+    <h2>Mokėjimai per Stripe</h2>
+    <p>Svečių mokėjimai Stripe nėra anonimiški. Stripe renka adresą, kad būtų galima apskaičiuoti reklamos mokesčius ir apdoroja jūsų mokėjimą bei kontaktinę informaciją. Prekės nesiunčiamos. TopTen.one adreso reitinguose nesaugo. Rotabo Šveicarijoje valdo mokėjimo sąskaitą. TopTen.one nesaugo jūsų kortelės duomenų.</p>
+    <h2>Ką įrašome</h2>
+    <p>Norėdami vieną kartą suskaičiuoti kiekvieną mokėjimą, apskaičiuoti reitingus ir ieškoti mokėjimo, kai susisiekiate su mumis, naudojame Supabase, kad išsaugotume Stripe seanso ID, užklausos ID, pirmaujančiųjų sąrašą, įmonės pavadinimą, domeną, visą sumą JAV centais ir datą. Kai pasiūlymas teikiamas tiesiogiai pasauliniam reitingui, mokėjimo metu pagal jūsų IP adresą nustatome šalį, kad pasiūlymą įskaitytume ir joje, jei ją palaikome. Reitinguose saugome šalies kodą, jei jis žinomas. Jūsų IP adreso juose nesaugome.</p>
+    <h2>Mėnesio reklama</h2>
+    <p>Stripe tvarko jūsų prenumeratos ir atsiskaitymo el. paštą. Norėdami rodyti mokamas reklamas, Supabase saugome Stripe įvykių ir prenumeratos ID, mokėjimo laikotarpius ir įmonės pavadinimą, svetainės domeną ir šalį. Reklaminėje reklamjuostėje viešai rodomas įmonės pavadinimas, svetainės nuoroda, šalies vėliavėlė ir logotipas, gautas iš svetainės per Cloudflare, kai yra.</p>
+    <h2>Verslo sąskaitos ir kuponai</h2>
+    <p>Supabase tvarko prisijungimą per Google arba el. paštą. Cloudflare pateikia vienkartines prisijungimo nuorodas į jūsų el. pašto adresą. Saugome paskyros ID, el. pašto adresą, išsamią paraiškos informaciją, sutikimą ir peržiūros įrašą. Patvirtintuose pasiūlymuose nurodomas įmonės pavadinimas, vieta, domenas, nuolaida, kampanijos kodas, sąlygos ir galimas kiekis. Saugome individualius kuponų ID, paskyros nuorodas ir pretenzijų bei išpirkimo datas, kad būtų išvengta pakartotinio naudojimo. Įmonė gali patikrinti kuponą nematydama kliento el.</p>
+    <h2>Kai lankysitės</h2>
+    <p>Reitinguotoms įmonėms Cloudflare paslauga prašo viešosios svetainės pavadinimo, aprašo ir vaizdo, naudodama pasirinktą reitingą ir domeną. Jūsų naršyklė įkelia peržiūrą per šią paslaugą. Pasirinkus kortelę naujame skirtuke atidaroma įmonės svetainė.</p>
+    <p>GitHub Pages priglobia svetainę. Jūsų naršyklėje saugoma jūsų kalba, prisijungimo sesija, kuponų pavyzdžiai ir laikinų pasiūlymų juodraščiai. QR nuotraukos iššifruojamos jūsų įrenginyje. Tikrinti siunčiama tik kupono nuoroda. Mes nesekame jūsų dėl reklamos. Apsilankymų statistikai renkame duomenis apie apsilankymo laiką, apytikslę vietą (miestą ir šalį), domeną, iš kurio atėjote, ir tai, kiek laiko puslapis matomas. Dienos lankytojų skaičių įvertiname pagal kasdien kintantį kodą, kurį sukuriame pagal IP adresą ir naršyklės duomenis. Apsilankymų statistiką saugome 90 dienų ir joje neregistruojame IP adresų.</p>
+    <h2>Klausimai ir prašymai</h2>
+    <p>Jei turite klausimų dėl privatumo, įrašų pašalinimo ar prašymų grąžinti lėšas, rašykite el. paštu <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Įtraukite atitinkamą domeną ir pirmaujančiųjų sąrašą. Prašome palikti kortelės duomenis.</p>
+    <footer><a href="/lt/">← Grįžti į reitingus</a><a href="/lt/terms.html">Naudojimo sąlygos</a></footer>
+  </article>
+</main>
+</body></html>

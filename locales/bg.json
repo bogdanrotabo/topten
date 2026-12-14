@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "Абонаментът ти за реклама е активен. Той покрива всички оферти на този сайт.",
  "Payment required": "Изисква се плащане",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "Въведи името и сайта на фирмата. За всеки домейн световната сума включва потвърдените оферти от всички държави и офертите директно в световната класация. Всеки може да рекламира фирма дори без нейната подкрепа.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe обработва едно плащане от $1 до $9,999 USD. Потвърденото плащане добавя пълната му сума. Най-високите суми се класират на първо място. За равенства печели първият достигнал сумата. Появяват се само първите десет.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe обработва едно плащане от $1 до $9,999 USD. Потвърденото плащане добавя пълната му сума. Най-високите суми се класират на първо място. За равенства печели първият достигнал сумата.",
  "Global Top 10": "Световен топ 10",
  "Country": "Държава",
  "Bid for a Spot": "Наддавай за място",

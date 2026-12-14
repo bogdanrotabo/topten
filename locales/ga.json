@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "Tá do shíntiús fógraíochta gníomhach. Clúdaíonn sé gach tairiscint ar an suíomh gréasáin seo.",
  "Payment required": "Íocaíocht de dhíth",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "Cuir isteach ainm agus suíomh gréasáin an ghnó. I gcás gach fearainn, suimítear na tairiscintí deimhnithe ó gach tír agus na tairiscintí a dhéantar go díreach ar an liosta domhanda. Is féidir le duine ar bith gnó a chur chun cinn, fiú gan tacaíocht an ghnó féin.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Láimhseálann Stripe íocaíocht aonair ó $1 go $9,999 USD. Cuireann íocaíocht dheimhnithe a méid iomlán leis. Rangaíonn na hiomláin is airde ar dtús. Maidir le ceangail, is é an chéad duine a shroicheann an méid a bhuaigh. Níl le feiceáil ach na deich mbarr.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Láimhseálann Stripe íocaíocht aonair ó $1 go $9,999 USD. Cuireann íocaíocht dheimhnithe a méid iomlán leis. Rangaíonn na hiomláin is airde ar dtús. Maidir le ceangail, is é an chéad duine a shroicheann an méid a bhuaigh.",
  "Global Top 10": "An 10 is fearr ar domhan",
  "Country": "Tír",
  "Bid for a Spot": "Tairiscint ar áit",

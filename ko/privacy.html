@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>개인정보 보호 · TopTen.one</title>
+<meta name="description" content="TopTen.one이 공개하는 정보와 입찰, Stripe 결제, 계정, 쿠폰, 방문 통계에 관한 데이터를 처리하는 방법을 알아보세요.">
+<link rel="canonical" href="https://topten.one/ko/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="개인정보 보호 · TopTen.one">
+<meta property="og:description" content="TopTen.one이 공개하는 정보와 입찰, Stripe 결제, 계정, 쿠폰, 방문 통계에 관한 데이터를 처리하는 방법을 알아보세요.">
+<meta property="og:url" content="https://topten.one/ko/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/ko/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="언어">
+    <select id="lang" aria-label="언어"><option value="ko" selected="">한국어</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="ko">
+    <h1>개인정보 보호</h1>
+    <p>TopTen.one 계정 없이도 입찰할 수 있습니다. 공개 리더보드에는 <strong>업체 이름, 웹사이트 도메인 및 총 입찰가(미국 달러)</strong>가 표시됩니다. 누가 지불했는지는 표시되지 않습니다.</p>
+    <h2>Stripe을 통한 결제</h2>
+    <p>Stripe에 대한 게스트 지불은 익명이 아닙니다. Stripe은 프로모션에 대한 세금을 계산하기 위해 주소를 수집하고 결제 및 연락처 세부 정보를 처리합니다. 상품이 배송되지 않습니다. TopTen.one은 순위에 주소를 저장하지 않습니다. 스위스의 Rotabo은 지불 계정을 운영합니다. TopTen.one은 귀하의 카드 정보를 저장하지 않습니다.</p>
+    <h2>우리가 녹음하는 것</h2>
+    <p>각 결제를 한 번 계산하고 순위를 계산하고 당사에 문의할 때 결제를 조회하기 위해 Supabase을 사용하여 Stripe 세션 ID, 요청 ID, 리더보드, 회사 이름, 도메인, 미국 센트로 된 전체 금액 및 날짜를 저장합니다. 세계 순위에 직접 입찰하는 경우 결제 시 IP 주소로 국가를 확인하여 지원 대상 국가라면 해당 국가 순위에도 입찰액을 반영합니다. 국가 코드를 확인할 수 있으면 순위 데이터에 저장합니다. IP 주소는 순위 데이터에 저장하지 않습니다.</p>
+    <h2>월간광고</h2>
+    <p>Stripe은 구독 및 청구 이메일을 관리합니다. 유료 프로모션을 표시하기 위해 Stripe 이벤트 및 구독 ID, 결제 기간, 업체 이름, 웹사이트 도메인 및 국가를 Supabase에 저장합니다. 광고 배너에는 업체명, 웹사이트 링크, 국가 국기, Cloudflare을 통해 웹사이트에서 검색한 로고(가능한 경우)가 공개적으로 표시됩니다.</p>
+    <h2>비즈니스 계정 및 바우처</h2>
+    <p>Supabase은 Google 또는 이메일을 통한 로그인을 처리합니다. Cloudflare은 이메일 주소에 대한 일회성 로그인 링크를 제공합니다. 우리는 계정 ID, 이메일, 신청 세부 사항, 동의 및 검토 기록을 저장합니다. 승인된 제안에는 업체 이름, 위치, 도메인, 할인, 캠페인 코드, 조건 및 사용 가능한 수량이 표시됩니다. 재사용을 방지하기 위해 개별 바우처 ID, 계정 링크, 청구 및 상환 날짜를 저장합니다. 업체에서는 고객의 이메일을 보지 않고도 바우처를 확인할 수 있습니다.</p>
+    <h2>방문하실 때</h2>
+    <p>순위가 매겨진 비즈니스의 경우 Cloudflare 서비스는 선택한 순위와 도메인을 사용하여 공개 웹사이트의 제목, 설명, 이미지를 요청합니다. 브라우저는 이 서비스를 통해 미리보기를 로드합니다. 카드를 선택하면 새 탭에서 해당 업체의 사이트가 열립니다.</p>
+    <p>GitHub Pages은 사이트를 호스팅합니다. 귀하의 브라우저는 귀하의 언어, 로그인 세션, 예시 바우처 및 임시 제안 초안을 저장합니다. QR 사진은 장치에서 디코딩됩니다. 확인을 위해 바우처 참조번호만 전송됩니다. 우리는 광고를 위해 귀하를 추적하지 않습니다. 방문 통계를 위해 방문 시각, 대략적인 위치(도시 및 국가), 유입 경로의 도메인, 페이지가 화면에 표시된 시간을 기록합니다. IP 주소와 브라우저 정보를 바탕으로 매일 달라지는 코드를 생성해 하루 방문자 수를 추정합니다. 방문 통계는 90일간 보관하며 통계에 IP 주소를 저장하지 않습니다.</p>
+    <h2>질문 및 요청</h2>
+    <p>개인정보 보호에 관한 질문, 목록 삭제 또는 환불 요청은 <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>로 이메일을 보내주세요. 관련 도메인 및 리더보드를 포함합니다. 카드정보는 생략해주세요.</p>
+    <footer><a href="/ko/">← 순위로 돌아가기</a><a href="/ko/terms.html">이용약관</a></footer>
+  </article>
+</main>
+</body></html>

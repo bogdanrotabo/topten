@@ -25,14 +25,30 @@ window.TTLocale = (() => {
     } catch {}
     return browser[0] || "en";
   }
-  async function initial() {
+  function requested() {
     const query = new URLSearchParams(location.search).get("lang");
     if (valid(query)) return query;
+    const code = location.pathname.split("/")[1];
+    return valid(code) ? code : "";
+  }
+  function path(code, file = "") {
+    return (valid(code) ? "/" + code + "/" : "/") + file;
+  }
+  function metadata(pathname, title, description) {
+    const canonical = "https://topten.one" + pathname;
+    document.title = title;
+    document.querySelector('link[rel="canonical"]').href = canonical;
+    document.querySelector('meta[property="og:url"]').content = canonical;
+    for (const tag of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) tag.content = title;
+    for (const tag of document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')) tag.content = description;
+  }
+  async function initial() {
+    if (requested()) return requested();
     try {
       const chosen = localStorage.getItem("tt-lang");
       if (valid(chosen)) return chosen;
     } catch {}
     return detect();
   }
-  return {languages,valid,direction,initial,detect,save};
+  return {languages,valid,direction,initial,detect,save,requested,path,metadata};
 })();

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>隐私 · TopTen.one</title>
+<meta name="description" content="了解 TopTen.one 在榜单上公开哪些信息，以及我们如何处理出价、Stripe 付款、账号、优惠券和网站访问统计数据。">
+<link rel="canonical" href="https://topten.one/zh/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="隐私 · TopTen.one">
+<meta property="og:description" content="了解 TopTen.one 在榜单上公开哪些信息，以及我们如何处理出价、Stripe 付款、账号、优惠券和网站访问统计数据。">
+<meta property="og:url" content="https://topten.one/zh/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/zh/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="语言">
+    <select id="lang" aria-label="语言"><option value="zh" selected="">中文</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="zh">
+    <h1>隐私</h1>
+    <p>您无需 TopTen.one 帐户即可出价。公共排行榜显示<strong>公司名称、网站域名和以美元计的总出价</strong>。它不显示谁付款。</p>
+    <h2>通过 Stripe 付款</h2>
+    <p>Stripe 的访客付款不是匿名的。 Stripe 收集地址以计算促销税费并处理您的付款和联系方式。没有发货。 TopTen.one 不存储排名中的地址。瑞士的 Rotabo 运营支付账户。 TopTen.one 不会存储您的银行卡详细信息。</p>
+    <h2>我们记录什么</h2>
+    <p>为了在您联系我们时计算每笔付款一次、计算排名并查找付款，我们使用 Supabase 来存储 Stripe 会话 ID、请求 ID、排行榜、公司名称、域名、美分全额金额和日期。直接在全球榜出价时，我们会根据您付款时的 IP 地址识别国家，以便在该国受支持时也将出价计入该国榜单。如果能确定国家代码，我们会将其保存在排名数据中。排名数据不会保存您的 IP 地址。</p>
+    <h2>每月广告</h2>
+    <p>Stripe 管理您的订阅和账单电子邮件。为了显示付费促销活动，我们将 Stripe 事件和订阅 ID、付款周期以及企业名称、网站域和国家/地区存储在 Supabase 中。广告横幅公开显示企业名称、网站链接、国旗以及通过 Cloudflare 从网站检索的徽标（如果可用）。</p>
+    <h2>企业账户和凭证</h2>
+    <p>Supabase 处理通过 Google 或电子邮件的登录。 Cloudflare 向您的电子邮件地址提供一次性登录链接。我们存储帐户 ID、电子邮件、申请详细信息、同意和审核记录。批准的优惠显示企业名称、位置、域名、折扣、活动代码、条款和可用数量。我们存储个人优惠券 ID、帐户链接以及领取和兑换日期，以防止重复使用。企业无需查看客户的电子邮件即可检查凭证。</p>
+    <h2>当您访问时</h2>
+    <p>对于排名企业，Cloudflare 服务使用所选排名和域名请求公共网站的标题、描述和图像。您的浏览器通过此服务加载预览。选择该卡会在新选项卡中打开企业自己的网站。</p>
+    <p>GitHub Pages 托管该网站。您的浏览器会存储您的语言、登录会话、优惠券示例和临时报价草稿。 QR 照片在您的设备上进行解码。仅发送凭证参考以供检查。我们不会为了广告而跟踪您。为统计访问情况，我们会记录访问时间、大致位置（城市和国家）、来源域名以及页面在屏幕上可见的时长。我们根据 IP 地址和浏览器信息生成每天都会变化的代码，用来估算每日访客人数。访问统计数据保留 90 天，其中不保存 IP 地址。</p>
+    <h2>问题和要求</h2>
+    <p>对于隐私问题、列表删除或退款请求，请发送电子邮件至 <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>。包括相关域和排行榜。请留下卡的详细信息。</p>
+    <footer><a href="/zh/">← 返回排名</a><a href="/zh/terms.html">使用条款</a></footer>
+  </article>
+</main>
+</body></html>

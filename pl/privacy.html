@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Prywatność · TopTen.one</title>
+<meta name="description" content="Sprawdź, co publikuje TopTen.one i jak przetwarzamy dane o licytacjach, płatnościach przez Stripe, kontach, kuponach i wizytach w serwisie.">
+<link rel="canonical" href="https://topten.one/pl/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Prywatność · TopTen.one">
+<meta property="og:description" content="Sprawdź, co publikuje TopTen.one i jak przetwarzamy dane o licytacjach, płatnościach przez Stripe, kontach, kuponach i wizytach w serwisie.">
+<meta property="og:url" content="https://topten.one/pl/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/pl/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Język">
+    <select id="lang" aria-label="Język"><option value="pl" selected="">Polski</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="pl">
+    <h1>Prywatność</h1>
+    <p>Możesz licytować bez konta TopTen.one. Publiczny ranking pokazuje <strong>nazwa firmy, domena witryny i łączne stawki w USD</strong>. Nie wyświetla, kto zapłacił.</p>
+    <h2>Płatności poprzez Stripe</h2>
+    <p>Płatności gości nie są anonimowe dla Stripe. Stripe zbiera adres w celu obliczenia podatków w ramach promocji oraz przetwarza Twoje dane dotyczące płatności i dane kontaktowe. Żaden towar nie jest wysyłany. TopTen.one nie przechowuje adresu w rankingach. Rotabo w Szwajcarii obsługuje rachunek płatniczy. TopTen.one nie przechowuje danych Twojej karty.</p>
+    <h2>Co nagrywamy</h2>
+    <p>Aby zliczyć każdą płatność raz, obliczyć rankingi i sprawdzić płatność, gdy się z nami skontaktujesz, używamy Supabase do przechowywania identyfikatora sesji Stripe, identyfikatora żądania, tabeli wyników, nazwy firmy, domeny, pełnej kwoty w centach amerykańskich i daty. Przy ofertach bezpośrednio w rankingu światowym ustalamy kraj na podstawie adresu IP w chwili płatności, aby uwzględnić ofertę także w tym kraju, jeśli go obsługujemy. W rankingach zapisujemy kod kraju, jeśli jest dostępny. Nie przechowujemy w nich adresu IP.</p>
+    <h2>Reklama miesięczna</h2>
+    <p>Stripe zarządza Twoją subskrypcją i pocztą e-mail dotyczącą rozliczeń. Aby wyświetlać płatne promocje, przechowujemy w Supabase identyfikatory wydarzeń i subskrypcji Stripe, okresy płatności oraz nazwę firmy, domenę witryny i kraj. Baner reklamowy wyświetla publicznie nazwę firmy, link do strony internetowej, flagę kraju i logo pobrane z witryny za pośrednictwem Cloudflare, jeśli jest dostępne.</p>
+    <h2>Konta firmowe i vouchery</h2>
+    <p>Supabase obsługuje logowanie poprzez Google lub e-mail. Cloudflare dostarcza jednorazowe linki do logowania na Twój adres e-mail. Przechowujemy identyfikator konta, adres e-mail, dane aplikacji, zgodę i zapis recenzji. Zatwierdzone oferty wyświetlają nazwę firmy, lokalizację, domenę, rabat, kod kampanii, warunki i dostępną ilość. Przechowujemy indywidualne identyfikatory kuponów, linki do kont oraz daty roszczeń i realizacji, aby zapobiec ponownemu wykorzystaniu. Firma może sprawdzić kupon bez sprawdzania adresu e-mail klienta.</p>
+    <h2>Kiedy odwiedzasz</h2>
+    <p>W przypadku firm rankingowych usługa Cloudflare żąda tytułu, opisu i obrazu publicznej witryny internetowej przy użyciu wybranego rankingu i domeny. Twoja przeglądarka ładuje podgląd za pośrednictwem tej usługi. Wybranie karty otwiera stronę internetową firmy w nowej karcie.</p>
+    <p>GitHub Pages hostuje witrynę. Twoja przeglądarka przechowuje Twój język, sesję logowania, przykładowe kupony i tymczasowe wersje robocze ofert. Zdjęcia QR są dekodowane na Twoim urządzeniu. Do sprawdzenia wysyłany jest wyłącznie numer kuponu. Nie śledzimy Cię w celach reklamowych. Na potrzeby statystyk odwiedzin zapisujemy godzinę wizyty, przybliżoną lokalizację (miasto i kraj), domenę odsyłającą oraz czas, przez jaki strona jest widoczna. Dzienną liczbę odwiedzających szacujemy za pomocą zmieniającego się codziennie kodu, który tworzymy na podstawie adresu IP i danych przeglądarki. Statystyki odwiedzin przechowujemy przez 90 dni i nie zapisujemy w nich adresów IP.</p>
+    <h2>Pytania i prośby</h2>
+    <p>W przypadku pytań dotyczących prywatności, usunięcia wpisów lub próśb o zwrot pieniędzy, wyślij e-mail na adres <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Dołącz odpowiednią domenę i tabelę wyników. Proszę pominąć dane karty.</p>
+    <footer><a href="/pl/">← Wróć do rankingów</a><a href="/pl/terms.html">Warunki użytkowania</a></footer>
+  </article>
+</main>
+</body></html>

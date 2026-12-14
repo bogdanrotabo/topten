@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "您的推广订阅已生效，涵盖该网站上的所有优惠。",
  "Payment required": "需要付款",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "请输入企业名称和网站。每个域名的全球总额为各国榜单上已确认的出价与直接在全球榜单上的出价之和。任何人都可以推广企业，即使未获得该企业的支持。",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe 可处理 1 美元至 9,999 美元的单笔付款。确认付款后将添加全额金额。总分最高的排名第一。对于平局，最先达到该金额的获胜。只出现前十名。",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe 可处理 1 美元至 9,999 美元的单笔付款。确认付款后将添加全额金额。总分最高的排名第一。对于平局，最先达到该金额的获胜。",
  "Global Top 10": "全球前十名",
  "Country": "国家",
  "Bid for a Spot": "竞拍榜单席位",

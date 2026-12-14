@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Quyền riêng tư · TopTen.one</title>
+<meta name="description" content="Xem thông tin TopTen.one công khai và cách chúng tôi xử lý dữ liệu về lượt đặt giá, thanh toán qua Stripe, tài khoản, phiếu ưu đãi và lượt truy cập.">
+<link rel="canonical" href="https://topten.one/vi/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Quyền riêng tư · TopTen.one">
+<meta property="og:description" content="Xem thông tin TopTen.one công khai và cách chúng tôi xử lý dữ liệu về lượt đặt giá, thanh toán qua Stripe, tài khoản, phiếu ưu đãi và lượt truy cập.">
+<meta property="og:url" content="https://topten.one/vi/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/vi/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Ngôn ngữ">
+    <select id="lang" aria-label="Ngôn ngữ"><option value="vi" selected="">Tiếng Việt</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="vi">
+    <h1>Quyền riêng tư</h1>
+    <p>Bạn có thể đặt giá thầu mà không cần có tài khoản TopTen.one. Bảng xếp hạng công khai hiển thị <strong>tên doanh nghiệp, tên miền trang web và tổng giá thầu bằng USD</strong>. Nó không hiển thị ai đã trả tiền.</p>
+    <h2>Thanh toán qua Stripe</h2>
+    <p>Các khoản thanh toán của khách không ẩn danh đối với Stripe. Stripe thu thập địa chỉ để tính thuế cho chương trình khuyến mãi và xử lý thông tin liên hệ cũng như thanh toán của bạn. Không có hàng hóa được vận chuyển. TopTen.one không lưu trữ địa chỉ trong bảng xếp hạng. Rotabo ở Thụy Sĩ vận hành tài khoản thanh toán. TopTen.one không lưu trữ thông tin thẻ của bạn.</p>
+    <h2>Những gì chúng tôi ghi lại</h2>
+    <p>Để đếm từng khoản thanh toán một lần, tính thứ hạng và tra cứu khoản thanh toán khi bạn liên hệ với chúng tôi, chúng tôi sử dụng Supabase để lưu trữ ID phiên Stripe, ID yêu cầu, bảng xếp hạng, tên doanh nghiệp, tên miền, toàn bộ số tiền bằng xu Mỹ và ngày. Khi bạn đặt giá trực tiếp trên bảng xếp hạng toàn cầu, chúng tôi xác định quốc gia từ địa chỉ IP lúc thanh toán để tính lượt đặt giá cả ở quốc gia đó nếu được hỗ trợ. Chúng tôi lưu mã quốc gia trong dữ liệu xếp hạng khi có mã. Chúng tôi không lưu địa chỉ IP của bạn trong dữ liệu này.</p>
+    <h2>Quảng cáo hàng tháng</h2>
+    <p>Stripe quản lý email đăng ký và thanh toán của bạn. Để hiển thị các chương trình khuyến mãi trả phí, chúng tôi lưu trữ ID đăng ký và sự kiện Stripe, thời hạn thanh toán cũng như tên doanh nghiệp, miền trang web và quốc gia trong Supabase. Biểu ngữ quảng cáo hiển thị công khai tên doanh nghiệp, liên kết trang web, cờ quốc gia và logo được lấy từ trang web thông qua Cloudflare khi có sẵn.</p>
+    <h2>Tài khoản doanh nghiệp và chứng từ</h2>
+    <p>Supabase xử lý việc đăng nhập qua Google hoặc email. Cloudflare cung cấp liên kết đăng nhập một lần tới địa chỉ email của bạn. Chúng tôi lưu trữ ID tài khoản, email, chi tiết ứng dụng, hồ sơ chấp thuận và đánh giá. Các ưu đãi được phê duyệt hiển thị tên doanh nghiệp, địa điểm, tên miền, mức giảm giá, mã chiến dịch, điều khoản và số lượng có sẵn. Chúng tôi lưu trữ ID chứng từ riêng lẻ, liên kết tài khoản cũng như ngày yêu cầu và quy đổi để ngăn chặn việc sử dụng lại. Doanh nghiệp có thể kiểm tra voucher mà không cần xem email của khách hàng.</p>
+    <h2>Khi bạn ghé thăm</h2>
+    <p>Đối với các doanh nghiệp được xếp hạng, dịch vụ Cloudflare yêu cầu tiêu đề, mô tả và hình ảnh của trang web công cộng bằng cách sử dụng xếp hạng và miền đã chọn. Trình duyệt của bạn tải bản xem trước thông qua dịch vụ này. Việc chọn thẻ sẽ mở trang web riêng của doanh nghiệp trong tab mới.</p>
+    <p>GitHub Pages lưu trữ trang web. Trình duyệt của bạn lưu trữ ngôn ngữ, phiên đăng nhập, chứng từ mẫu và bản nháp ưu đãi tạm thời. Ảnh QR được giải mã trên thiết bị của bạn. Chỉ có tài liệu tham khảo chứng từ được gửi để kiểm tra. Chúng tôi không theo dõi bạn để quảng cáo. Để thống kê lượt truy cập, chúng tôi ghi lại thời điểm truy cập, vị trí gần đúng (thành phố và quốc gia), tên miền giới thiệu và khoảng thời gian trang hiển thị trên màn hình. Chúng tôi ước tính số người truy cập mỗi ngày bằng một mã thay đổi hằng ngày, được tạo từ địa chỉ IP và thông tin trình duyệt. Chúng tôi lưu số liệu thống kê truy cập trong 90 ngày và không lưu địa chỉ IP trong đó.</p>
+    <h2>Câu hỏi và yêu cầu</h2>
+    <p>Đối với các câu hỏi về quyền riêng tư, xóa danh sách hoặc yêu cầu hoàn lại tiền, hãy gửi email <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Bao gồm tên miền và bảng xếp hạng có liên quan. Vui lòng bỏ qua chi tiết thẻ.</p>
+    <footer><a href="/vi/">← Quay lại bảng xếp hạng</a><a href="/vi/terms.html">Điều khoản sử dụng</a></footer>
+  </article>
+</main>
+</body></html>

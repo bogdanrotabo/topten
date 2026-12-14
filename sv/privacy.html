@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sv" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#432cef">
+<meta name="referrer" content="no-referrer">
+<title>Sekretess · TopTen.one</title>
+<meta name="description" content="Se vad TopTen.one visar offentligt och hur vi hanterar uppgifter om bud, betalningar via Stripe, konton, kuponger och besök på webbplatsen.">
+<link rel="canonical" href="https://topten.one/sv/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TopTen.one">
+<meta property="og:title" content="Sekretess · TopTen.one">
+<meta property="og:description" content="Se vad TopTen.one visar offentligt och hur vi hanterar uppgifter om bud, betalningar via Stripe, konton, kuponger och besök på webbplatsen.">
+<meta property="og:url" content="https://topten.one/sv/privacy.html">
+<link rel="icon" href="/mark.svg">
+<script defer="" src="/locale.js?v=2"></script>
+<script defer="" src="/seo-copy.js?v=1"></script>
+<script defer="" src="/legal.js?v=6"></script>
+<script defer="" src="/visits.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+body{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem);background:#f3f1ff;color:#211c42;font:1rem/1.6 system-ui,sans-serif}
+header,nav,.logo,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{margin-bottom:1.5rem;flex-wrap:wrap}
+a{color:#432cef;font-weight:650;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #432cef;outline-offset:3px}
+.logo{color:#211c42;font-size:1.4rem;font-weight:850;letter-spacing:-.06em;text-decoration:none}
+.logo img{margin-right:.45rem}
+.logo span{color:#ff5e65}
+nav{padding:4px;border-radius:2rem;background:white}
+select{font:inherit;font-size:.95rem;font-weight:650;border:none;padding:.48rem .75rem;color:white;background:#432cef;border-radius:2rem;cursor:pointer}
+select:focus-visible{outline:3px solid #432cef;outline-offset:4px}
+article{overflow-wrap:anywhere}
+a[href^="mailto:"]{direction:ltr;unicode-bidi:isolate}
+:lang(ar) :is(h1,h2),:lang(ur) :is(h1,h2){line-height:1.55;letter-spacing:normal}
+main{background:white;border-radius:1.5rem;padding:clamp(1.25rem,6vw,3rem);box-shadow:0 12px 40px #2c20780a}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{margin:0 0 .8rem;font-size:clamp(2rem,6vw,2.8rem)}
+h2{margin:1.5rem 0 .45rem;font-size:1.23rem}
+p{margin:0;color:#4d4966}
+p+p{margin-top:.65rem}
+strong{color:#211c42}
+footer{flex-wrap:wrap;margin-top:1.75rem;padding-top:1.15rem;border-top:1px solid #e5e1f7;font-size:.94rem}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a id="home" class="logo" dir="ltr" href="/sv/"><img src="/mark.svg" alt="" width="35" height="35">TopTen<span>.</span>one</a>
+  <nav aria-label="Språk">
+    <select id="lang" aria-label="Språk"><option value="sv" selected="">Svenska</option></select>
+  </nav>
+</header>
+<main data-localized="">
+  <article lang="sv">
+    <h1>Sekretess</h1>
+    <p>Du kan lägga bud utan ett TopTen.one-konto. Den offentliga topplistan visar <strong>företagsnamn, webbplatsdomän och totala bud i USD</strong>. Den visar inte vem som betalade.</p>
+    <h2>Betalningar via Stripe</h2>
+    <p>Gästbetalningar är inte anonyma för Stripe. Stripe samlar in en adress för att beräkna skatter för kampanjen och behandlar dina betalnings- och kontaktuppgifter. Inga varor skickas. TopTen.one lagrar inte adressen i rankingen. Rotabo i Schweiz driver betalkontot. TopTen.one lagrar inte dina kortuppgifter.</p>
+    <h2>Vad vi spelar in</h2>
+    <p>För att räkna varje betalning en gång, beräkna ranking och slå upp en betalning när du kontaktar oss, använder vi Supabase för att lagra Stripe sessions-ID, begäran-ID, leaderboard, företagsnamn, domän, hela beloppet i amerikanska cent och datum. Vid bud direkt på världslistan använder vi din IP-adress vid betalningen för att fastställa landet så att budet även räknas där om landet stöds. Vi sparar landskoden i rankningsuppgifterna när den är tillgänglig. Vi sparar inte din IP-adress där.</p>
+    <h2>Månatlig reklam</h2>
+    <p>Stripe hanterar din prenumeration och faktureringsmail. För att visa betalda kampanjer lagrar vi Stripe händelse- och prenumerations-ID, betalningsperioder och företagsnamn, webbplatsdomän och land i Supabase. Annonsbannern visar offentligt företagsnamn, webbplatslänk, landsflagga och en logotyp hämtad från webbplatsen via Cloudflare när tillgänglig.</p>
+    <h2>Företagskonton och vouchers</h2>
+    <p>Supabase hanterar inloggning via Google eller e-post. Cloudflare levererar engångsinloggningslänkar till din e-postadress. Vi lagrar konto-ID, e-post, ansökningsinformation, samtycke och granskning. Godkända erbjudanden visar företagsnamn, plats, domän, rabatt, kampanjkod, villkor och tillgänglig kvantitet. Vi lagrar individuella voucher-ID:n, kontolänkar och anspråks- och inlösendatum för att förhindra återanvändning. Verksamheten kan kontrollera en voucher utan att se kundens e-post.</p>
+    <h2>När du besöker</h2>
+    <p>För rankade företag begär en Cloudflare-tjänst den offentliga webbplatsens titel, beskrivning och bild med den valda rankningen och domänen. Din webbläsare laddar förhandsvisningen via den här tjänsten. Om du väljer kortet öppnas företagets egen webbplats på en ny flik.</p>
+    <p>GitHub Pages är värd för webbplatsen. Din webbläsare lagrar ditt språk, inloggningssession, exempelkuponger och tillfälliga erbjudanden. QR-bilder avkodas på din enhet. Endast voucherreferensen skickas för kontroll. Vi spårar dig inte för reklam. För besöksstatistik registrerar vi tidpunkten för besöket, ungefärlig plats (stad och land), den hänvisande domänen och hur länge sidan är synlig. Vi uppskattar antalet besökare per dag med hjälp av en kod som ändras varje dag och som vi skapar utifrån IP-adressen och uppgifter om webbläsaren. Vi sparar besöksstatistiken i 90 dagar utan att lagra IP-adresser i den.</p>
+    <h2>Frågor och önskemål</h2>
+    <p>För sekretessfrågor, borttagningar av listor eller begäranden om återbetalning, maila <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>. Inkludera relevant domän och topplista. Vänligen lämna ut kortuppgifter.</p>
+    <footer><a href="/sv/">← Tillbaka till rankingen</a><a href="/sv/terms.html">Användarvillkor</a></footer>
+  </article>
+</main>
+</body></html>

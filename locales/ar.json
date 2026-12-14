@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "اشتراكك الترويجي نشط ويشمل جميع العروض على هذا الموقع.",
  "Payment required": "الدفع مطلوب",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "أدخل اسم الشركة وموقعها الإلكتروني. يجمع الإجمالي العالمي لكل اسم نطاق المزايدات المؤكدة من جميع البلدان والمزايدات المباشرة على الترتيب العالمي. يمكن لأي شخص الترويج لشركة حتى من دون تأييدها.",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "تتعامل Stripe مع دفعة واحدة تتراوح من 1 دولار إلى 9,999 دولارًا أمريكيًا. تضيف الدفعة المؤكدة المبلغ الكامل. أعلى المجاميع المرتبة الأولى. بالنسبة للربطات، يفوز أول من يصل إلى المبلغ. تظهر العشرة الأوائل فقط.",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "تتعامل Stripe مع دفعة واحدة تتراوح من 1 دولار إلى 9,999 دولارًا أمريكيًا. تضيف الدفعة المؤكدة المبلغ الكامل. أعلى المجاميع المرتبة الأولى. بالنسبة للربطات، يفوز أول من يصل إلى المبلغ.",
  "Global Top 10": "أفضل 10 عالميًا",
  "Country": "البلد",
  "Bid for a Spot": "زايد على مركز",

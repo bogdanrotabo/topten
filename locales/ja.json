@@ -9,7 +9,7 @@
  "Your promotion subscription is active. All offers on this website are covered.": "広告掲載プランは有効です。このサイトのすべての特典が対象です。",
  "Payment required": "お支払いが必要です",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "企業名とウェブサイトを入力してください。ドメインごとに、各国で確定した入札額と世界ランキングへの直接入札額を合算し、世界での合計額を算出します。企業の賛同がなくても、誰でもその企業を宣伝できます。",
- "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe は、1 ドルから 9,999 ドルまでの一括支払いを処理します。支払いが確認されると全額が追加されます。合計が最も高いものが最初にランクされます。同点の場合は、最初にその金額に到達した方が勝ちです。上位 10 位のみが表示されます。",
+ "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.": "Stripe は、1 ドルから 9,999 ドルまでの一括支払いを処理します。支払いが確認されると全額が追加されます。合計が最も高いものが最初にランクされます。同点の場合は、最初にその金額に到達した方が勝ちです。",
  "Global Top 10": "世界トップ10",
  "Country": "国",
  "Bid for a Spot": "掲載枠に入札",
