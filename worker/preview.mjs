@@ -177,6 +177,17 @@ function raster({ type, bytes }) {
 }
 
 async function preview(domain, signal, logoOnly) {
+  // Verified official Cyberbotics product artwork, independent of homepage metadata.
+  if (domain === "cyberbotics.com") {
+    const assetPath = logoOnly ? "/assets/images/webots.png" : "/assets/images/screenshots/abb.jpg";
+    const asset = await download("https://" + domain + assetPath, domain, true, signal).catch(() => null);
+    const image = asset && raster(asset);
+    if (image) return logoOnly ? { image } : {
+      title: "Cyberbotics — Webots",
+      description: "Open-source robot simulation for industry, education and research.",
+      image
+    };
+  }
   const page = await download("https://" + domain + "/", domain, false, signal);
   if (!page) return logoOnly ? { image: "" } : empty;
   const { images, ...result } = logoOnly ? { images: await logoSources(page.bytes) } : await metadata(page.bytes);
@@ -267,7 +278,7 @@ export default {
     } catch { return reply(blank, 400); }
     const signal = AbortSignal.timeout(7000);
     async function cached(path, load, ttl) {
-      const key = new URL("/_preview/v3/" + path, url).href;
+      const key = new URL("/_preview/v4/" + path, url).href;
       const hit = await caches.default.match(key).catch(() => null);
       if (hit) return hit.json();
       const data = await load();
