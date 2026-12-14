@@ -7,6 +7,11 @@ const headers = {
   "Content-Type": "application/json", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store",
 };
 const empty = { title: "", description: "", image: "" };
+// Some hosts (e.g. Apache with mod_security) reject requests without a User-Agent.
+const UA = "Mozilla/5.0 (compatible; TopTenPreview/1.0; +https://topten.one)";
+// Public image CDNs used by common site builders. Pages themselves still come only from the business domain.
+const IMAGE_CDNS = new Set(["static.wixstatic.com", "cdn.shopify.com", "images.squarespace-cdn.com",
+  "img1.wsimg.com", "lh3.googleusercontent.com", "cdn.prod.website-files.com", "framerusercontent.com"]);
 const reply = (data, status = 200) => Response.json(data, { status, headers });
 
 // Only the normalized ASCII host stored by topten-bid is accepted, never a URL.
@@ -18,12 +23,12 @@ function domainOK(host) {
     new URL("https://" + host).hostname === host;
 }
 
-function target(raw, base, domain) {
+function target(raw, base, domain, image = false) {
   if (!raw || raw.length > 2048 || /[\x00-\x1f\\]/.test(raw)) return null;
   try {
     const url = new URL(raw, base);
     if (url.protocol !== "https:" || url.port || url.username || url.password ||
-        (url.hostname !== domain && url.hostname !== "www." + domain)) return null;
+        (url.hostname !== domain && url.hostname !== "www." + domain && !(image && IMAGE_CDNS.has(url.hostname)))) return null;
     url.hash = "";
     return url.href;
   } catch { return null; }
@@ -64,15 +69,16 @@ async function eligibleDomains(board, directory, signal) {
 async function download(url, domain, image, signal) {
   const accept = image ? "image/jpeg,image/png,image/webp" : "text/html";
   for (let hop = 0; url && hop <= 2; hop++) {
-    const res = await fetch(url, { headers: { Accept: accept }, redirect: "manual", signal });
+    const res = await fetch(url, { headers: { Accept: accept, "User-Agent": UA }, redirect: "manual", signal });
     const type = res.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
     if (res.status === 200 && accept.split(",").includes(type)) {
-      const bytes = await read(res, image ? 256 * 1024 : 160 * 1024, !image);
+      // Site builders such as Wix put their <head> metadata after large inline scripts.
+      const bytes = await read(res, image ? 256 * 1024 : 1024 * 1024, !image);
       return { bytes, type, url };
     }
     await res.body?.cancel();
     if (![301, 302, 303, 307, 308].includes(res.status)) break;
-    url = target(res.headers.get("location"), url, domain);
+    url = target(res.headers.get("location"), url, domain, image);
   }
   return null;
 }
@@ -191,7 +197,7 @@ async function preview(domain, signal, logoOnly) {
   const page = await download("https://" + domain + "/", domain, false, signal);
   if (!page) return logoOnly ? { image: "" } : empty;
   const { images, ...result } = logoOnly ? { images: await logoSources(page.bytes) } : await metadata(page.bytes);
-  const candidates = [...new Set(images.map(raw => target(raw, page.url, domain)).filter(Boolean))];
+  const candidates = [...new Set(images.map(raw => target(raw, page.url, domain, true)).filter(Boolean))];
   for (const url of candidates.slice(0, logoOnly ? 4 : 2)) {
     if (signal.aborted) break;
     const asset = await download(url, domain, true, signal).catch(() => null);
@@ -278,7 +284,7 @@ export default {
     } catch { return reply(blank, 400); }
     const signal = AbortSignal.timeout(7000);
     async function cached(path, load, ttl) {
-      const key = new URL("/_preview/v4/" + path, url).href;
+      const key = new URL("/_preview/v5/" + path, url).href;
       const hit = await caches.default.match(key).catch(() => null);
       if (hit) return hit.json();
       const data = await load();
