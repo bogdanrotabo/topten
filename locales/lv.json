@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Izvēlieties uzņēmumu",
  "3. Bid with Stripe": "3. Nosakiet cenu ar Stripe",
  "Publish an offer": "Publicējiet piedāvājumu",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Pierakstieties ar sava uzņēmuma e-pastu vai Google kontu tajā pašā domēnā. Vienreiz ievadiet savu atlaidi, kodu, nosacījumus un daudzumu. Priekšskatiet piedāvājumu un apstipriniet izdošanu. Pirms publicēšanas mēs pārbaudām uzņēmumu un jūsu pilnvaras.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Pierakstieties ar sava uzņēmuma e-pastu jūsu vietnes domēnā. Vienreiz ievadiet savu atlaidi, kodu, nosacījumus un daudzumu. Priekšskatiet piedāvājumu un apstipriniet izdošanu. Pirms publicēšanas mēs pārbaudām uzņēmumu un jūsu pilnvaras.",
  "Use a voucher": "Izmantojiet kuponu",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Izvēlieties piedāvājumu un pierakstieties, lai saņemtu kuponu. Parādiet pie letes tā QR kodu vai unikālo atsauci. Veikals to pārbauda un vienreiz apstiprina lietošanu. Piedāvājumi ar atzīmi “Piemērs” ir paredzēti tikai praksei.",
  "Link copied.": "Saite nokopēta.",

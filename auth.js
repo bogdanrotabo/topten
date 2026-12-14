@@ -12,7 +12,7 @@
  const views=["business","wallet","scan"];
  let email=null,methods;
  const providers=()=>methods??=fetch(project+"/auth/v1/settings",{headers:{apikey:key},signal:AbortSignal.timeout(6000)})
-   .then(res=>res.ok?res.json():null).then(data=>data?.external||{google:true}).catch(()=>({google:true}));
+   .then(res=>res.ok?res.json():null).then(data=>data?.external||{email:true}).catch(()=>({email:true}));
  const clearReturn=()=>{sessionStorage.removeItem("tt-return");localStorage.removeItem("tt-mail-return")};
  const restore=(async()=>{
    const loadSession=code?await client.auth.exchangeCodeForSession(code):await client.auth.getSession();
@@ -27,7 +27,7 @@
      const saved=JSON.parse(sessionStorage.getItem("tt-return")||"null");
      if(saved?.provider==="email"&&saved.address===email.toLowerCase()&&saved.expires>Date.now()){
        clearReturn();
-       setTimeout(()=>window.ttBusiness?.open(saved.view,saved.draft),0);
+       setTimeout(()=>saved.view==="admin"?window.ttAdmin?.open():window.ttBusiness?.open(saved.view,saved.draft),0);
      }
    });
    return !loadSession.error;
@@ -37,23 +37,16 @@
    user:()=>email,
    providers,
    async login(provider,view,draft,address){
-     const valid=view==="admin"?provider==="google":views.includes(view)&&["google","apple","email"].includes(provider);
+     const valid=provider==="email"&&(view==="admin"||views.includes(view));
      if(!valid||!(await providers())[provider])throw Error("unavailable");
      const state={view,lang,board,provider,expires:Date.now()+3600000};
      clearReturn();
      sessionStorage.setItem("tt-return",JSON.stringify({...state,address,draft:view==="business"?draft:undefined}));
      try{
-       if(provider==="email"){
-         // Only navigation and a public offer id cross tabs. The draft stays in this tab.
-         localStorage.setItem("tt-mail-return",JSON.stringify({...state,offer:view==="wallet"?sessionStorage.getItem("tt-requested-offer"):null}));
-         const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:home}});
-         if(error)throw error;
-       }else{
-         const options={redirectTo:home};
-         if(provider==="google")options.queryParams={prompt:"select_account"};
-         const {error}=await client.auth.signInWithOAuth({provider,options});
-         if(error)throw error;
-       }
+       // Only navigation and a public offer id cross tabs. The draft stays in this tab.
+       localStorage.setItem("tt-mail-return",JSON.stringify({...state,offer:view==="wallet"?sessionStorage.getItem("tt-requested-offer"):null}));
+       const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:home}});
+       if(error)throw error;
      }catch(err){
        clearReturn();
        if(err?.status===429)throw Error("rate_limit");
@@ -83,7 +76,7 @@
      }catch{}
      if(TTLocale.valid(state.lang))await setLanguage(state.lang);
      choose(codes.includes(state.board)?state.board:"GLOBAL");
-     if(state.view==="admin"&&state.provider==="google")return window.ttAdmin.open(!code||!ok||!email);
+     if(state.view==="admin")return window.ttAdmin.open(!code||!ok||!email);
      if(code&&ok&&email){
        if(state.view==="wallet"&&state.offer)sessionStorage.setItem("tt-requested-offer",state.offer);
        await window.ttBusiness.open(views.includes(state.view)?state.view:"wallet",state.draft);

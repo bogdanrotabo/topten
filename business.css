@@ -15,10 +15,6 @@
 .tt-content button:disabled{opacity:.55;cursor:progress}
 .tt-primary{background:#ff7055;color:#171433;font-size:16px;padding:14px;border-radius:12px;font-weight:760;min-height:48px;width:100%}
 .tt-signin{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.tt-google{background:white;color:#181837;border:1.5px solid #c8c6e6}
-.tt-apple{background:#101014;color:#fff}
-.tt-divider{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
-.tt-divider:before,.tt-divider:after{content:"";height:1px;flex:1;background:var(--line)}
 .tt-email-form[hidden]{display:none}
 .tt-mail-status{line-height:1.45}
 #loginNote button{color:var(--v);text-decoration:underline}

@@ -22,7 +22,7 @@ Object.assign(english,{copied:"Link copied.",paste:"Link copied. Paste it in Ins
 ro.walletPay="Stripe cere adresa pentru taxe. Nu se expediază niciun produs. Poți plăti cu cardul, Apple Pay, Google Pay sau Link, în funcție de disponibilitate.";
 Object.assign(ro,{
  seeOffers:"Vezi ofertele",howFirm:"Publică o ofertă",howVoucher:"Folosește un voucher",
- howFirmText:"Conectează-te cu emailul firmei sau cu un cont Google de pe același domeniu. Introdu o singură dată procentul, codul, condițiile și numărul de vouchere. Verifică previzualizarea și autorizează emiterea. Înainte de publicare verificăm firma și dreptul tău de reprezentare.",
+ howFirmText:"Conectează-te cu emailul firmei, de pe domeniul site-ului. Introdu o singură dată procentul, codul, condițiile și numărul de vouchere. Verifică previzualizarea și autorizează emiterea. Înainte de publicare verificăm firma și dreptul tău de reprezentare.",
  howVoucherText:"Alege o ofertă și conectează-te ca să obții voucherul. Arată la casă codul QR sau seria unică. Magazinul verifică voucherul și confirmă folosirea o singură dată. Ofertele marcate „Exemplu” sunt demonstrative."
 });
 const field=$("form").elements;

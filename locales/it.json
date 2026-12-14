@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Scegli un'attività",
  "3. Bid with Stripe": "3. Fai un'offerta con Stripe",
  "Publish an offer": "Pubblica un'offerta",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Accedi con l'e-mail aziendale o con un account Google sullo stesso dominio. Inserisci una volta lo sconto, il codice, le condizioni e la quantità. Visualizza l'anteprima dell'offerta e autorizza l'emissione. Controlliamo l'azienda e la tua autorità prima della pubblicazione.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Accedi con l'e-mail aziendale sul dominio del tuo sito. Inserisci una volta lo sconto, il codice, le condizioni e la quantità. Visualizza l'anteprima dell'offerta e autorizza l'emissione. Controlliamo l'azienda e la tua autorità prima della pubblicazione.",
  "Use a voucher": "Usa un buono",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Scegli un'offerta e accedi per richiedere il tuo voucher. Mostra il suo codice QR o riferimento univoco allo sportello. Il negozio lo controlla e conferma l'utilizzo una volta. Le offerte contrassegnate come \"Esempio\" sono solo a scopo pratico.",
  "Link copied.": "Collegamento copiato.",

@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Válasszon egy vállalkozást",
  "3. Bid with Stripe": "3. Licitáljon a Stripe-vel",
  "Publish an offer": "Tegyen közzé egy ajánlatot",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Jelentkezzen be vállalati e-mail-címével vagy egy Google-fiókjával ugyanazon a domainen. Adja meg egyszer a kedvezményt, a kódot, a feltételeket és a mennyiséget. Tekintse meg az ajánlatot, és engedélyezze a kiadást. A közzététel előtt ellenőrizzük a céget és az Ön jogosultságát.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Jelentkezzen be a webhelye domainjén lévő vállalati e-mail-címével. Adja meg egyszer a kedvezményt, a kódot, a feltételeket és a mennyiséget. Tekintse meg az ajánlatot, és engedélyezze a kiadást. A közzététel előtt ellenőrizzük a céget és az Ön jogosultságát.",
  "Use a voucher": "Használjon utalványt",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Válasszon ajánlatot, és jelentkezzen be az utalvány igényléséhez. Mutassa meg QR-kódját vagy egyedi referenciáját a pultnál. Az üzlet ellenőrzi és egyszer megerősíti a használatot. A „Példa” megjelölésű ajánlatok csak gyakorlati jellegűek.",
  "Link copied.": "Link másolva.",

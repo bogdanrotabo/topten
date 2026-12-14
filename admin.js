@@ -23,15 +23,29 @@
  function gate(message){
    ++request;
    panel.classList.remove("adm-wide");
-   const signIn=button("Continuă cu Google",async()=>{
-     signIn.disabled=true;
-     try{await auth.login("google","admin")}
-     catch{gate("Conectarea cu Google nu este disponibilă momentan. Încearcă din nou.")}
-   },"adm-primary");
-   body.replaceChildren(notice(message),signIn);
+   const form=el("form",null,"adm-login");
+   const address=el("input");
+   Object.assign(address,{type:"email",required:true,autocomplete:"email",inputMode:"email",maxLength:254,placeholder:"nume@firma.ch"});
+   address.setAttribute("aria-label","Adresa de email a administratorului");
+   const send=button("Trimite-mi linkul de conectare",null,"adm-primary");
+   send.type="submit";
+   form.append(address,send);
+   form.onsubmit=async ev=>{
+     ev.preventDefault();
+     const email=address.value.trim().toLowerCase();
+     if(!email.includes("@"))return address.focus();
+     send.disabled=true;
+     try{
+       await auth.login("email","admin",undefined,email);
+       body.replaceChildren(notice("Verifică emailul și deschide linkul în acest browser, pe același dispozitiv."));
+     }catch(err){
+       gate(err?.message==="rate_limit"?"Prea multe încercări. Așteaptă câteva minute și reîncearcă.":"Nu am putut trimite linkul de conectare. Încearcă din nou.");
+     }
+   };
+   body.replaceChildren(notice(message),form);
  }
  function denied(){
-   gate(auth.user()?"Acest cont sau această metodă de conectare nu are acces. Alege contul Google autorizat.":"Conectează-te cu contul Google autorizat pentru TopTen.one.");
+   gate(auth.user()?"Acest cont nu are acces. Conectează-te cu emailul autorizat pentru administrare.":"Introdu emailul autorizat pentru TopTen.one. Îți trimitem un link de conectare.");
  }
  async function check(failed=false){
    if(!panel.open)return;

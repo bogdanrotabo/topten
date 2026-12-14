@@ -61,7 +61,7 @@
  "2. Pick a business": "2. 업체를 선택하세요",
  "3. Bid with Stripe": "3. Stripe로 입찰",
  "Publish an offer": "제안 게시",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "회사 이메일이나 동일한 도메인의 Google 계정으로 로그인하세요. 할인, 코드, 조건, 수량을 한 번만 입력하세요. 제안을 미리 보고 발급을 승인하세요. 출판하기 전에 회사와 귀하의 권한을 확인합니다.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "웹사이트 도메인의 회사 이메일로 로그인하세요. 할인, 코드, 조건, 수량을 한 번만 입력하세요. 제안을 미리 보고 발급을 승인하세요. 출판하기 전에 회사와 귀하의 권한을 확인합니다.",
  "Use a voucher": "바우처를 사용하세요",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "쿠폰을 선택하고 로그인하여 바우처를 받으세요. 카운터에서 QR 코드나 고유 참조 번호를 보여주세요. 매장에서 확인 후 한번 이용여부를 확인합니다. \"예\"라고 표시된 제안은 연습용으로만 제공됩니다.",
  "Link copied.": "링크가 복사되었습니다.",
