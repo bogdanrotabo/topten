@@ -1,3 +1,4 @@
+#adminKey[hidden]{display:none!important}
 #adminKey{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:1px solid #dad6fa;border-radius:50%;background:var(--paper);font-size:22px}
 #adminKey:hover,#adminKey:focus-visible{background:var(--lime);outline:2px solid var(--v);outline-offset:1px}
 @media(max-width:1100px){.nav:has(#adminKey:not([hidden])){column-gap:8px}}
@@ -72,6 +73,7 @@
  .adm-row b{font-size:14px}
  .adm-place{width:26px;height:26px}
 }
-.adm-login{display:grid;gap:10px}
-#adminPanel .adm-login input{min-height:44px;padding:9px 12px;border:1px solid #cfcaf7;border-radius:11px;font:inherit;font-size:16px;background:white;color:var(--ink)}
-#adminPanel .adm-login input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+#adminPanel .adm-login{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+#adminPanel .adm-login input{flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #cfcaf5;border-radius:12px;font:inherit;font-size:16px}
+#adminPanel .adm-login button{min-height:46px}

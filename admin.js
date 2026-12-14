@@ -24,28 +24,35 @@
    ++request;
    panel.classList.remove("adm-wide");
    const form=el("form",null,"adm-login");
-   const address=el("input");
-   Object.assign(address,{type:"email",required:true,autocomplete:"email",inputMode:"email",maxLength:254,placeholder:"nume@firma.ch"});
-   address.setAttribute("aria-label","Adresa de email a administratorului");
-   const send=button("Trimite-mi linkul de conectare",null,"adm-primary");
-   send.type="submit";
-   form.append(address,send);
-   form.onsubmit=async ev=>{
-     ev.preventDefault();
-     const email=address.value.trim().toLowerCase();
-     if(!email.includes("@"))return address.focus();
-     send.disabled=true;
+   const input=el("input");
+   Object.assign(input,{type:"email",required:true,autocomplete:"email",inputMode:"email",placeholder:"Adresa ta de e-mail"});
+   input.setAttribute("aria-label","Adresa de e-mail");
+   const send=el("button","Trimite linkul","adm-primary");send.type="submit";
+   form.append(input,send);
+   form.onsubmit=async event=>{
+     event.preventDefault();
+     const address=input.value.trim().toLowerCase();
+     if(!input.checkValidity())return;
+     send.disabled=input.disabled=true;
      try{
-       await auth.login("email","admin",undefined,email);
-       body.replaceChildren(notice("Verifică emailul și deschide linkul în acest browser, pe același dispozitiv."));
+       await auth.login("email","admin",undefined,address);
+       body.replaceChildren(notice("Dacă adresa este autorizată, ai primit pe e-mail un link. Deschide-l ca să intri direct în panou."),button("Trimite din nou",()=>gate(message)));
      }catch(err){
-       gate(err?.message==="rate_limit"?"Prea multe încercări. Așteaptă câteva minute și reîncearcă.":"Nu am putut trimite linkul de conectare. Încearcă din nou.");
+       // An unknown address gets the same answer, so the form does not reveal which address is authorized.
+       if(err?.message!=="rate_limit"&&/signup|not allowed|otp_disabled|user not found/i.test((err?.code||"")+" "+(err?.message||""))){
+         body.replaceChildren(notice("Dacă adresa este autorizată, ai primit pe e-mail un link. Deschide-l ca să intri direct în panou."),button("Trimite din nou",()=>gate(message)));
+         return;
+       }
+       send.disabled=input.disabled=false;
+       status.textContent=err?.message==="rate_limit"?"Prea multe încercări. Așteaptă un minut și reîncearcă.":"Nu am putut trimite linkul. Încearcă din nou.";
      }
    };
-   body.replaceChildren(notice(message),form);
+   const status=notice("");
+   body.replaceChildren(notice(message),form,status);
+   setTimeout(()=>input.focus(),0);
  }
  function denied(){
-   gate(auth.user()?"Acest cont nu are acces. Conectează-te cu emailul autorizat pentru administrare.":"Introdu emailul autorizat pentru TopTen.one. Îți trimitem un link de conectare.");
+   gate(auth.user()?"Acest cont nu are acces. Introdu adresa de e-mail autorizată.":"Introdu adresa ta de e-mail. Îți trimitem un link pentru panoul de administrare.");
  }
  async function check(failed=false){
    if(!panel.open)return;
@@ -62,7 +69,7 @@
    if(current!==epoch)return;
    if(!panel.open)return;
    if(!allowed){
-     if(failed)gate("Conectarea a fost întreruptă. Reîncearcă în aceeași filă.");
+     if(failed)gate("Linkul a expirat sau a fost deja folosit. Cere un link nou.");
      else denied();
    }else if(!panel.classList.contains("adm-wide"))await load("overview");
  }
