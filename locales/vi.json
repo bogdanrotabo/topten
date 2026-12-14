@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Chọn doanh nghiệp",
  "3. Bid with Stripe": "3. Đấu thầu với Stripe",
  "Publish an offer": "Xuất bản một đề nghị",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Đăng nhập bằng email công ty của bạn hoặc tài khoản Google trên cùng một tên miền. Nhập giảm giá, mã, điều kiện và số lượng của bạn một lần. Xem trước lời đề nghị và ủy quyền phát hành. Chúng tôi kiểm tra công ty và thẩm quyền của bạn trước khi xuất bản.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Đăng nhập bằng email công ty trên tên miền trang web của bạn. Nhập giảm giá, mã, điều kiện và số lượng của bạn một lần. Xem trước lời đề nghị và ủy quyền phát hành. Chúng tôi kiểm tra công ty và thẩm quyền của bạn trước khi xuất bản.",
  "Use a voucher": "Sử dụng phiếu thưởng",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Chọn một ưu đãi và đăng nhập để nhận voucher của bạn. Hiển thị mã QR hoặc tài liệu tham khảo duy nhất tại quầy. Cửa hàng kiểm tra và xác nhận sử dụng một lần. Các ưu đãi được đánh dấu là “Ví dụ” chỉ dành cho thực hành.",
  "Link copied.": "Đã sao chép liên kết.",

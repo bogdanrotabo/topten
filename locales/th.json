@@ -61,7 +61,7 @@
  "2. Pick a business": "2. เลือกธุรกิจ",
  "3. Bid with Stripe": "3. ประมูลกับ Stripe",
  "Publish an offer": "เผยแพร่ข้อเสนอ",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "ลงชื่อเข้าใช้ด้วยอีเมลบริษัทของคุณหรือบัญชี Google บนโดเมนเดียวกัน ระบุส่วนลด รหัส เงื่อนไข และจำนวน หนึ่งครั้ง ดูตัวอย่างข้อเสนอและอนุมัติการออก เราตรวจสอบบริษัทและอำนาจของคุณก่อนที่จะเผยแพร่",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "ลงชื่อเข้าใช้ด้วยอีเมลบริษัทบนโดเมนของเว็บไซต์คุณ ระบุส่วนลด รหัส เงื่อนไข และจำนวน หนึ่งครั้ง ดูตัวอย่างข้อเสนอและอนุมัติการออก เราตรวจสอบบริษัทและอำนาจของคุณก่อนที่จะเผยแพร่",
  "Use a voucher": "ใช้บัตรกำนัล",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "เลือกข้อเสนอและลงชื่อเข้าใช้เพื่อรับบัตรกำนัลของคุณ แสดงรหัส QR หรือข้อมูลอ้างอิงเฉพาะที่เคาน์เตอร์ ทางร้านตรวจสอบและยืนยันการใช้งานหนึ่งครั้ง ข้อเสนอที่ทำเครื่องหมายว่า \"ตัวอย่าง\" มีไว้เพื่อการปฏิบัติเท่านั้น",
  "Link copied.": "คัดลอกลิงก์แล้ว",

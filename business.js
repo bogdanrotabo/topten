@@ -89,16 +89,8 @@
     const snapshot = view === "business" ? application(main, "", [], draft) : () => undefined;
     const methods = await window.ttAuth.providers();
     if (!group.isConnected) return;
-    for (const provider of ["google","apple"]) {
-      if (!methods[provider]) continue;
-      const name = provider === "google" ? "Google" : "Apple";
-      const connect = button(t("Continue with ", "Continuă cu ") + name, () =>
-        run(connect, () => window.ttAuth.login(provider, view, snapshot())), "tt-primary tt-" + provider);
-      group.append(connect);
-    }
     if (methods.email) {
       const form = el("form", null, "tt-email-form");
-      if (group.childElementCount) group.append(el("span", t("or", "sau"), "tt-divider"));
       group.append(form);
       const address = field(form, business ? t("Business email", "Emailul firmei") : t("Email address", "Adresa de email"),
         {type:"email", autocomplete:"email", inputMode:"email", maxLength:254, placeholder:business ? "lena@alpen.example" : "alex@icloud.com"});

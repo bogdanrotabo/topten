@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Valitse yritys",
  "3. Bid with Stripe": "3. Tarjoa Stripe:lla",
  "Publish an offer": "Julkaise tarjous",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Kirjaudu sisään yrityksesi sähköpostilla tai Google-tilillä samassa verkkotunnuksessa. Syötä alennus, koodi, ehdot ja määrä kerran. Esikatsele tarjous ja valtuuta myöntäminen. Tarkistamme yrityksen ja valtuutesi ennen julkaisua.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Kirjaudu sisään yrityksesi sähköpostilla, joka on verkkosivustosi verkkotunnuksessa. Syötä alennus, koodi, ehdot ja määrä kerran. Esikatsele tarjous ja valtuuta myöntäminen. Tarkistamme yrityksen ja valtuutesi ennen julkaisua.",
  "Use a voucher": "Käytä kuponkia",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Valitse tarjous ja kirjaudu sisään lunastaaksesi kuponkisi. Näytä sen QR-koodi tai yksilöllinen viite tiskillä. Kauppa tarkistaa sen ja vahvistaa käytön kerran. \"Esimerkki\" merkityt tarjoukset ovat vain harjoittelua varten.",
  "Link copied.": "Linkki kopioitu.",

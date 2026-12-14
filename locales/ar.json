@@ -61,7 +61,7 @@
  "2. Pick a business": "2. اختر عملاً تجاريًا",
  "3. Bid with Stripe": "3. قم بالمزايدة على Stripe",
  "Publish an offer": "نشر العرض",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "قم بتسجيل الدخول باستخدام البريد الإلكتروني لشركتك أو حساب Google على نفس المجال. أدخل الخصم والكود والشروط والكمية مرة واحدة. معاينة العرض والتفويض بالإصدار. نحن نتحقق من الشركة وسلطتك قبل النشر.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "سجّل الدخول باستخدام البريد الإلكتروني لشركتك على نطاق موقعك. أدخل الخصم والكود والشروط والكمية مرة واحدة. معاينة العرض والتفويض بالإصدار. نحن نتحقق من الشركة وسلطتك قبل النشر.",
  "Use a voucher": "استخدم قسيمة",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "اختر عرضًا وقم بتسجيل الدخول للمطالبة بالقسيمة الخاصة بك. أظهر رمز الاستجابة السريعة الخاص به أو مرجعه الفريد على المنضدة. يقوم المتجر بفحصه والتأكد من استخدامه مرة واحدة. العروض التي تحمل علامة \"مثال\" هي للتمرين فقط.",
  "Link copied.": "تم نسخ الرابط.",

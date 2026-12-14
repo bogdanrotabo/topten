@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Valige ettevõte",
  "3. Bid with Stripe": "3. Pakkuge Stripe-ga",
  "Publish an offer": "Avalda pakkumine",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Logige sisse oma ettevõtte e-posti aadressiga või sama domeeni Google kontoga. Sisesta oma allahindlus, kood, tingimused ja kogus üks kord. Vaadake pakkumise eelvaadet ja lubage väljastamine. Enne avaldamist kontrollime ettevõtet ja teie volitusi.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Logige sisse oma ettevõtte e-posti aadressiga, mis on teie veebisaidi domeenis. Sisesta oma allahindlus, kood, tingimused ja kogus üks kord. Vaadake pakkumise eelvaadet ja lubage väljastamine. Enne avaldamist kontrollime ettevõtet ja teie volitusi.",
  "Use a voucher": "Kasutage vautšerit",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Valige pakkumine ja logige sisse vautšeri vastuvõtmiseks. Näidake letis selle QR-koodi või unikaalset viidet. Pood kontrollib seda ja kinnitab ühekordse kasutamise. Näidismärgiga pakkumised on mõeldud ainult praktikaks.",
  "Link copied.": "Link on kopeeritud.",

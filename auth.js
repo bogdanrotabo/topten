@@ -17,7 +17,7 @@
  const views=["business","wallet","scan"];
  let email=null,methods;
  const providers=()=>methods??=fetch(project+"/auth/v1/settings",{headers:{apikey:key},signal:AbortSignal.timeout(6000)})
-   .then(res=>res.ok?res.json():null).then(data=>data?.external||{google:true}).catch(()=>({google:true}));
+   .then(res=>res.ok?res.json():null).then(data=>data?.external||{email:true}).catch(()=>({email:true}));
  const clearReturn=()=>{sessionStorage.removeItem("tt-return");localStorage.removeItem("tt-mail-return")};
  const restore=(async()=>{
    const loadSession=code?await client.auth.exchangeCodeForSession(code)
@@ -44,24 +44,17 @@
    user:()=>email,
    providers,
    async login(provider,view,draft,address){
-     const valid=view==="admin"?provider==="email":views.includes(view)&&["google","apple","email"].includes(provider);
+     const valid=provider==="email"&&(view==="admin"||views.includes(view));
      if(!valid||!(await providers())[provider])throw Error("unavailable");
      const state={view,lang,board,provider,expires:Date.now()+3600000};
      clearReturn();
      sessionStorage.setItem("tt-return",JSON.stringify({...state,address,draft:view==="business"?draft:undefined}));
      try{
-       if(provider==="email"){
-         // Only navigation and a public offer id cross tabs. The draft stays in this tab.
-         localStorage.setItem("tt-mail-return",JSON.stringify({...state,offer:view==="wallet"?sessionStorage.getItem("tt-requested-offer"):null}));
-         // The admin link is only sent to an existing account; access is checked again on the server.
-         const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:view==="admin"?home+"?view=admin":home,shouldCreateUser:view!=="admin"}});
-         if(error)throw error;
-       }else{
-         const options={redirectTo:home};
-         if(provider==="google")options.queryParams={prompt:"select_account"};
-         const {error}=await client.auth.signInWithOAuth({provider,options});
-         if(error)throw error;
-       }
+       // Only navigation and a public offer id cross tabs. The draft stays in this tab.
+       localStorage.setItem("tt-mail-return",JSON.stringify({...state,offer:view==="wallet"?sessionStorage.getItem("tt-requested-offer"):null}));
+       // The admin link is only sent to an existing account; access is checked again on the server.
+       const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:view==="admin"?home+"?view=admin":home,shouldCreateUser:view!=="admin"}});
+       if(error)throw error;
      }catch(err){
        clearReturn();
        if(err?.status===429)throw Error("rate_limit");

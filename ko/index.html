@@ -26,17 +26,17 @@
 <meta name="twitter:image" content="https://topten.one/topten-share.jpg?v=business2">
 <meta name="twitter:image:alt" content="TopTen.one · Global Top 10 business rankings and vouchers, with a blue and lime globe.">
 <link rel="preload" href="/outfit.ttf" as="font" crossorigin="">
-<link rel="stylesheet" href="/site.css?v=2"><link rel="stylesheet" href="/offers.css?v=13"><link rel="stylesheet" href="/business.css?v=5">
+<link rel="stylesheet" href="/site.css?v=2"><link rel="stylesheet" href="/offers.css?v=13"><link rel="stylesheet" href="/business.css?v=6">
 <script defer="" src="/assets/vendor/supabase-2.57.0.js"></script>
 <link rel="stylesheet" href="/languages.css?v=1">
 <script defer="" src="/locale.js?v=2"></script>
 <script defer="" src="/seo-copy.js?v=1"></script>
 <script defer="" src="/visits.js?v=1"></script>
-<script defer="" src="/auth.js?v=12"></script><script defer="" src="/site.js?v=19"></script>
+<script defer="" src="/auth.js?v=13"></script><script defer="" src="/site.js?v=20"></script>
 <link rel="stylesheet" href="/admin.css?v=5">
 <script defer="" src="/admin.js?v=4"></script>
 <script defer="" src="/qr.js"></script><script defer="" src="/jsQR.js"></script>
-<script defer="" src="/business.js?v=11"></script>
+<script defer="" src="/business.js?v=12"></script>
 <link rel="stylesheet" href="/promote.css?v=3">
 <script defer="" src="/promote.js?v=12"></script><script defer="" src="/offers.js?v=15"></script>
 </head>
@@ -50,7 +50,7 @@
    <button data-view="business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M3 8l2-5h14l2 5v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 21v-7h6v7"></path></svg><span data-t="business" data-en="List your business">업체 등록</span></button>
    <button data-view="wallet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 2v4m0 2v3"></path></svg><span data-t="wallet" data-en="My vouchers">내 쿠폰</span></button>
   </nav>
-  <button id="adminKey" type="button" hidden lang="ro" title="Admin" aria-label="Panou de administrare" aria-haspopup="dialog" aria-controls="adminPanel">🔑</button>
+  <button id="adminKey" type="button" hidden="" lang="ro" title="Admin" aria-label="Panou de administrare" aria-haspopup="dialog" aria-controls="adminPanel">🔑</button>
   <label class="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><select id="lang" aria-label="언어"><option value="ko" selected="">한국어</option></select></label>
   <label class="pick country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"></path><circle cx="12" cy="9" r="2.8"></circle></svg><select id="country" aria-label="국가"><option value="" disabled="">국가</option></select></label>
 </header>
@@ -155,7 +155,7 @@
  <h3 data-t="step1" data-en="1. Choose a leaderboard">1. 리더보드를 선택하세요</h3><p data-t="a" data-en="A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.">국가별 순위에 입찰하면 해당 국가와 세계 순위에 각각 한 번씩 반영됩니다. 세계 순위에 직접 입찰해도 IP 주소로 확인한 국가에 별도 순위가 있으면 그 국가의 순위에도 반영됩니다. 언어는 순위에 영향을 주지 않습니다.</p>
  <h3 data-t="step2" data-en="2. Pick a business">2. 업체를 선택하세요</h3><p data-t="b" data-en="Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.">업체명과 웹사이트를 입력하세요. 도메인별 세계 총입찰액은 모든 국가에서 확정된 입찰액과 세계 순위에 직접 입찰한 금액을 합한 값입니다. 업체의 지지가 없어도 누구나 해당 업체를 홍보할 수 있습니다.</p>
  <h3 data-t="step3" data-en="3. Bid with Stripe">3. Stripe로 입찰</h3><p data-t="c" data-en="Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins.">Stripe는 $1에서 $9,999 USD까지의 단일 결제를 처리합니다. 확인된 결제에는 전체 금액이 추가됩니다. 총합이 높은 사람이 1위를 차지합니다. 동점인 경우 먼저 금액에 도달한 사람이 승리합니다.</p><p id="rankingLimit">컴퓨터에서는 상위 10개 업체를, 모바일에서는 최대 100개 업체를 볼 수 있습니다.</p>
- <h3 data-t="howFirm" data-en="Publish an offer">제안 게시</h3><p data-t="howFirmText" data-en="Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.">회사 이메일이나 동일한 도메인의 Google 계정으로 로그인하세요. 할인, 코드, 조건, 수량을 한 번만 입력하세요. 제안을 미리 보고 발급을 승인하세요. 출판하기 전에 회사와 귀하의 권한을 확인합니다.</p>
+ <h3 data-t="howFirm" data-en="Publish an offer">제안 게시</h3><p data-t="howFirmText" data-en="Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.">웹사이트 도메인의 회사 이메일로 로그인하세요. 할인, 코드, 조건, 수량을 한 번만 입력하세요. 제안을 미리 보고 발급을 승인하세요. 출판하기 전에 회사와 귀하의 권한을 확인합니다.</p>
  <p id="issuerHelp"></p>
  <h3 data-t="howVoucher" data-en="Use a voucher">바우처를 사용하세요</h3><p data-t="howVoucherText" data-en="Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.">쿠폰을 선택하고 로그인하여 바우처를 받으세요. 카운터에서 QR 코드나 고유 참조 번호를 보여주세요. 매장에서 확인 후 한번 이용여부를 확인합니다. "예"라고 표시된 제안은 연습용으로만 제공됩니다.</p>
  <a href="mailto:topten.one.ch@gmail.com">topten.one.ch@gmail.com</a>

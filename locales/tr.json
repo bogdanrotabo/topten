@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Bir işletme seçin",
  "3. Bid with Stripe": "3. Stripe ile teklif verin",
  "Publish an offer": "Teklif yayınlama",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Şirket e-postanızla veya aynı alan adında bir Google hesabınızla oturum açın. İndiriminizi, kodunuzu, koşullarınızı ve miktarınızı bir kez girin. Teklifi önizleyin ve verilmesine izin verin. Yayınlamadan önce firmayı ve yetkinizi kontrol ediyoruz.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Web sitenizin alan adındaki şirket e-postanızla oturum açın. İndiriminizi, kodunuzu, koşullarınızı ve miktarınızı bir kez girin. Teklifi önizleyin ve verilmesine izin verin. Yayınlamadan önce firmayı ve yetkinizi kontrol ediyoruz.",
  "Use a voucher": "Kupon kullanın",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Bir teklif seçin ve kuponunuzu almak için oturum açın. QR kodunu veya benzersiz referansını kasada gösterin. Mağaza bunu kontrol eder ve kullanımı bir kez onaylar. “Örnek” olarak işaretlenen teklifler yalnızca pratik amaçlıdır.",
  "Link copied.": "Bağlantı kopyalandı.",

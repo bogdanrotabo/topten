@@ -61,7 +61,7 @@
  "2. Pick a business": "2. Vyberte si firmu",
  "3. Bid with Stripe": "3. Nabídněte pomocí Stripe",
  "Publish an offer": "Zveřejněte nabídku",
- "Sign in with your company email or a Google account on the same domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Přihlaste se pomocí firemního e-mailu nebo účtu Google ve stejné doméně. Zadejte jednou slevu, kód, podmínky a množství. Prohlédněte si nabídku a povolte vydání. Před zveřejněním zkontrolujeme společnost a vaše oprávnění.",
+ "Sign in with your company email on your website domain. Enter your discount, code, conditions and quantity once. Preview the offer and authorize issuance. We check the company and your authority before publishing.": "Přihlaste se firemním e-mailem na doméně vašeho webu. Zadejte jednou slevu, kód, podmínky a množství. Prohlédněte si nabídku a povolte vydání. Před zveřejněním zkontrolujeme společnost a vaše oprávnění.",
  "Use a voucher": "Použijte voucher",
  "Choose an offer and sign in to claim your voucher. Show its QR code or unique reference at the counter. The store checks it and confirms use once. Offers marked “Example” are for practice only.": "Vyberte si nabídku a přihlaste se k uplatnění voucheru. Ukažte jeho QR kód nebo unikátní referenci na přepážce. Obchod to zkontroluje a jednou použití potvrdí. Nabídky označené „Příklad“ jsou pouze pro praxi.",
  "Link copied.": "Odkaz zkopírován.",
