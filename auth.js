@@ -18,7 +18,10 @@
    const loadSession=code?await client.auth.exchangeCodeForSession(code):await client.auth.getSession();
    email=loadSession.data.session?.user?.email||null;
    client.auth.onAuthStateChange((event,session)=>{
+     const previous=email;
      email=session?.user?.email||null;
+     if(previous!==email||event==="SIGNED_OUT"||event==="USER_UPDATED")window.ttAdmin?.sessionChanged();
+     else if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")setTimeout(()=>window.ttAdmin?.recheck(),0);
      if(event==="SIGNED_OUT"){clearReturn();sessionStorage.removeItem("tt-requested-offer")}
      if(event!=="SIGNED_IN"||code||!email)return;
      const saved=JSON.parse(sessionStorage.getItem("tt-return")||"null");
@@ -34,7 +37,8 @@
    user:()=>email,
    providers,
    async login(provider,view,draft,address){
-     if(!views.includes(view)||!["google","apple","email"].includes(provider)||!(await providers())[provider])throw Error("unavailable");
+     const valid=view==="admin"?provider==="google":views.includes(view)&&["google","apple","email"].includes(provider);
+     if(!valid||!(await providers())[provider])throw Error("unavailable");
      const state={view,lang,board,provider,expires:Date.now()+3600000};
      clearReturn();
      sessionStorage.setItem("tt-return",JSON.stringify({...state,address,draft:view==="business"?draft:undefined}));
@@ -79,6 +83,7 @@
      }catch{}
      if(TTLocale.valid(state.lang))await setLanguage(state.lang);
      choose(codes.includes(state.board)?state.board:"GLOBAL");
+     if(state.view==="admin"&&state.provider==="google")return window.ttAdmin.open(!code||!ok||!email);
      if(code&&ok&&email){
        if(state.view==="wallet"&&state.offer)sessionStorage.setItem("tt-requested-offer",state.offer);
        await window.ttBusiness.open(views.includes(state.view)?state.view:"wallet",state.draft);
