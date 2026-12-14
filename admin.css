@@ -25,9 +25,16 @@
 #adminPanel .adm-note:empty{display:none}
 .adm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .adm-actions small{margin-right:auto;font-size:15px}
-#adminPanel nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:white;border-radius:15px;padding:5px}
+#adminPanel nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:white;border-radius:15px;padding:5px}
 #adminPanel nav button{background:white;color:var(--ink);padding-inline:5px}
-#adminPanel nav [aria-pressed=true]{background:var(--v);color:white}
+#adminPanel nav [aria-pressed=true],#adminPanel .adm-periods [aria-pressed=true],#adminPanel .adm-today{background:var(--v);color:white}
+.adm-traffic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.adm-traffic>div{display:grid;align-content:space-between;gap:6px;background:white;border:1px solid #e4e1fc;border-radius:15px;padding:12px;font-size:14px}
+.adm-traffic>div:first-child{background:var(--lime)}
+.adm-traffic strong{font-size:clamp(20px,3vw,26px);letter-spacing:-.035em;line-height:1.15}
+.adm-countries{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.adm-countries span{background:white;border-radius:8px;padding:5px 10px}
+.adm-row .adm-online{color:#06704b}
 .adm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #adminPanel .adm-stats button{display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:10px;background:white;border:1px solid #e4e1fc;color:var(--ink);text-align:left;padding:16px;font-weight:550;border-radius:16px}
 #adminPanel .adm-stats button:first-child{background:var(--lime);border-color:var(--lime)}
@@ -51,7 +58,10 @@
 .adm-review input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--v);flex:none}
 .adm-review textarea{padding:10px;border-radius:10px;border:1px solid #b7b2e0;width:100%;font:400 16px Outfit,sans-serif;resize:vertical}
 @media(max-width:600px){
- #adminPanel nav,.adm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminPanel nav,.adm-stats,.adm-traffic{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminPanel nav button:last-child{grid-column:1/-1}
+ #adminPanel .adm-periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #adminPanel .adm-periods button{font-size:14px;padding-inline:2px}
  #adminPanel header{padding:12px 14px}
  #adminPanel .adm-stats button{padding:12px;font-size:14px}
  .adm-stats{gap:7px}

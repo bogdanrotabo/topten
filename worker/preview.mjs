@@ -205,9 +205,54 @@ async function bidOrigin(request, url, env) {
   return reply({country, expires, signature});
 }
 
+async function visit(request, env) {
+  const done = status => new Response(null, { status, headers: {
+    "Access-Control-Allow-Origin": ORIGIN, "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Cache-Control": "no-store"
+  } });
+  const h = request.headers;
+  if (h.get("Origin") !== ORIGIN) return done(403);
+  if (request.method === "OPTIONS") return done(204);
+  if (request.method !== "POST") return done(405);
+  if (!/^text\/plain(?:;|$)/i.test(h.get("Content-Type") || "")) return done(415);
+  const ip = h.get("CF-Connecting-IP"), ua = h.get("User-Agent") || "";
+  if (!ip || !ua || h.get("DNT") === "1" || h.get("Sec-GPC") === "1" ||
+      /bot\b|crawler|spider|headless|facebookexternalhit|preview/i.test(ua)) return done(204);
+  let event;
+  try { event = JSON.parse(new TextDecoder().decode(await read(request, 1024))); }
+  catch { return done(400); }
+  const { page, seq, elapsed, visible, source } = event || {};
+  if (typeof page !== "string" || !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(page) ||
+      !Number.isInteger(seq) || seq < 1 || seq > 2147483647 || !Number.isInteger(elapsed) ||
+      elapsed < 0 || elapsed > 86400000 || typeof visible !== "boolean") return done(400);
+  const key = env.TT_VISIT_KEY?.trim();
+  if (!key) return done(503);
+  const host = typeof source === "string" ? source.toLowerCase().replace(/^www\./,"") : "";
+  const { country, city } = request.cf || {};
+  try {
+    const day = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich" }).format(new Date());
+    const encoder = new TextEncoder();
+    const signingKey = await crypto.subtle.importKey("raw", encoder.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = await crypto.subtle.sign("HMAC", signingKey, encoder.encode(["visit", day, ip, ua].join("\n")));
+    const visitor = Array.from(new Uint8Array(mac), b => b.toString(16).padStart(2, "0")).join("");
+    const result = await fetch("https://iezclmijwrtjibgflfqj.supabase.co/rest/v1/rpc/tt_visit_ping", {
+      method: "POST", redirect: "manual", signal: AbortSignal.timeout(6000),
+      headers: { "Content-Type": "application/json", apikey: "sb_publishable_87xx_2ubWysyGESKwbAICg_jDd4MGEL" },
+      body: JSON.stringify({
+        p_key: key, p_visitor: visitor, p_page: page, p_seq: seq, p_elapsed: elapsed, p_visible: visible,
+        p_country: /^[A-Z]{2}$/.test(country) && country !== "XX" ? country : null,
+        p_city: city?.trim().slice(0, 100) || null, p_source: host !== "topten.one" && domainOK(host) ? host : null
+      })
+    });
+    await result.body?.cancel();
+    return done(result.ok ? 204 : 503);
+  } catch { return done(503); }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/visit") return visit(request, env);
     if (url.pathname === "/bid-origin") return bidOrigin(request, url, env);
     const logoOnly = url.pathname === "/logo";
     const blank = logoOnly ? { image: "" } : empty;

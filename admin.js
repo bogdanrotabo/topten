@@ -1,14 +1,14 @@
 "use strict";
 (() => {
  const key=$("adminKey"),panel=$("adminPanel"),body=$("adminBody"),auth=window.ttAuth;
- const tabs={overview:"Rezumat",bids:"Licitații",plans:"Abonamente",offers:"Oferte"};
+ const tabs={overview:"Rezumat",visitors:"Vizitatori",bids:"Licitații",plans:"Abonamente",offers:"Oferte"};
  const status={pending:"În așteptare",approved:"Aprobată",rejected:"Respinsă",suspended:"Suspendată"};
  const currency=new Intl.NumberFormat("ro-RO",{style:"currency",currency:"USD"});
  const money=cents=>currency.format(cents/100).replace(/\s+USD$/," USD");
  const date=value=>new Date(value).toLocaleString("ro-RO",{dateStyle:"medium",timeStyle:"short"});
  const regions=new Intl.DisplayNames(["ro"],{type:"region"});
  const country=code=>code==="GLOBAL"?"Global":regions.of(code);
- let epoch=0,request=0,tab="overview",page=0;
+ let epoch=0,request=0,tab="overview",page=0,days=1;
  function button(text,click,css){
    const control=el("button",text,css);
    control.type="button";
@@ -111,7 +111,60 @@
      list.append(row);
    });
    if(!data.top.length)list.append(notice("Nu există încă licitații."));
-   body.append(stats,list);
+   const today=button("Vizitatori azi · Vezi detalii →",()=>{days=1;load("visitors")},"adm-today");
+   body.append(today,stats,list);
+   auth.rpc("tt_admin_visits",{p_days:1,p_page:0}).then(data=>{
+     if(today.isConnected)today.textContent="Vizitatori azi ≈ "+data.visitors+" · Online "+data.online+" · Vezi detalii →";
+   }).catch(()=>{});
+ }
+ const swiss=new Intl.DateTimeFormat("ro-RO",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Zurich"});
+ const stamp=value=>swiss.format(new Date(value));
+ function duration(ms){
+   if(ms==null)return "—";
+   const seconds=Math.floor(ms/1000),minutes=Math.floor(seconds/60);
+   if(ms>0&&!seconds)return "< 1 s";
+   return (minutes>=60?Math.floor(minutes/60)+" h ":"")+(minutes?minutes%60+" min ":"")+seconds%60+" s";
+ }
+ function visitors(data){
+   const periods=el("div",null,"adm-actions adm-periods"),stats=el("div",null,"adm-traffic");
+   for(const d of [1,7,30,90]){
+     const choice=button(d===1?"Azi":d+" zile",()=>{days=d;load("visitors")});
+     choice.setAttribute("aria-pressed",String(d===days));
+     periods.append(choice);
+   }
+   for(const [label,value] of [
+     [days===1?"Vizitatori estimați":"Vizitatori · sumă zilnică",data.visitors],
+     ["Vizite",data.visits],["Online acum",data.online],["Durată medie",duration(data.average_ms)]
+   ]){
+     const item=el("div");
+     item.append(el("span",label),el("strong",value));
+     stats.append(item);
+   }
+   body.append(periods,stats);
+   if(data.countries.length){
+     const places=el("div",null,"adm-countries");
+     places.append(el("strong","Vizite pe țări"));
+     for(const row of data.countries)places.append(el("span",(row.country?country(row.country):"Necunoscută")+" · "+row.visits));
+     body.append(places);
+   }
+   const list=el("section",null,"adm-list");
+   list.append(el("h3","Ultimele vizite · ora Elveției"));
+   if(!data.items.length)list.append(notice("Nicio vizită înregistrată pe această pagină."));
+   for(const item of data.items){
+     const line=el("div",null,"adm-row"),info=el("div"),time=el("b",duration(item.duration_ms));
+     const place=[item.city,item.country&&country(item.country)].filter(Boolean).join(", ");
+     info.append(el("strong",place||"Locație necunoscută"),el("small","Intrare · "+stamp(item.started_at)),
+       el("small","Ultimul semnal · "+stamp(item.last_seen)),
+       el("small",(item.source||"Direct / sursă necunoscută")+" · "+item.pages+(item.pages===1?" pagină":" pagini")));
+     if(item.online)time.append(el("small","● Online","adm-online"));
+     line.append(info,time);list.append(line);
+   }
+   const note=el("small",(data.since?"Statistici din "+stamp(data.since)+". ":"")+
+     "Locațiile sunt aproximative. Fiecare zi se numără separat. După 30 de minute de pauză începe o vizită nouă. "+
+     "Durata măsoară timpul cu pagina vizibilă. Online înseamnă că am primit un semnal de pagină vizibilă în ultimul minut.");
+   body.append(list);
+   pagination(data.visits);
+   body.append(note);
  }
  function reviewForm(item){
    const form=el("form",null,"adm-review"), checks=[];
@@ -184,11 +237,14 @@
      if(tab==="bids")list.append(company(item,date(item.paid_at)+" · "+country(item.board)+(item.origin_country?" · "+country(item.origin_country):""),money(item.cents)));
    }
    body.append(list);
-   if(data.total>20||page){
+   pagination(data.total);
+ }
+ function pagination(total){
+   if(total>20||page){
      const nav=el("div",null,"adm-actions");
      if(page)nav.append(button("← Înapoi",()=>load(tab,page-1)));
      nav.append(el("span","Pagina "+(page+1)));
-     if((page+1)*20<data.total)nav.append(button("Înainte →",()=>load(tab,page+1)));
+     if((page+1)*20<total)nav.append(button("Înainte →",()=>load(tab,page+1)));
      body.append(nav);
    }
  }
@@ -204,11 +260,11 @@
    const loading=notice("Se încarcă…");
    body.replaceChildren(bar,nav,loading);panel.scrollTop=0;
    try{
-     const data=await auth.rpc("tt_admin_data",{p_tab:view,p_page:n});
+     const data=await (view==="visitors"?auth.rpc("tt_admin_visits",{p_days:days,p_page:n}):auth.rpc("tt_admin_data",{p_tab:view,p_page:n}));
      if(current!==request||!panel.open)return;
      loading.remove();
      if(message)body.append(notice(message));
-     if(view==="overview")overview(data);else listing(data);
+     if(view==="overview")overview(data);else if(view==="visitors")visitors(data);else listing(data);
    }catch(error){
      if(current!==request)return;
      if(error.code==="42501"){denied();return}
