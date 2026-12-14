@@ -1,4 +1,5 @@
 {
+ "15% off": "ลด 15%",
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "การเสนอราคาในอันดับของประเทศจะนับหนึ่งครั้งในประเทศนั้นและอีกหนึ่งครั้งในอันดับโลก หากเสนอราคาในอันดับโลกโดยตรง ระบบจะนับให้ประเทศที่ระบุจากที่อยู่ IP ของคุณด้วย หากประเทศนั้นมีการจัดอันดับของตนเอง ภาษาที่เลือกไม่มีผลต่ออันดับ",
  "10% off in February": "ลด 10% ในเดือนกุมภาพันธ์",
  "20% off in December and January": "ลด 20% ในเดือนธันวาคมและมกราคม",

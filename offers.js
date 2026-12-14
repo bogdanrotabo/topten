@@ -165,6 +165,7 @@
  function notice(domain){
    if(domain==="tanlas.ch")return T("10% off in February","10% reducere în februarie");
    if(domain==="selfies.lol")return T("20% off in December and January","20% reducere în decembrie și ianuarie");
+   if(domain==="selfish.now")return T("15% off","15% reducere");
    if(domain==="rotabo.app")return T("Free","Gratis").toLocaleUpperCase(lang);
    return "";
  }
