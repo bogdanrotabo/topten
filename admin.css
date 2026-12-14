@@ -1,3 +1,4 @@
+#adminKey[hidden]{display:none!important}
 #adminKey{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:1px solid #dad6fa;border-radius:50%;background:var(--paper);font-size:22px}
 #adminKey:hover,#adminKey:focus-visible{background:var(--lime);outline:2px solid var(--v);outline-offset:1px}
 @media(max-width:1100px){.nav:has(#adminKey:not([hidden])){column-gap:8px}}
