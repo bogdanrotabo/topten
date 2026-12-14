@@ -30,7 +30,7 @@
     "Mitä listaus tarkoittaa",
     "Yrityksen nimi, verkkotunnus ja kokonaismäärä ovat julkisia. Pidämme tarjoajien nimet poissa tulostaulukosta. Stripe käsittelee maksutiedot. Tarjous ei anna sinulle minkäänlaista hallintaa yritysprofiiliin tai valtuuksiin myöntää tositteita sen puolesta.",
     "Tarjoukset ja lahjakortit",
-    "\"Esimerkki\"-merkityt tarjoukset ovat simulaatioita, joilla ei ole kaupallista arvoa. Todelliset tarjoukset edellyttävät yrityksen suostumusta ja edustajan valtuuksien tarkistamista. Liikkeeseenlaskija määrittelee alennuksen, ehdot ja määrän. Lunasta yksi kuponki tiliä kohden tarjousta kohden. Näytä henkilökohtainen QR tai viite ennen maksamista. Liikkeeseenlaskija vahvistaa käytön tiskillä.",
+    "\"Esimerkki\"-merkityt tarjoukset ovat simulaatioita, joilla ei ole kaupallista arvoa. Todelliset tarjoukset edellyttävät yrityksen suostumusta ja edustajan valtuuksien tarkistamista. Lahjakortteja tarjoavalla yrityksellä on oltava yksi voimassa oleva mainostilaus verkkosivustoa kohti. Edellä kuvattu USD 9.99 kuukaudessa maksava tilaus sisältää näkyvyyden vierivässä mainospalkissa. Jos sivustolla on jo tilaus, käytä sitä. Varmennamme yrityksen ja lahjakorttien myöntäjän maksusta erillään. Uusia lahjakortteja voi myöntää vain maksetun kauden aikana. Jo myönnetyt lahjakortit voi edelleen lunastaa alkuperäisin ehdoin. Liikkeeseenlaskija määrittelee alennuksen, ehdot ja määrän. Lunasta yksi kuponki tiliä kohden tarjousta kohden. Näytä henkilökohtainen QR tai viite ennen maksamista. Liikkeeseenlaskija vahvistaa käytön tiskillä.",
     "Yhteydenotot ja palautukset",
     [
       "Rotabo Sveitsissä ylläpitää maksutiliä. Pyydä yritystietojen poistamista tai hyvitystä lähettämällä sähköpostia ",

@@ -5,6 +5,11 @@
   const bar = $("promotion"), dialog = $("promoteDialog");
   const t = ui;
   const price = () => t("$9.99/month", "9,99 USD/lună");
+  const planText = () => t("A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.",
+    "Pentru a oferi vouchere ai nevoie de un abonament de promovare. Firma apare în banda derulantă. Un singur abonament acoperă toate ofertele site-ului tău.");
+  const billingConsent = () => t("I agree to an automatic charge of USD 9.99 every month, including applicable taxes, until I cancel.",
+    "Accept plata automată prin Stripe de 9,99 USD pe lună, cu taxele aplicabile incluse, până când anulez abonamentul.");
+  const subscribeLabel = () => t("Subscribe via Stripe · ", "Abonează-te · ") + price();
   const line = el("div", null, "promo-line");
   const start = el("button"), pause = el("button"), status = el("p");
   const viewport = el("div", null, "promo-window"), track = el("div", null, "promo-track");
@@ -41,6 +46,34 @@
     status.textContent = messages()[payment] || "";
     status.hidden = !status.textContent;
   }
+  async function checkout(data) {
+    if (payment === "pending" || payment === "delayed") throw Error(payment);
+    const result = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({...data, lang}), signal: AbortSignal.timeout(22000) });
+    const response = await result.json();
+    if (!result.ok || !/^https:\/\/checkout\.stripe\.com\//.test(response.url)) {
+      throw Error(response.error === "already_active" ? "already_active" : "checkout_unavailable");
+    }
+    return response.url;
+  }
+  const issuerReturn = "tt-issuer-return";
+  function resumeIssuer() {
+    if (!["confirmed","cancelled"].includes(payment)) return;
+    try {
+      if (!sessionStorage.getItem(issuerReturn)) return;
+      sessionStorage.removeItem(issuerReturn);
+    } catch { return; }
+    window.ttBusiness.open("business");
+  }
+  window.ttPromotion = {
+    price, planText, billingConsent, subscribeLabel, messages, portal: () => portal,
+    async subscribe(data, panel) {
+      const url = await checkout(data);
+      if (!panel.isConnected) return;
+      try { sessionStorage.setItem(issuerReturn,"1"); } catch {}
+      location.assign(url);
+    }
+  };
 
   // Only fetch a mark when the company approaches the visible part of the strip.
   const observer = new IntersectionObserver(entries => {
@@ -163,6 +196,7 @@
     }
     bar.setAttribute("aria-label", t("Sponsored businesses", "Firme promovate"));
     start.replaceChildren(el("strong", t("Promote me", "Promovează-mă")), el("span", price()));
+    $("issuerHelp").textContent = price() + " · " + planText();
     showStatus();
     pauseLabel();
     render();
@@ -208,9 +242,8 @@
       "Preluăm automat sigla site-ului sau inițiala firmei și afișăm steagul țării alese.")));
     const consent = el("label", null, "promo-consent");
     consent.append(Object.assign(el("input"), { type: "checkbox", name: "consent", required: true, autocomplete: "off" }),
-      el("span", t("I agree to an automatic charge of USD 9.99 every month, including applicable taxes, until I cancel.",
-        "Accept plata automată prin Stripe de 9,99 USD pe lună, cu taxele aplicabile incluse, până când anulez abonamentul.")));
-    const pay = el("button", t("Subscribe via Stripe · ", "Abonează-te · ") + price(), "action");
+      el("span", billingConsent()));
+    const pay = el("button", subscribeLabel(), "action");
     pay.id = "promotePay";
     pay.type = "submit";
     const error = el("p");
@@ -234,15 +267,9 @@
       pay.disabled = form.inert = true;
       error.textContent = "";
       try {
-        const result = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data), signal: AbortSignal.timeout(22000) });
-        const response = await result.json();
-        if (!result.ok || !/^https:\/\/checkout\.stripe\.com\//.test(response.url)) {
-          error.textContent = messages()[response.error] || messages().checkout_unavailable;
-          return;
-        }
-        if (dialog.open && form.isConnected) location.assign(response.url);
-      } catch { error.textContent = messages().checkout_unavailable; }
+        const url = await checkout(data);
+        if (dialog.open && form.isConnected) location.assign(url);
+      } catch (err) { error.textContent = messages()[err.message] || messages().checkout_unavailable; }
       finally { form.inert = false; refreshForm(); }
     };
   }
@@ -275,6 +302,7 @@
     }
     showStatus();
     refreshForm();
+    resumeIssuer();
   }
   if (payment === "success") payment = /^cs_(live|test)_[a-zA-Z0-9_]+$/.test(receipt) ? "pending" : "delayed";
   else if (payment !== "cancelled") payment = null;

@@ -50,6 +50,9 @@
       rate_limit: t("Wait before requesting another link.", "Așteaptă puțin înainte să ceri alt link."),
       camera: t("No voucher detected. Try a clearer photo or type the reference.", "Nu am detectat voucherul. Încearcă o poză mai clară sau introdu seria.")
     };
+    const billing = window.ttPromotion?.messages();
+    if (billing && Object.hasOwn(billing, reason)) return billing[reason];
+    if (reason === "subscription_required") return t("This offer is no longer available.", "Oferta nu mai este disponibilă.");
     return Object.hasOwn(errors, reason) ? errors[reason] :
       t("Couldn’t complete this request. Please try again.", "Cererea nu a putut fi finalizată. Încearcă din nou.");
   }
@@ -76,6 +79,7 @@
   }
   async function login(main, view, draft) {
     const business = view !== "wallet";
+    if (view === "business") main.append(planNotice(false));
     const group = el("div", null, "tt-signin");
     main.append(el("p", business ?
       t("Use your official work email on your website domain. For example, lena@alpen.example for alpen.example.",
@@ -132,6 +136,7 @@
   }
   function card(item) {
     const status = {
+      unpaid: t("Payment required", "Plată necesară"),
       approved: t("Approved", "Aprobată"), pending: t("In review", "În verificare"),
       rejected: t("Rejected", "Respinsă"), suspended: t("Suspended", "Suspendată"),
       active: t("Active", "Activ"), used: t("Redeemed", "Folosit"), inactive: t("Inactive", "Inactiv")
@@ -145,7 +150,37 @@
     if (item.used_at) article.append(el("small", t("Redeemed on ", "Folosit la ") + new Date(item.used_at).toLocaleString(lang)));
     return article;
   }
-  function application(main, email, list, draft) {
+  function planNotice(active) {
+    const panel = el("section", null, "tt-plan");
+    panel.append(el("strong", window.ttPromotion.price()), el("p", active ?
+      t("Your promotion subscription is active. All offers on this website are covered.",
+        "Abonamentul de promovare este activ. Acoperă toate ofertele acestui site.") :
+      window.ttPromotion.planText()));
+    const portal = window.ttPromotion.portal();
+    if (active && portal) {
+      const link = el("a", t("Manage or cancel subscription", "Gestionează sau anulează abonamentul"));
+      Object.assign(link, { href: portal, target: "_blank", rel: "noopener noreferrer" });
+      panel.append(link);
+    }
+    return panel;
+  }
+  function billingBox(form) {
+    const label = el("label", null, "tt-consent");
+    const agree = Object.assign(el("input"), {type:"checkbox", name:"billingConsent", required:true, autocomplete:"off"});
+    label.append(agree, el("span", window.ttPromotion.billingConsent()));
+    form.append(label);
+    return agree;
+  }
+  async function subscribe(main, data, requestId) {
+    try {
+      await window.ttPromotion.subscribe({...data, requestId, consent:true}, main);
+    } catch (err) {
+      if (!main.isConnected) return;
+      if (err.message === "already_active") return open("business");
+      throw Error(["pending","delayed"].includes(err.message) ? err.message : "checkout_unavailable");
+    }
+  }
+  function application(main, email, list, draft, active = false) {
     const domain = email.slice(email.lastIndexOf("@") + 1).toLowerCase().replace(/^www\./, "");
     const expected = draft && websiteHost(draft.website?.trim() || "");
     if (email && (sharedDomains.has(domain) || (expected && expected !== domain))) {
@@ -155,8 +190,23 @@
       if (draft) main.append(button(t("Discard draft", "Renunță la ciornă"), () => open("business")));
       return;
     }
+    if (email) main.append(planNotice(active));
+    const unpaid = item => !active && item.domain === domain && ["pending","approved"].includes(item.status);
+    const saved = list.find(unpaid);
+    if (saved) {
+      const payment = el("form", null, "tt-resume");
+      payment.append(el("strong", saved.company + " · " + domain));
+      if (saved.status === "pending") payment.append(el("p",
+        t("Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.",
+          "Oferta este salvată. După plată vom verifica firma și dreptul tău de a emite vouchere.")));
+      const agree = billingBox(payment), requestId = crypto.randomUUID();
+      submit(payment, window.ttPromotion.subscribeLabel(), () => {
+        if (agree.checked) return subscribe(main, {company:saved.company, website:domain, country:saved.country}, requestId);
+      });
+      main.append(payment);
+    }
     for (const item of list) {
-      const article = card(item);
+      const article = card(unpaid(item) ? {...item, status:"unpaid"} : item);
       article.append(el("small", item.issued + " / " + item.cap + t(" vouchers issued", " vouchere emise")));
       main.append(article);
     }
@@ -225,9 +275,16 @@
       terms.textContent = t("I represent this business and authorize TopTen.one to issue up to " + (cap.value || "the specified number of") + " vouchers for this offer",
         "Reprezint firma și autorizez TopTen.one să emită " + (cap.value ? "cel mult " + cap.value + " vouchere" : "numărul specificat de vouchere") + " pentru această ofertă") + (offer ? " (" + offer + ")" : "") + ".";
     }
-    form.oninput = e => { if (e.target !== consent) updateConsent(); };
+    const billing = active ? null : billingBox(form);
+    form.oninput = e => {
+      if (e.target !== consent && e.target !== billing) {
+        updateConsent();
+        if (billing) billing.checked = false;
+      }
+    };
     updateConsent();
-    submit(form, t("Submit for review", "Trimite pentru verificare"), async () => {
+    submit(form, active ? t("Submit for review", "Trimite pentru verificare") : window.ttPromotion.subscribeLabel(), async () => {
+      if (billing && !billing.checked) return;
       const host = websiteHost(website.value.trim());
       if (!host) throw Error("invalid_domain");
       if (host !== domain) throw Error("domain_mismatch");
@@ -235,6 +292,17 @@
         p_description: desc.value, p_code: code.value, p_cap: cap.valueAsNumber, p_percent: percent.valueAsNumber, p_consent: consent.checked };
       if (!data.p_company || !data.p_city || !data.p_description.trim()) throw Error("invalid_offer");
       await rpc("tt_submit_offer", data);
+      if (!main.isConnected || window.ttAuth.user() !== email) return;
+      if (billing) {
+        try {
+          await subscribe(main, {company:data.p_company,website:host,country:data.p_country}, crypto.randomUUID());
+        } catch (err) {
+          await open("business");
+          const target = box.querySelector(".tt-resume");
+          if (target) report(target, err);
+        }
+        return;
+      }
       if (main.isConnected) await show("business", null, t("Offer submitted for manual review.", "Oferta a fost trimisă pentru verificare manuală."));
     });
   }
@@ -347,8 +415,8 @@
     main.append(loading);
     try {
       if (view === "business") {
-        const list = await rpc("tt_my_offers");
-        if (main.isConnected && window.ttAuth.user() === email) application(main, email, list, draft);
+        const [list, active] = await Promise.all([rpc("tt_my_offers"),rpc("tt_issuer_subscribed")]);
+        if (main.isConnected && window.ttAuth.user() === email) application(main, email, list, draft, active === true);
       } else if (offerId) {
         const ticket = await rpc("tt_claim", { p_offer: offerId });
         clearPending(offerId);

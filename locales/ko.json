@@ -1,5 +1,9 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "국가별 순위에 입찰하면 해당 국가와 세계 순위에 각각 한 번씩 반영됩니다. 세계 순위에 직접 입찰해도 IP 주소로 확인한 국가에 별도 순위가 있으면 그 국가의 순위에도 반영됩니다. 언어는 순위에 영향을 주지 않습니다.",
+ "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "쿠폰을 제공하려면 홍보 구독이 필요합니다. 구독하면 업체가 스크롤 광고 영역에 표시됩니다. 한 번의 구독으로 업체 웹사이트의 모든 혜택을 등록할 수 있습니다.",
+ "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "혜택을 저장했습니다. 결제 후 업체 정보와 쿠폰 발급 권한을 확인합니다.",
+ "Your promotion subscription is active. All offers on this website are covered.": "홍보 구독이 활성화되어 있습니다. 이 웹사이트의 모든 혜택에 적용됩니다.",
+ "Payment required": "결제 필요",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "업체명과 웹사이트를 입력하세요. 도메인별 세계 총입찰액은 모든 국가에서 확정된 입찰액과 세계 순위에 직접 입찰한 금액을 합한 값입니다. 업체의 지지가 없어도 누구나 해당 업체를 홍보할 수 있습니다.",
  "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "Stripe는 $1에서 $9,999 USD까지의 단일 결제를 처리합니다. 확인된 결제에는 전체 금액이 추가됩니다. 총합이 높은 사람이 1위를 차지합니다. 동점인 경우 먼저 금액에 도달한 사람이 승리합니다. 상위 10개만 표시됩니다.",
  "Global Top 10": "세계 상위 10개사",

@@ -30,7 +30,7 @@
     "Listeleme ne anlama gelir?",
     "İşletme adı, alan adı ve toplamı herkese açıktır. Teklif verenlerin isimlerini skor tablosunun dışında tutuyoruz. Stripe ödeme ayrıntılarını işler. Teklif size bir işletme profili üzerinde kontrol sağlamaz veya onun adına kupon düzenleme yetkisi vermez.",
     "Teklifler ve kuponlar",
-    "“Örnek” olarak işaretlenen teklifler ticari değeri olmayan simülasyonlardır. Gerçek teklifler işletmenin onayını ve temsilcisinin yetkisinin gözden geçirilmesini gerektirir. Düzenleyen işletme indirimi, şartları ve miktarı tanımlar. Teklif ve hesap başına bir kupon talep edin. Ödeme yapmadan önce bireysel QR'yi veya referansı gösterin. Düzenleyen işletme gişede kullanımı onaylar.",
+    "“Örnek” olarak işaretlenen teklifler ticari değeri olmayan simülasyonlardır. Gerçek teklifler işletmenin onayını ve temsilcisinin yetkisinin gözden geçirilmesini gerektirir. Kupon sunan işletmelerin her web sitesi için bir aktif tanıtım aboneliği olmalıdır. Yukarıdaki aylık USD 9.99 tutarındaki plana kayan şeritte gösterim dahildir. Sitenin zaten bir aboneliği varsa mevcut aboneliği kullanın. İşletmeyi ve kuponu düzenleyen kişiyi ödemeden bağımsız olarak doğrularız. Yeni kuponlar yalnızca ücreti ödenmiş dönem içinde düzenlenebilir. Önceden düzenlenen kuponlar ilk koşullarıyla kullanılmaya devam edebilir. Düzenleyen işletme indirimi, şartları ve miktarı tanımlar. Teklif ve hesap başına bir kupon talep edin. Ödeme yapmadan önce bireysel QR'yi veya referansı gösterin. Düzenleyen işletme gişede kullanımı onaylar.",
     "İletişim ve geri ödemeler",
     [
       "Ödeme hesabı İsviçre'deki Rotabo tarafından işletilmektedir. Bir listelemenin kaldırılmasını veya para iadesi talebinde bulunmak için ",

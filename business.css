@@ -5,6 +5,11 @@
 .tt-head .x{color:white;background:#ffffff29;line-height:1}
 .tt-content{display:grid;gap:15px;padding:22px 26px 24px;grid-template-columns:minmax(0,1fr)}
 .tt-content p,.tt-content h3{margin:0}
+.tt-plan{padding:15px 17px;border-radius:15px;background:#efebff;color:#1d174d;display:grid;gap:7px;font-size:15px;line-height:1.4}
+.tt-plan strong{font-size:23px;letter-spacing:-.025em;color:#3725e3;line-height:1.15}
+.tt-plan a{font-weight:650;color:#3725e3}
+.tt-resume{border:1px solid #dbd7fa;padding:15px;border-radius:15px}
+.tt-state.tt-unpaid{background:#fff0cb;color:#744500}
 .tt-content section{scroll-margin-block:100px 16px}
 .tt-content button,.tt-content input,.tt-content select,.tt-content textarea,.tt-content summary{scroll-margin-block:120px 20px}
 .tt-content button:disabled{opacity:.55;cursor:progress}

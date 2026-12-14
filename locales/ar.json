@@ -1,5 +1,9 @@
 {
  "A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.": "تُحتسب المزايدة في بلد معين مرة في ترتيب ذلك البلد ومرة في الترتيب العالمي. وتُحتسب المزايدة المباشرة في الترتيب العالمي أيضًا في البلد الذي نحدده من عنوان IP الخاص بك، إذا كان له ترتيب خاص به. لا تؤثر اللغة في الترتيب.",
+ "A promotion subscription is required to offer vouchers. It includes your business in the scrolling strip. One subscription covers all offers on your website.": "لتقديم القسائم، تحتاج إلى اشتراك ترويجي يُظهر شركتك في الشريط المتحرك. اشتراك واحد يشمل جميع العروض على موقعك الإلكتروني.",
+ "Your offer is saved. After payment, we will verify your business and your authority to issue vouchers.": "حفظنا عرضك. بعد الدفع، سنتحقق من بيانات شركتك ومن صلاحيتك لإصدار القسائم.",
+ "Your promotion subscription is active. All offers on this website are covered.": "اشتراكك الترويجي نشط ويشمل جميع العروض على هذا الموقع.",
+ "Payment required": "الدفع مطلوب",
  "Enter the business name and website. For each domain, the global total combines confirmed bids from every country and direct global bids. Anyone can promote a business, even without its endorsement.": "أدخل اسم الشركة وموقعها الإلكتروني. يجمع الإجمالي العالمي لكل اسم نطاق المزايدات المؤكدة من جميع البلدان والمزايدات المباشرة على الترتيب العالمي. يمكن لأي شخص الترويج لشركة حتى من دون تأييدها.",
  "Stripe handles a single payment from $1 to $9,999 USD. A confirmed payment adds its full amount. Highest totals rank first. For ties, the first to reach the amount wins. Only the top ten appear.": "تتعامل Stripe مع دفعة واحدة تتراوح من 1 دولار إلى 9,999 دولارًا أمريكيًا. تضيف الدفعة المؤكدة المبلغ الكامل. أعلى المجاميع المرتبة الأولى. بالنسبة للربطات، يفوز أول من يصل إلى المبلغ. تظهر العشرة الأوائل فقط.",
  "Global Top 10": "أفضل 10 عالميًا",
