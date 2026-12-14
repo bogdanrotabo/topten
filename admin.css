@@ -1,5 +1,5 @@
-#adminKey:not([hidden]){display:grid;place-items:center;flex:0 0 40px;height:40px;border:1px solid #dad6fa;border-radius:50%;background:var(--paper);font-size:17px}
-#adminKey:hover{background:var(--lime)}
+#adminKey{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:1px solid #dad6fa;border-radius:50%;background:var(--paper);font-size:22px}
+#adminKey:hover,#adminKey:focus-visible{background:var(--lime);outline:2px solid var(--v);outline-offset:1px}
 @media(max-width:1100px){.nav:has(#adminKey:not([hidden])){column-gap:8px}}
 @media(max-width:640px){
  .nav:has(#adminKey:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;height:auto;gap:5px 8px}

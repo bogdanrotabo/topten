@@ -22,7 +22,6 @@
  }
  function gate(message){
    ++request;
-   key.hidden=true;
    panel.classList.remove("adm-wide");
    const signIn=button("Continuă cu Google",async()=>{
      signIn.disabled=true;
@@ -35,6 +34,7 @@
    gate(auth.user()?"Acest cont sau această metodă de conectare nu are acces. Alege contul Google autorizat.":"Conectează-te cu contul Google autorizat pentru TopTen.one.");
  }
  async function check(failed=false){
+   if(!panel.open)return;
    const current=++epoch;
    await auth.ready;
    if(current!==epoch)return;
@@ -42,12 +42,10 @@
    try{if(auth.user())allowed=await auth.rpc("tt_admin_allowed")===true}
    catch{
      if(current!==epoch)return;
-     key.hidden=true;
      if(panel.open)gate("Nu am putut verifica accesul. Încearcă din nou.");
      return;
    }
    if(current!==epoch)return;
-   key.hidden=!allowed;
    if(!panel.open)return;
    if(!allowed){
      if(failed)gate("Conectarea a fost întreruptă. Reîncearcă în aceeași filă.");
@@ -63,7 +61,6 @@
  }
  function sessionChanged(){
    ++epoch;++request;
-   key.hidden=true;
    if(panel.open){
      panel.classList.remove("adm-wide");
      body.replaceChildren(notice("Verific accesul…"));
@@ -76,7 +73,6 @@
  }
  async function logout(){
    ++epoch;++request;
-   key.hidden=true;
    panel.classList.remove("adm-wide");
    body.replaceChildren(notice("Se închide sesiunea…"));
    try{await auth.logout();close()}
@@ -282,10 +278,9 @@
  window.ttAdmin={open,sessionChanged,recheck:check};
  window.addEventListener("hashchange",()=>{if(location.hash==="#admin")open();else if(panel.open)close()});
  window.addEventListener("pageshow",event=>{if(event.persisted)sessionChanged()});
- window.addEventListener("pagehide",()=>{key.hidden=true;body.replaceChildren();panel.classList.remove("adm-wide");++request;++epoch});
- document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(panel.open||!key.hidden))check()});
+ window.addEventListener("pagehide",()=>{body.replaceChildren();panel.classList.remove("adm-wide");++request;++epoch});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&panel.open)check()});
  window.ttReady.then(()=>{
    if(window.initialTopTenView==="admin")open();
-   else check();
  });
 })();
