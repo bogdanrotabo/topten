@@ -73,3 +73,7 @@
  .adm-row b{font-size:14px}
  .adm-place{width:26px;height:26px}
 }
+
+#adminPanel .adm-login{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+#adminPanel .adm-login input{flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #cfcaf5;border-radius:12px;font:inherit;font-size:16px}
+#adminPanel .adm-login button{min-height:46px}

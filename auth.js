@@ -9,13 +9,20 @@
  const fragment=new URLSearchParams(location.hash.slice(1));
  const failed=[query,fragment].some(p=>p.has("error")||p.has("error_code"));
  const code=failed?null:query.get("code");
+ // Email links carry a one-time token hash, so they also work in a different browser or mail app.
+ const otpTypes=["magiclink","signup","email"];
+ const tokenHash=failed||code||!otpTypes.includes(query.get("type"))?null:query.get("token_hash");
+ const returning=Boolean(code||tokenHash);
+ const adminLink=tokenHash&&query.get("view")==="admin";
  const views=["business","wallet","scan"];
  let email=null,methods;
  const providers=()=>methods??=fetch(project+"/auth/v1/settings",{headers:{apikey:key},signal:AbortSignal.timeout(6000)})
    .then(res=>res.ok?res.json():null).then(data=>data?.external||{google:true}).catch(()=>({google:true}));
  const clearReturn=()=>{sessionStorage.removeItem("tt-return");localStorage.removeItem("tt-mail-return")};
  const restore=(async()=>{
-   const loadSession=code?await client.auth.exchangeCodeForSession(code):await client.auth.getSession();
+   const loadSession=code?await client.auth.exchangeCodeForSession(code)
+     :tokenHash?await client.auth.verifyOtp({token_hash:tokenHash,type:query.get("type")==="signup"?"signup":"email"})
+     :await client.auth.getSession();
    email=loadSession.data.session?.user?.email||null;
    client.auth.onAuthStateChange((event,session)=>{
      const previous=email;
@@ -23,7 +30,7 @@
      if(previous!==email||event==="SIGNED_OUT"||event==="USER_UPDATED")window.ttAdmin?.sessionChanged();
      else if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")setTimeout(()=>window.ttAdmin?.recheck(),0);
      if(event==="SIGNED_OUT"){clearReturn();sessionStorage.removeItem("tt-requested-offer")}
-     if(event!=="SIGNED_IN"||code||!email)return;
+     if(event!=="SIGNED_IN"||returning||!email)return;
      const saved=JSON.parse(sessionStorage.getItem("tt-return")||"null");
      if(saved?.provider==="email"&&saved.address===email.toLowerCase()&&saved.expires>Date.now()){
        clearReturn();
@@ -37,7 +44,7 @@
    user:()=>email,
    providers,
    async login(provider,view,draft,address){
-     const valid=view==="admin"?provider==="google":views.includes(view)&&["google","apple","email"].includes(provider);
+     const valid=view==="admin"?provider==="email":views.includes(view)&&["google","apple","email"].includes(provider);
      if(!valid||!(await providers())[provider])throw Error("unavailable");
      const state={view,lang,board,provider,expires:Date.now()+3600000};
      clearReturn();
@@ -46,7 +53,8 @@
        if(provider==="email"){
          // Only navigation and a public offer id cross tabs. The draft stays in this tab.
          localStorage.setItem("tt-mail-return",JSON.stringify({...state,offer:view==="wallet"?sessionStorage.getItem("tt-requested-offer"):null}));
-         const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:home}});
+         // The admin link is only sent to an existing account; access is checked again on the server.
+         const {error}=await client.auth.signInWithOtp({email:address,options:{emailRedirectTo:view==="admin"?home+"?view=admin":home,shouldCreateUser:view!=="admin"}});
          if(error)throw error;
        }else{
          const options={redirectTo:home};
@@ -73,18 +81,18 @@
    },
    async resume(){
      const ok=await restore;
-     if(!code&&!failed)return;
-     let state={};
+     if(!returning&&!failed)return;
+     let state=adminLink?{view:"admin",provider:"email"}:{};
      try{
        const saved=sessionStorage.getItem("tt-return")||localStorage.getItem("tt-mail-return");
        clearReturn();
        const parsed=JSON.parse(saved);
-       if(parsed?.expires>Date.now())state=parsed;
+       if(parsed?.expires>Date.now()&&!adminLink)state=parsed;
      }catch{}
      if(TTLocale.valid(state.lang))await setLanguage(state.lang);
      choose(codes.includes(state.board)?state.board:"GLOBAL");
-     if(state.view==="admin"&&state.provider==="google")return window.ttAdmin.open(!code||!ok||!email);
-     if(code&&ok&&email){
+     if(state.view==="admin"&&state.provider==="email")return window.ttAdmin.open(!returning||!ok||!email);
+     if(returning&&ok&&email){
        if(state.view==="wallet"&&state.offer)sessionStorage.setItem("tt-requested-offer",state.offer);
        await window.ttBusiness.open(views.includes(state.view)?state.view:"wallet",state.draft);
      }else{

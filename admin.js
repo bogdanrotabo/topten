@@ -23,15 +23,36 @@
  function gate(message){
    ++request;
    panel.classList.remove("adm-wide");
-   const signIn=button("Continuă cu Google",async()=>{
-     signIn.disabled=true;
-     try{await auth.login("google","admin")}
-     catch{gate("Conectarea cu Google nu este disponibilă momentan. Încearcă din nou.")}
-   },"adm-primary");
-   body.replaceChildren(notice(message),signIn);
+   const form=el("form",null,"adm-login");
+   const input=el("input");
+   Object.assign(input,{type:"email",required:true,autocomplete:"email",inputMode:"email",placeholder:"Adresa ta de e-mail"});
+   input.setAttribute("aria-label","Adresa de e-mail");
+   const send=el("button","Trimite linkul","adm-primary");send.type="submit";
+   form.append(input,send);
+   form.onsubmit=async event=>{
+     event.preventDefault();
+     const address=input.value.trim().toLowerCase();
+     if(!input.checkValidity())return;
+     send.disabled=input.disabled=true;
+     try{
+       await auth.login("email","admin",undefined,address);
+       body.replaceChildren(notice("Dacă adresa este autorizată, ai primit pe e-mail un link. Deschide-l ca să intri direct în panou."),button("Trimite din nou",()=>gate(message)));
+     }catch(err){
+       // An unknown address gets the same answer, so the form does not reveal which address is authorized.
+       if(err?.message!=="rate_limit"&&/signup|not allowed|otp_disabled|user not found/i.test((err?.code||"")+" "+(err?.message||""))){
+         body.replaceChildren(notice("Dacă adresa este autorizată, ai primit pe e-mail un link. Deschide-l ca să intri direct în panou."),button("Trimite din nou",()=>gate(message)));
+         return;
+       }
+       send.disabled=input.disabled=false;
+       status.textContent=err?.message==="rate_limit"?"Prea multe încercări. Așteaptă un minut și reîncearcă.":"Nu am putut trimite linkul. Încearcă din nou.";
+     }
+   };
+   const status=notice("");
+   body.replaceChildren(notice(message),form,status);
+   setTimeout(()=>input.focus(),0);
  }
  function denied(){
-   gate(auth.user()?"Acest cont sau această metodă de conectare nu are acces. Alege contul Google autorizat.":"Conectează-te cu contul Google autorizat pentru TopTen.one.");
+   gate(auth.user()?"Acest cont nu are acces. Introdu adresa de e-mail autorizată.":"Introdu adresa ta de e-mail. Îți trimitem un link pentru panoul de administrare.");
  }
  async function check(failed=false){
    if(!panel.open)return;
@@ -48,7 +69,7 @@
    if(current!==epoch)return;
    if(!panel.open)return;
    if(!allowed){
-     if(failed)gate("Conectarea a fost întreruptă. Reîncearcă în aceeași filă.");
+     if(failed)gate("Linkul a expirat sau a fost deja folosit. Cere un link nou.");
      else denied();
    }else if(!panel.classList.contains("adm-wide"))await load("overview");
  }
