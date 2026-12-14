@@ -163,6 +163,7 @@ body{padding:20px 0 0}
 .site-photo .site-icon,.ranked .initial .site-icon{object-fit:contain;padding:6%;background:#f3f2ff}
 .ranked-card{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--ink);text-decoration:none}
 .ranked-card>.show-card{flex:1}
+.ranked-card[aria-current]{outline:3px solid var(--v);outline-offset:3px;border-radius:12px}
 .deal-note{display:grid;place-items:center;background:var(--lime);color:#171433;font-weight:760;line-height:1.25;font-size:clamp(15px,1.27vw,19px);padding:9px 10px;min-height:42px;text-align:center;text-wrap:balance;overflow-wrap:anywhere;border-radius:11px}
 @media(min-width:641px){
  #showcards:has(.deal-note){row-gap:7px}

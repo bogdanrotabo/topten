@@ -58,7 +58,12 @@ let result=params.get("payment"),receipt=params.get("session_id"),tries=0,sequen
 let rows=[],ready=null,confirmed=false,timer,requestId;
 const tr=k=>ui(english[k],ro[k]);
 function note(key){$("note").hidden=!key;$("note").textContent=key?tr(key):""}
-function link(){history.replaceState(null,"",new URL(shareData().url).search);document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)}
+function link(){
+ const url=new URL(shareData().url);
+ if(params.has("business"))url.searchParams.set("business",params.get("business"));
+ history.replaceState(null,"",url.search);
+ document.querySelectorAll('a[href^="/terms.html"],a[href^="/privacy.html"]').forEach(a=>a.href=a.pathname+"?lang="+lang)
+}
 const shareBar=$("shareBar"),manual=shareBar.querySelector("[data-share-manual]");
 function shareData(){
  const url=new URL(document.querySelector('meta[property="og:url"]').content);

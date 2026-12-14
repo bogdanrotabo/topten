@@ -183,10 +183,23 @@
    sitePreview(r,photo,title);
    return a
  }
- function rankedCards(offset=0){
+ const linkedDomain=params.get("business")?.toLowerCase();
+ let positioned=false;
+ function rankedCards(offset){
    const box=$("showcards"),pages=$("cardPages");
+   const index=rows.findIndex(r=>r.domain===linkedDomain);
+   if(offset===undefined)offset=index<0?0:Math.floor(index/3)*3;
    pages.hidden=rows.length<=3;
    box.replaceChildren(...rows.slice(offset,offset+3).map((r,i)=>rankedCard(r,i+offset)));
+   const linked=box.children[index-offset];
+   if(linked){
+     linked.setAttribute("aria-current","location");
+     if(!positioned&&!document.querySelector("dialog[open]")){
+       positioned=true;
+       linked.focus({preventScroll:true});
+       linked.scrollIntoView({block:"center"});
+     }
+   }
    if(pages.hidden)return;
    const last=Math.floor((rows.length-1)/3)*3;
    const prev=btn("←",()=>rankedCards(offset?offset-3:last),"page-step");
