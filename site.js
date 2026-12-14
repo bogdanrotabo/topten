@@ -56,6 +56,18 @@ async function setLanguage(selection,remember=false){
 let board=codes.includes(params.get("board"))?params.get("board"):"GLOBAL";
 let result=params.get("payment"),receipt=params.get("session_id"),tries=0,sequence=0;
 let rows=[],ready=null,confirmed=false,timer,requestId;
+const phone=matchMedia("(max-width:640px), (max-height:500px) and (pointer:coarse)");
+const rankedBusinesses=()=>rows.slice(0,phone.matches?100:10);
+phone.addEventListener("change",()=>{if(rows.length)paint()});
+function rankingTitle(){
+ const global=board==="GLOBAL";
+ let title=tr(global?"global":"countryRank");
+ if(phone.matches&&rows.length>10){
+   title=title.replace("10","100").replace("১০","১০০").replace("۱۰","۱۰۰").replace("十","百");
+   if(lang==="et")title=global?"Maailma esisada":"Esisada";
+ }
+ return global?title:title+" · "+regionNames().of(board);
+}
 const tr=k=>ui(english[k],ro[k]);
 function note(key){$("note").hidden=!key;$("note").textContent=key?tr(key):""}
 function link(){
@@ -122,7 +134,7 @@ function translate(){
  $("country").title=global?tr("country"):names.of(board);
  $("country").parentNode.classList.toggle("chosen",!global);
  $("world").setAttribute("aria-pressed",String(global));
- $("title").textContent=global?tr("global"):tr("countryRank")+" · "+names.of(board);
+ $("title").textContent=rankingTitle();
  document.title="TopTen.one · "+$("title").textContent;
  const nation=global?"":names.of(board);
  $("cta").textContent=global?tr("placeGlobal"):board==="CH"?ui("Bid in Switzerland","Licitează în Elveția"):tr("local");
@@ -153,7 +165,16 @@ function businessLink(domain){
  return a;
 }
 const previews=new Map();
-function sitePreview(r,photo,title){
+function sitePreview(r,photo,title,index){
+ if(index>=10 && "IntersectionObserver" in window){
+   const observer=new IntersectionObserver(entries=>{
+     if(!entries.some(e=>e.isIntersecting))return;
+     observer.disconnect();
+     if(photo.isConnected)sitePreview(r,photo,title);
+   },{rootMargin:"600px"});
+   observer.observe(photo);
+   return;
+ }
  const domain=r.domain;
  if(!previews.has(domain)){
    const url=new URL("https://tt-one-site-preview.bogdan-tanase-ch.workers.dev/preview");
@@ -189,15 +210,17 @@ function sitePreview(r,photo,title){
 }
 function paint(){
  const body=$("rows");body.replaceChildren();
+ const list=rankedBusinesses();
+ $("title").textContent=rankingTitle();
  const money=new Intl.NumberFormat(lang==="en"?"en-US":lang,{style:"currency",currency:"USD",currencyDisplay:"narrowSymbol",minimumFractionDigits:0,maximumFractionDigits:2});
- for(let i=0;i<10;i++){
-   const r=rows[i];const line=el("div",null,"row"),biz=el("div",null,"biz");
+ for(let i=0;i<Math.max(10,list.length);i++){
+   const r=list[i];const line=el("div",null,"row"),biz=el("div",null,"biz");
    if(r){
      line.classList.add("ranked");
      const title=el("span"),photo=el("span",r.company.slice(0,1).toUpperCase(),"initial");
      title.dataset.domain=r.domain;
      title.append(el("strong",r.company),businessLink(r.domain));
-     biz.append(photo,title);sitePreview(r,photo,title);
+     biz.append(photo,title);sitePreview(r,photo,title,i);
    }else biz.append(el("span",i===0?tr("empty"):tr("open"),"open"));
    const btn=el("button",tr("bid"));btn.setAttribute("aria-label",tr("bid")+" · "+(r?.company||tr("rank")+" "+(i+1)));
    btn.onclick=()=>start(r);

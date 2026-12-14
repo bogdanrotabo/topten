@@ -198,11 +198,29 @@ body{padding:20px 0 0}
  .ranked-card .site-summary{font-size:clamp(12px,3.5cqw,16px)}
  .ranked-card .visit{font-size:4.6cqw}
 }
-@media(max-width:620px){
- .row.ranked{min-height:96px}
- .ranked .biz .initial{position:absolute;top:calc(50% + 1px);left:8px;width:34px;min-width:0;height:33px;font-size:18px;border-radius:6px}
- .row.ranked .medal{transform:translateY(-17px)}
- .ranked .site-summary{font-size:12px}
- .ranked .biz{padding-left:2px}
+@media(min-width:641px) and (max-height:500px) and (pointer:coarse){
+ #showcards:not(:empty){display:flex;flex-direction:column;gap:14px}
+ #showcards,#rankings .table{max-width:600px;margin-inline:auto}
+ #showcards .ranked-card{align-self:stretch}
+ #showcards:has(.deal-note) .ranked-card{display:flex;gap:5px}
+ #showcards .ranked-card>.show-card{display:grid;grid-template-columns:34% minmax(0,1fr);flex:auto}
+ #showcards .ranked-card .site-photo{height:100%;aspect-ratio:auto;border-radius:9px 0 0 9px;min-height:106px;font-size:50px}
+ #showcards .shop-meta{padding:12px;gap:12px}
+ #showcards .shop-no{font-size:26px}
+ #showcards .shop-title strong{font-size:21px}
+ #showcards .shop-title small{font-size:17px}
+ #showcards .visit{font-size:20px}
 }
-@media(max-width:370px){.ranked .biz .initial{width:28px;left:6px}.ranked-card .visit{font-size:15px}}
+@media(max-width:640px),(max-height:500px) and (pointer:coarse){
+ #rankings{padding-inline:8px}
+ .row.ranked{grid-template-columns:34% 40px minmax(0,1fr) 24%;grid-template-rows:auto auto;padding:0;gap:0;min-height:108px}
+ .row.ranked .medal{grid-column:2;grid-row:1;justify-self:center;width:29px;height:29px;font-size:14px}
+ .row.ranked .biz{display:contents}
+ .row.ranked .biz .initial{grid-column:1;grid-row:1/3;inset:auto;width:100%;height:100%;min-width:0;min-height:88px;font-size:32px;border-radius:0}
+ .ranked .biz [data-domain]{grid-column:3/-1;grid-row:1;padding-block:9px 4px;padding-inline-end:8px;font-size:16px}
+ .ranked .biz a{font-size:14px;margin-top:1px}
+ .ranked .site-summary{font-size:12px;margin-top:2px}
+ .row.ranked>strong{grid-column:2/4;grid-row:2;text-align:start;font-size:17px;padding:3px 8px 9px 10px}
+ .row.ranked>button{grid-column:4;grid-row:2;margin-block:3px 8px;margin-inline-end:8px;max-width:calc(100% - 8px);width:100%;min-height:44px;padding:7px 4px;font-size:14px}
+}
+@media(max-width:370px){.ranked-card .visit{font-size:15px}}

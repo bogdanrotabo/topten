@@ -180,17 +180,20 @@
    card.append(photo,meta);
    a.replaceChildren(card);
    if(text)a.append(el("span",text,"deal-note"));
-   sitePreview(r,photo,title);
+   sitePreview(r,photo,title,index);
    return a
  }
  const linkedDomain=params.get("business")?.toLowerCase();
  let positioned=false;
  function rankedCards(offset){
    const box=$("showcards"),pages=$("cardPages");
+   const rows=rankedBusinesses();
    const index=rows.findIndex(r=>r.domain===linkedDomain);
-   if(offset===undefined)offset=index<0?0:Math.floor(index/3)*3;
-   pages.hidden=rows.length<=3;
-   box.replaceChildren(...rows.slice(offset,offset+3).map((r,i)=>rankedCard(r,i+offset)));
+   if(offset===undefined)offset=phone.matches||index<0?0:Math.floor(index/3)*3;
+   pages.hidden=phone.matches||rows.length<=3;
+   if(pages.hidden)pages.replaceChildren();
+   const visible=phone.matches?rows:rows.slice(offset,offset+3);
+   box.replaceChildren(...visible.map((r,i)=>rankedCard(r,i+offset)));
    const linked=box.children[index-offset];
    if(linked){
      linked.setAttribute("aria-current","location");

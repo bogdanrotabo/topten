@@ -55,9 +55,9 @@ async function eligibleDomains(board, directory, signal) {
     await response.body?.cancel();
     throw new Error("list unavailable");
   }
-  const { ranking, businesses } = JSON.parse(new TextDecoder().decode(await read(response, directory ? 512 * 1024 : 32768)));
+  const { ranking, businesses } = JSON.parse(new TextDecoder().decode(await read(response, directory ? 512 * 1024 : 128 * 1024)));
   if (directory) return businesses.map(row => row.domain);
-  return ranking.slice(0, 10).filter(row => Number.isSafeInteger(row.cents) && row.cents >= 100)
+  return ranking.slice(0, 100).filter(row => Number.isSafeInteger(row.cents) && row.cents >= 100)
     .map(row => row.domain);
 }
 
