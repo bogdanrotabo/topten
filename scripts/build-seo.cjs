@@ -131,7 +131,10 @@ async function build(){
   for(const [file,html] of results){
     const dest=path.join(root,file);
     fs.mkdirSync(path.dirname(dest),{recursive:true});
-    fs.writeFileSync(dest,html);
+    const name=path.basename(file);
+    const alternates=variants.map(code=>'<link rel="alternate" hreflang="'+(code||"x-default")+'" href="'+url(code,name)+'">').join("\n");
+    const clean=html.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g,"");
+    fs.writeFileSync(dest,clean.replace("</head>",alternates+"\n</head>"));
   }
   fs.writeFileSync(path.join(root,"sitemap.xml"),[...xml,"</urlset>",""].join("\n"));
   console.log(results.size,"pages,",codes.length,"languages plus automatic selection");

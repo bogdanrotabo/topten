@@ -1,0 +1,13 @@
+# TopTen.one
+
+> Discover businesses, promotions and discount vouchers on global and country leaderboards.
+
+## Public pages
+- [Business rankings](https://topten.one/) — Explore businesses and offers. Positions reflect paid promotion and are not independent quality ratings.
+- [English leaderboard](https://topten.one/en/)
+- [Clasamente și vouchere](https://topten.one/ro/)
+- [Terms](https://topten.one/en/terms.html) — How promotion, bidding and rankings work.
+- [Privacy](https://topten.one/en/privacy.html)
+- [Language versions](https://topten.one/sitemap.xml)
+
+Rankings and voucher availability can change. Check the live listing before quoting an offer.
