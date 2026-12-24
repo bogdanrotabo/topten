@@ -2,6 +2,11 @@
 const api="https://iezclmijwrtjibgflfqj.supabase.co/functions/v1/topten-bid";
 const codes=["AL","DZ","AD","AG","AR","AM","AU","AT","AZ","BS","BH","BB","BE","BZ","BA","BW","BR","BN","BG","CV","CA","CL","CN","CO","CR","HR","CY","CZ","DK","DO","EC","EE","FI","FR","GE","DE","GR","GD","GY","HU","IS","ID","IE","IL","IT","JM","JP","KZ","KW","LV","LI","LT","LU","MY","MV","MT","MU","MX","MD","MC","ME","NR","NL","NZ","MK","NO","OM","PW","PA","PY","PE","PH","PL","PT","QA","RO","SM","SA","RS","SC","SG","SK","SI","ZA","KR","ES","KN","LC","VC","SE","CH","TH","TT","TR","UA","AE","GB","US","UY","VN"];
 const $=id=>document.getElementById(id);
+// The same footer link on every language page, independent of the leaderboard.
+const tanlasLink=el("a","Tanlas.ch","tanlas-link");
+Object.assign(tanlasLink,{href:"https://tanlas.ch/",target:"_blank",rel:"noopener noreferrer",dir:"ltr",translate:false});
+tanlasLink.prepend(Object.assign(el("img"),{src:"/tanlas.svg",alt:"",width:24,height:24}));
+$("languageMenu").before(tanlasLink);
 const params=new URLSearchParams(location.search);
 const english={
  a:"A country bid counts once there and once globally. A direct global bid also counts in the country detected from your IP address if it has a ranking. The language does not affect the ranking.",
